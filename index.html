@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XjcRNaY/Mp8PFdyG+F6SZ/RLoEQAosfzYj/b3l7YOBA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FkasTRVuqMnj4ljt4gyzs8mr5wCyhd0OS3gepgE+8UM=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -36,19 +36,20 @@ textarea{resize:vertical;display:block}
 .comver{position:relative}.comver input{padding-right:90px!important}.ver{position:absolute;right:4px;top:0;height:44px;padding:0 10px;color:#1d5fc4;font-weight:600;font-size:14px}
 .errologin{color:#a3130c;font-weight:600;margin:0}.errologin:not(:empty){margin-bottom:14px}
 /* topo */
-header{background:#14233c;color:#fff;padding:14px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+header{background:#14233c;color:#fff;padding:7px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 .marca b{font-size:21px;margin-right:14px}.marca span,.usu span{color:#c3cede}
 .usu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.eu b{color:#fff;margin-right:7px}
-.claro{background:#fff;color:#14233c;font-weight:600;border-radius:5px;padding:9px 15px}.vazado{border:1px solid #7f90ac;border-radius:5px;padding:8px 14px}
-.painel{padding:24px 28px 28px;max-width:1700px;margin:auto}
+.claro{background:#fff;color:#14233c;font-weight:600;border-radius:5px;padding:7px 15px}.vazado{border:1px solid #7f90ac;border-radius:5px;padding:6px 14px}
+.painel{padding:10px 28px 10px;max-width:1700px;margin:auto}
 .cartoes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.k{background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:12px 18px;display:flex;align-items:baseline;gap:11px;text-align:left}
+.k{background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:3px 16px 5px;display:flex;align-items:baseline;gap:10px;text-align:left}
 .k:hover{border-color:#8d99aa}.k.ativo{border-color:#1d5fc4;box-shadow:inset 0 0 0 1px #1d5fc4}
-.k strong{font-size:29px}.g strong{color:#17693f}.y strong{color:#8a5700}.r strong{color:#b3261e}
-.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:20px 0 16px}
-.f{flex:1 1 130px;max-width:190px;min-width:0}.rot{display:block;font-size:13px;color:#4b586b;margin-bottom:5px}
-.sel{width:100%;height:42px;background:#fff;border:1px solid #8d99aa;border-radius:6px;padding:0 12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k strong{font-size:23px;line-height:1.3}.g strong{color:#17693f}.y strong{color:#8a5700}.r strong{color:#b3261e}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:8px 0 10px}
+.f{flex:1 1 130px;max-width:190px;min-width:0}.rot{display:block;font-size:13px;color:#4b586b;margin-bottom:3px}
+.sel{width:100%;height:36px;background:#fff;border:1px solid #8d99aa;border-radius:6px;padding:0 12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.sel{padding-right:28px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2317202e'/%3E%3C/svg%3E") no-repeat right 11px center}
+.filtros .pri,.filtros .sec{min-height:36px}
 .acoes{display:flex;gap:10px;margin-left:auto}
 /* menus */
 .menu{position:absolute;z-index:20;min-width:270px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #c3cbd7;border-radius:8px;box-shadow:0 14px 34px rgba(20,35,60,.28);padding:6px 0;overflow:hidden}
@@ -66,9 +67,9 @@ s{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
 /* tabela */
 .caixa{background:#fff;border:1px solid #d5dbe4;border-radius:8px;overflow-x:auto}
 table{width:100%;border-collapse:separate;border-spacing:0}
-th{text-align:left;font-size:13px;color:#4b586b;background:#f7f9fb;padding:0 8px;height:42px;white-space:nowrap}
-th button{font-weight:700;height:42px}th button:hover{color:#17202e}th i{font-style:normal;display:inline-block;width:14px;margin-left:2px;text-align:center;color:#9aa5b4}th i.on{color:#1d5fc4;font-weight:800}th button:hover i{color:#1d5fc4}
-td{padding:0 8px;height:66px;border-top:1px solid #e4e8ee;white-space:nowrap}
+th{text-align:left;font-size:13px;color:#4b586b;background:#f7f9fb;padding:0 8px;height:36px;white-space:nowrap}
+th button{font-weight:700;height:36px}th button:hover{color:#17202e}th i{font-style:normal;display:inline-block;width:14px;margin-left:2px;text-align:center;color:#9aa5b4}th i.on{color:#1d5fc4;font-weight:800}th button:hover i{color:#1d5fc4}
+td{padding:0 8px;height:52px;border-top:1px solid #e4e8ee;white-space:nowrap}
 .meio{text-align:center}
 tr.bad td{background:#fff6f5}
 @media(hover:hover){#corpo tr:not(.nada):hover td{background:#eaf1fc}}
@@ -78,9 +79,9 @@ tr.hv td,#corpo tr:focus-within td{background:#eaf1fc}
 .c{display:inline-block;font-size:13px;font-weight:700;border-radius:5px;padding:4px 9px;line-height:18px}
 .ok{background:#dcf2e5;color:#145a36}.no{background:#fbdcd9;color:#98201a}.wa{background:#fdecc4;color:#744800}.in{background:#dfeafc;color:#174a99}.maisn{margin-left:5px}
 .al{position:relative;height:26px;display:inline-flex;align-items:center;vertical-align:middle}
-.al time,.al .M{position:absolute;left:50%;transform:translateX(-50%);top:27px;line-height:15px;visibility:hidden}
+.al time,.al .M{position:absolute;left:50%;transform:translateX(-50%);top:25px;line-height:13px;visibility:hidden}
 .al time{font-size:12px;color:#33435a}
-.al .M{font-size:14px;color:#66758a;padding:0 9px 3px}.al .M:hover{color:#17202e}.al .M.on{visibility:visible;color:#c4120b;font-weight:800}
+.al .M{font-size:14px;color:#66758a;padding:0 9px 1px}.al .M:hover{color:#17202e}.al .M.on{visibility:visible;color:#c4120b;font-weight:800}
 tr.hv time,tr.hv .M,tr:focus-within time,tr:focus-within .M{visibility:visible}
 @media(hover:hover){tr:hover time,tr:hover .M{visibility:visible}}
 .bx{display:grid;place-items:center;width:24px;height:24px;border:2px solid #7b8899;border-radius:5px;background:#fff;position:relative}
@@ -90,7 +91,7 @@ th:first-child,td:first-child{padding-left:14px}
 .bobs{padding:7px;vertical-align:middle}.ico{display:block;width:26px;height:26px}.ico svg{display:block;width:100%;height:100%}.bx .ico{width:20px;height:20px}
 .arq{font-weight:600;font-size:13px;color:#1d5fc4;border:1px solid #b5cbee;border-radius:5px;padding:7px 8px;margin-right:4px;background:#fff}.arq:hover{background:#eaf1fc}.arq.pedido{color:#a3130c;border-color:#efb4b0}
 .nada td{text-align:center;color:#4b586b;height:120px}
-.pe-tabela{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;color:#4b586b;font-size:14px}
+.pe-tabela{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px;color:#4b586b;font-size:14px}
 .arq.falta{border-style:dashed;border-color:#b87400;color:#744800;background:#fffaf0}.tres{width:28px;height:34px;border-radius:5px;font-size:20px;font-weight:700;line-height:1;color:#4b586b;vertical-align:middle}.tres:hover{background:rgba(20,35,60,.1)}
 .op.perigo{color:#a3130c}
 /* janelas */
@@ -114,6 +115,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{c
 .provisoria{font:700 24px/1.2 Consolas,Menlo,monospace;letter-spacing:2px;text-align:center;background:#f3f5f8;border-radius:8px;padding:16px;user-select:all}
 .aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#17202e;color:#fff;border-radius:8px;padding:13px 20px;z-index:50;max-width:calc(100vw - 32px);box-shadow:0 8px 26px rgba(0,0,0,.3)}.aviso.erro{background:#98201a}
 @media(max-width:1000px){header{padding:14px 18px}.painel{padding:18px}.cartoes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.gira{font-size:19px;line-height:1;width:40px;height:35px;padding:0;text-align:center}.gira:hover:enabled{background:#22365a}
+/* topo e filtros fixos: só a lista de notas rola */
+@media(min-width:761px) and (min-height:480px){
+  #app:has(>.painel){height:100vh;height:100dvh;display:flex;flex-direction:column}#app>.painel{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+  .painel>*{flex:none}.painel>.caixa{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .caixa thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #d5dbe4}#corpo tr:first-child td{border-top:0}
+}
+.girando::before{content:"";float:right;width:20px;height:20px;border:3px solid #c3cbd7;border-top-color:#1d5fc4;border-radius:50%;animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.girando::before{animation-duration:4s}}
 /* cor e referência */
 .bola{position:absolute;left:100%;top:50%;margin-left:5px;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#e8720c;box-shadow:0 0 0 2px #fff}.bola::after{content:"";position:absolute;inset:-12px -8px}.bola:hover{background:#c45c05}
 dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px}.refs .bloco .sec{margin-top:10px;min-height:38px;color:#17202e}.refs{margin-bottom:20px}
@@ -177,7 +186,7 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 const E = {
   token: null, eu: null, notas: [], tudo: false, status: [], marcas: [], lojas: [],
   f: { lojas: new Set(), marcas: new Set(), status: new Set(), de: '', ate: '', busca: '' },
-  ordem: { col: 'emissao', desc: true }, limite: 200, recem: new Set()
+  ordem: { col: 'chegada', desc: true }, limite: 200, recem: new Set()
 };
 const pode = (...p) => E.eu && p.includes(E.eu.perfil);
 /** Colunas de data: a setinha fica sempre à vista e a mais nova vem primeiro. */
@@ -295,7 +304,7 @@ async function carregar() {
 }
 async function recarregar() {
   const b = $('#atualizar');
-  if (b) await ocupar(b, 'Carregando...', carregar);
+  if (b) await ocupar(b, '…', carregar);
   if (E.eu && $('#corpo')) desenhar();
 }
 const ATALHOS = [['hoje', 'Hoje'], ['7dias', 'Últimos 7 dias'], ['mes', 'Este mês'], ['passado', 'Mês passado'], ['tudo', 'Todas as datas']];
@@ -316,9 +325,9 @@ function filtradas(semStatus) {
     (semStatus || !f.status.size || n.status.some(s => f.status.has(s))) &&
     (!busca || n.numero.includes(busca) || (busca.length === 44 && n.chave === busca)));
   const { col, desc } = E.ordem;
-  const v = { loja: n => n.loja, numero: n => Number(n.numero), marca: n => normal(n.marca), emissao: n => n.emissao + n.enviadaEm,
+  const v = { chegada: n => n.enviadaEm, loja: n => n.loja, numero: n => Number(n.numero), marca: n => normal(n.marca), emissao: n => n.emissao + n.enviadaEm,
     cadastro: n => n.cadastroEm, entrada: n => n.entradaEm, titulos: n => n.titulos, divergencia: n => abertas(n).length }[col];
-  l = l.slice().sort((a, b) => { const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : 0) * (desc ? -1 : 1) || (a.emissao < b.emissao ? 1 : a.emissao > b.emissao ? -1 : 0); });
+  l = l.slice().sort((a, b) => { const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : 0) * (desc ? -1 : 1) || (a.enviadaEm < b.enviadaEm ? 1 : a.enviadaEm > b.enviadaEm ? -1 : 0); }); // empate: a que chegou por último em cima
   if (busca) l.sort((a, b) => b.numero.startsWith(busca) - a.numero.startsWith(busca));
   return l;
 }
@@ -376,14 +385,15 @@ function montar() {
   const campo = (id, rot, fn) => h('div', { class: 'f' }, h('span', { class: 'rot', id: 'r-' + id }, rot),
     h('button', { id: 'f-' + id, class: 'sel', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-labelledby': 'r-' + id + ' f-' + id, onclick: e => fn(e.currentTarget) }));
   const col = (id, nome) => h('th', { scope: 'col', 'data-col': id }, h('button', { onclick() {
-    // Clicar de novo desfaz e volta para a emissão mais nova. Na própria emissão, inverte.
+    // Clicar de novo desfaz e volta para a ordem normal: a última que chegou no portal em cima.
     const maiorPrimeiro = COM_SETA.includes(id) || id === 'divergencia';
-    E.ordem = E.ordem.col !== id ? { col: id, desc: maiorPrimeiro } : { col: 'emissao', desc: id === 'emissao' ? !E.ordem.desc : true }; desenhar();
+    E.ordem = E.ordem.col !== id ? { col: id, desc: maiorPrimeiro } : { col: 'chegada', desc: true }; desenhar(); $('.caixa').scrollTop = 0;
   } }, nome, h('i', { 'aria-hidden': 'true' })));
   let espera;
   $('#app').replaceChildren(
     h('header', {}, h('div', { class: 'marca' }, h('b', {}, 'Portal de Notas'), h('span', {}, 'Universo Shoes')),
-      h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'claro', onclick: janelaAtualizar }, 'Atualizar'),
+      h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'vazado gira', title: 'Recarregar a lista', 'aria-label': 'Recarregar a lista', onclick: recarregar }, '↻'),
+        h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
         h('span', { class: 'eu' }, h('b', {}, E.eu.nome), { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro' }[E.eu.perfil]),
         h('button', { class: 'vazado', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuAjustes(e.currentTarget) }, 'Menu'))),
     h('main', { class: 'painel' },
@@ -404,7 +414,7 @@ function montar() {
         h('div', { class: 'acoes' },
           pode('admin', 'cadastro') && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar nota'),
           h('button', { class: 'pri', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuExportar(e.currentTarget) }, 'Exportar ▾'))),
-      h('div', { class: 'caixa' }, h('table', {}, h('thead', {}, h('tr', {},
+      h('div', { class: 'caixa', onscroll: () => fecharMenu() }, h('table', {}, h('thead', {}, h('tr', {},
         col('loja', 'Loja'), col('numero', 'Nº da nota'), col('marca', 'Marca'), col('emissao', 'Emissão'), col('cadastro', 'Cadastro'),
         col('entrada', 'Entrada'), col('titulos', 'Títulos'), col('divergencia', 'Divergência'),
         h('th', { scope: 'col', class: 'meio' }, 'Obs'), h('th', { scope: 'col' }, 'Baixar'))), h('tbody', { id: 'corpo' }))),
@@ -635,7 +645,14 @@ function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
 }
 /* ---------- XML e PDF são da mesma nota? ---------- */
 const numeroDaChave = c => String(Number(c.slice(25, 34)));
-async function chaveDoXml(f) { return ((await f.text()).match(/Id="NFe(\d{44})"/) || [])[1] || ''; }
+async function chaveDoXml(f) { return ((await f.text()).match(/Id\s*=\s*["']NFe(\d{44})["']/) || [])[1] || ''; }
+/** Número escrito no nome do arquivo: "XML NF 1526937" ou só a chave de 44 números. */
+function numeroNoNome(f) {
+  const t = f.name.replace(/_/g, ' '), chave = t.match(/(?:^|\D)(\d{44})(?!\d)/);
+  if (chave) return numeroDaChave(chave[1]);
+  const n = t.match(/\b(?:NF-?E?|XML|DANFE|NOTA)[\s-]*(\d{2,9})(?!\d)/i);
+  return n ? String(Number(n[1])) : '';
+}
 const LEITOR = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
 const PARTES = [['pdf.worker.min.js', 'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'], ['pdf.min.js', 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e']];
 let leitor = null;
@@ -674,13 +691,14 @@ function conferencia() {
   const el = h('p', { class: 'conf', role: 'status' });
   let estado = 'nada', vez = 0;
   const por = (e, t) => { estado = e; el.className = 'conf ' + e; el.textContent = t; };
-  return { el, limpar() { vez++; por('nada', ''); }, semLeitura: () => estado === 'duvida',
+  return { el, limpar() { vez++; por('nada', ''); }, soXml(chave) { por('certo', '✓ XML da nota ' + numeroDaChave(chave) + '.'); }, semLeitura: () => estado === 'duvida',
     async rodar(pdf, chave) {
       const minha = ++vez; por('lendo', 'Conferindo se o PDF é da nota ' + numeroDaChave(chave) + '...');
       const r = await conferirPdf(pdf, chave); if (minha !== vez) return;
       if (r === 'igual') por('certo', '✓ O PDF é da mesma nota (' + numeroDaChave(chave) + ').');
       else if (r) por('errado', numeroDaChave(r) === numeroDaChave(chave) ? 'O PDF é de outra nota com o mesmo número ' + numeroDaChave(r) + ', de outro fornecedor ou série. Escolha o PDF certo.'
         : 'Notas diferentes: o PDF é da nota ' + numeroDaChave(r) + ', e deveria ser da ' + numeroDaChave(chave) + '. Escolha o PDF certo.');
+      else if (numeroNoNome(pdf) && numeroNoNome(pdf) !== numeroDaChave(chave)) por('errado', 'Notas diferentes: pelo nome, o PDF é da nota ' + numeroNoNome(pdf) + ', e o XML é da ' + numeroDaChave(chave) + '. Escolha o PDF certo.');
       else por('duvida', 'Não consegui ler a chave neste PDF. Abra o arquivo e confira se ele é da nota ' + numeroDaChave(chave) + '.');
     },
     async ok(numero) {
@@ -822,8 +840,49 @@ async function lerRelatorio(f) {
   notas.forEach(n => { const l = [...n.porRef].map(([k, q]) => { const [ref, cor] = JSON.parse(k); return { ref, cor, q }; }); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
   return { arquivo: f.name, notas, titulos };
 }
-function janelaAtualizar() {
-  const corpo = h('div', {}), d = janela('Atualizar entradas', corpo);
+/** O robô do Baixar NF-e busca no USE; o Excel na mão fica de reserva. */
+function janelaConferir() {
+  const corpo = h('div', {}), d = janela('Conferir entradas', corpo);
+  let relogio = null, fechada = false;
+  d.addEventListener('close', () => { fechada = true; });
+  const depois = (fn, ms) => { clearTimeout(relogio); relogio = setTimeout(fn, ms); };
+  const manual = () => h('button', { class: 'sec', onclick: () => { clearTimeout(relogio); inicio(); } }, 'Enviar relatório em Excel');
+  const robo = async () => {
+    corpo.replaceChildren(h('p', { class: 'conf lendo' }, 'Vendo se o robô está ligado...'));
+    let s; try { s = await chamar('roboSituacao'); } catch (e) { if (!fechada) semRobo(e.message); return; }
+    if (fechada) return;
+    if (s.busca && (s.busca.estado === 'pedido' || s.busca.estado === 'buscando')) return acompanhar(s.busca);
+    const prontos = s.pcs.filter(p => p.pronto), semUse = s.pcs.filter(p => !p.pronto);
+    if (!prontos.length) return semRobo(semUse.length ? 'O robô está aberto no computador de ' + semUse.map(p => p.nome).join(' e ') + ', mas falta entrar no USE lá.' : 'Nenhum computador está com o robô ligado agora.');
+    const ok = h('button', { class: 'pri', onclick: () => ocupar(ok, 'Chamando...', async () => { acompanhar((await gravar('roboPedir', {})).busca); }) }, 'Buscar no USE');
+    corpo.replaceChildren(h('p', {}, 'O robô busca no USE a entrada das notas que faltam e confere tudo aqui.'),
+      h('p', { class: 'conf certo' }, '✓ Robô ligado no computador de ' + prontos.map(p => p.nome).join(' e ') + '.'), botoes(manual(), ok));
+  };
+  const semRobo = texto => corpo.replaceChildren(h('div', { class: 'conf bloco duvida' }, texto,
+    h('small', {}, 'Para ligar: abra o Baixar NF-e, vá em Conferir entradas e marque "Atender pedidos do portal".')),
+    botoes(h('button', { class: 'sec', onclick: robo }, 'Tentar de novo'), manual()));
+  const acompanhar = b => {
+    if (b.estado === 'feito') return pronto(b);
+    if (b.estado === 'erro') { if (fechada) aviso(b.msg, true); else semRobo(b.msg); return; }
+    if (!fechada) corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, 'Buscando no USE', h('small', {}, b.msg)),
+      h('p', { class: 'dica' }, 'Pedido por ' + b.por + '. Pode fechar esta janela: a busca continua, e a lista se atualiza sozinha no fim.'),
+      botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar')));
+    depois(async () => {
+      if (!E.token) return;
+      let s; try { s = await chamar('roboSituacao'); } catch (e) { return depois(() => acompanhar(b), 5000); }
+      if (s.busca) acompanhar(s.busca);
+    }, 3000);
+  };
+  const pronto = async b => {
+    try { await carregar(); desenhar(); } catch (e) { /* o resultado aparece mesmo assim */ }
+    const total = b.grupos.reduce((s, g) => s + g.qtd, 0);
+    if (fechada) return aviso(total ? 'Entradas conferidas com o USE.' : 'Não faltava conferir nenhuma nota.');
+    const cor = { vencido: 'errado', vencendo: 'duvida', sem: 'lendo' };
+    corpo.replaceChildren(...(total ? b.grupos.map(g => h('div', { class: 'conf bloco ' + (cor[g.tipo] || 'certo') }, (g.tipo ? '' : '✓ ') + g.qtd + ' · ' + g.texto,
+      g.notas.length ? h('ul', {}, g.notas.map(n => h('li', {}, h('b', {}, n[0]), ' · Loja ' + n[1] + ' · ' + n[2]))) : null))
+      : [h('div', { class: 'conf bloco certo' }, '✓ Não falta conferir nenhuma nota.')]),
+    botoes(manual(), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto')));
+  };
   const inicio = () => {
     const s = soltar('rel', 'Relatório de entrada do USE', 'Excel. Pode mandar vários de uma vez', ['xlsx'], true, null, true);
     const ok = h('button', { class: 'pri', async onclick() {
@@ -836,7 +895,7 @@ function janelaAtualizar() {
     } }, 'Conferir');
     corpo.replaceChildren(h('p', {}, 'No USE, abra Relatórios > Compras > Entrada de mercadoria, gere o relatório e exporte em Excel.'),
       h('p', { class: 'dica' }, 'Com várias notas no mesmo relatório, o USE mistura os títulos. O portal confirma os que conseguir e avisa quais precisam do relatório individual.'), s.el,
-      botoes(h('button', { class: 'sec', onclick() { d.close(); recarregar(); } }, 'Só recarregar a lista'), ok));
+      botoes(h('button', { class: 'sec', onclick: robo }, 'Voltar'), ok));
   };
   const resultado = r => {
     const bloco = (cor, titulo, l, dica) => l.length ? h('div', { class: 'conf bloco ' + cor }, titulo, h('small', {}, dica), h('ul', {}, l.map(n => h('li', {}, h('b', {}, n.numero), ' · Loja ' + n.loja + ' · ' + (n.marca || n.fornecedor))))) : null;
@@ -850,7 +909,7 @@ function janelaAtualizar() {
       bloco('lendo', r.foraDoPortal.length + ' fora do portal', r.foraDoPortal, 'Têm entrada no USE, mas o XML ainda não foi enviado para o portal.'),
       botoes(h('button', { class: 'sec', onclick: inicio }, 'Conferir outro'), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto'))].filter(Boolean));
   };
-  inicio();
+  robo();
 }
 
 /* ---------- marca e envio ---------- */
@@ -881,16 +940,28 @@ function janelaMarca(n) {
   } }, identifica(n), m.el, botoes(h('button', { type: 'button', class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok)));
   d.classList.add('estreita'); m.inp.select();
 }
+/** "KENNER NF 1526937.pdf" vira Kenner. Marca já cadastrada usa o nome do cadastro. */
+function marcaDoArquivo(f) {
+  const m = f && f.name.replace(/\.[a-z]+$/i, '').replace(/_/g, ' ').match(/^(.*?)[\s-]*\b(?:NF-?E?|XML|DANFE)[\s-]*\d{2,}/i);
+  const nome = m ? m[1].replace(/\b(XML|PDF|NF-?E?|DANFE|NOTA|FISCAL|ENTRADA|PEDIDO)\b/gi, ' ').replace(/[\s-]+/g, ' ').trim() : ''; // "XML NF 123" não tem marca
+  if (normal(nome).length < 2 || !/[A-Za-zÀ-ÿ]/.test(nome) || nome.length > 40) return '';
+  const cadastrada = E.marcas.find(x => [x.nome, ...(x.apelidos || [])].some(a => normal(a) === normal(nome)));
+  return cadastrada ? cadastrada.nome : nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+}
+const produtosDoXml = async f => [...new Set([...(await f.text()).matchAll(/<xProd>([^<]*)</g)].map(m => m[1]))].join(' ').slice(0, 4000);
 function janelaEnviar() {
   const m = campoMarca(''), conf = conferencia();
-  let chave = '';
+  let chave = '', posta = '';
+  const preencher = v => { if (v && (!m.inp.value || m.inp.value === posta)) m.inp.value = posta = v; }; // não mexe no que a pessoa escreveu
   const s = soltar('nota', 'Arquivos da nota', 'XML (obrigatório) e PDF, até 10 MB', ['xml', 'pdf'], true, async () => {
     const x = s.pegar('xml'), p = s.pegar('pdf');
     conf.limpar(); chave = x ? await chaveDoXml(x) : '';
     if (x && !chave) aviso('Esse XML não parece ser de uma nota fiscal.', true);
-    if (chave && p) conf.rodar(p, chave);
+    if (chave) p ? conf.rodar(p, chave) : conf.soXml(chave);
+    const noNome = marcaDoArquivo(p) || marcaDoArquivo(x);
+    if (noNome) return preencher(noNome);
     if (!chave || m.inp.value) return;
-    try { const r = await chamar('sugerirMarca', { cnpj: chave.slice(6, 20) }); if (r.sugestao && !m.inp.value) m.inp.value = r.sugestao; } catch (e) { /* sugestão é só ajuda */ }
+    try { preencher((await chamar('sugerirMarca', { cnpj: chave.slice(6, 20), texto: await produtosDoXml(x) })).sugestao); } catch (e) { /* sugestão é só ajuda */ }
   });
   const ok = h('button', { class: 'pri', async onclick() {
     const x = s.pegar('xml'), p = s.pegar('pdf');
