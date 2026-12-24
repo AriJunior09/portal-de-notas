@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FkasTRVuqMnj4ljt4gyzs8mr5wCyhd0OS3gepgE+8UM=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p9W59USqowleuCbWx57tdVwCwzFKQWR9VfaCHlOMuKg=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -585,7 +585,7 @@ function janelaDetalhe(n, irParaCor) {
   const d = janela('Nota ' + n.numero, h('dl', {},
     li('Fornecedor', n.fornecedor), li('Marca', n.marca), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
     li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
-    n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor)),
+    n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor) + (n.conferencia.valorObs ? ' (' + n.conferencia.valorObs + ')' : '')),
     ab.map(d => li('Divergência', d.texto + (d.detalhe ? ': ' + d.detalhe : ''))),
     li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && n.cadastroPor + ', ' + quando(n.cadastroEm)),
     n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
@@ -849,7 +849,7 @@ function janelaConferir() {
   const manual = () => h('button', { class: 'sec', onclick: () => { clearTimeout(relogio); inicio(); } }, 'Enviar relatório em Excel');
   const robo = async () => {
     corpo.replaceChildren(h('p', { class: 'conf lendo' }, 'Vendo se o robô está ligado...'));
-    let s; try { s = await chamar('roboSituacao'); } catch (e) { if (!fechada) semRobo(e.message); return; }
+    let s; try { s = await chamar('roboSituacao'); } catch (e) { if (!fechada) semRobo(e.message, e.codigo === 'ACAO' ? 'O script do Google está numa versão antiga. Cole o Codigo.gs novo no Apps Script e publique uma Nova versão.' : 'O pedido ao servidor falhou. Tente de novo.'); return; }
     if (fechada) return;
     if (s.busca && (s.busca.estado === 'pedido' || s.busca.estado === 'buscando')) return acompanhar(s.busca);
     const prontos = s.pcs.filter(p => p.pronto), semUse = s.pcs.filter(p => !p.pronto);
@@ -858,8 +858,8 @@ function janelaConferir() {
     corpo.replaceChildren(h('p', {}, 'O robô busca no USE a entrada das notas que faltam e confere tudo aqui.'),
       h('p', { class: 'conf certo' }, '✓ Robô ligado no computador de ' + prontos.map(p => p.nome).join(' e ') + '.'), botoes(manual(), ok));
   };
-  const semRobo = texto => corpo.replaceChildren(h('div', { class: 'conf bloco duvida' }, texto,
-    h('small', {}, 'Para ligar: abra o Baixar NF-e, vá em Conferir entradas e marque "Atender pedidos do portal".')),
+  const semRobo = (texto, dica) => corpo.replaceChildren(h('div', { class: 'conf bloco duvida' }, texto,
+    h('small', {}, dica || 'Para ligar: abra o Baixar NF-e, vá em Conferir entradas e marque "Atender pedidos do portal".')),
     botoes(h('button', { class: 'sec', onclick: robo }, 'Tentar de novo'), manual()));
   const acompanhar = b => {
     if (b.estado === 'feito') return pronto(b);
