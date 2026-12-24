@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+S8xkJTrkI0JnujwGLEg7se0GkUb+5e5JW5a/8lJvD4=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UbKh+BrTUwjyrsX6SoRCDiGd6iHT1I8l9YbRSTUfIaI=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -548,6 +548,7 @@ function janelaDetalhe(n) {
     li('Fornecedor', n.fornecedor), li('Marca', n.marca), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
     li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
     n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor)),
+    n.conferencia && n.conferencia.refs && li('Por referência', { ok: '✓ Conferida. ', nao: 'Não conferida. ', erro: 'Diferente. ' }[n.conferencia.refs] + n.conferencia.refsDetalhe),
     ab.map(d => li('Divergência', d.texto + (d.detalhe ? ': ' + d.detalhe : ''))),
     li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && n.cadastroPor + ', ' + quando(n.cadastroEm)),
     n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
@@ -589,7 +590,7 @@ function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
   const receber = fs => {
     for (const f of fs) {
       const ext = f.name.split('.').pop().toLowerCase();
-      if (!tipos.includes(ext)) { aviso('"' + f.name + '" não serve. Aceita: ' + tipos.join(', ').toUpperCase() + '.', true); continue; }
+      if (!tipos.includes(ext)) { aviso('"' + f.name + '" não serve. Aceita: ' + tipos.join(', ').toUpperCase() + '.' + (id === 'rel' && ext === 'pdf' ? ' No USE, exporte em Excel.' : ''), true); continue; }
       if (f.size > 10 * 1048576) { aviso('"' + f.name + '" passou de 10 MB.', true); continue; }
       arquivos = arquivos.filter(a => guardaTodos ? a.name !== f.name || a.size !== f.size : varios && a.name.split('.').pop().toLowerCase() !== ext).concat(f);
     }
@@ -783,11 +784,14 @@ async function lerRelatorio(f) {
     if (normal(l.B) === 'CONTASAPAGAR') noFim = true;
     else if (noFim) { if (dia(l.D) && typeof l.E === 'number') titulos.push({ venc: dia(l.D), valor: l.E }); }
     else if (!l.A && !l.B && typeof l.J === 'number' && !total) total = l;
-    else if (!l.A && l.B && dia(l.F) && dia(l.G) && l.H !== undefined) notas.push({ fornecedor: String(l.B), loja: Number(l.D), emissao: dia(l.F), entrada: dia(l.G), numero: String(l.H), quantidade: Number(l.J), valor: Number(l.P) });
+    else if (!l.A && l.B && dia(l.F) && dia(l.G) && l.H !== undefined) notas.push({ fornecedor: String(l.B), loja: Number(l.D), emissao: dia(l.F), entrada: dia(l.G), numero: String(l.H), quantidade: Number(l.J), valor: Number(l.P), porRef: new Map() });
+    else if (l.A && l.F !== undefined && typeof l.J === 'number' && notas.length) { const m = notas[notas.length - 1].porRef, r = String(l.F).trim(); m.set(r, (m.get(r) || 0) + l.J); }
   }
   if (!notas.length) erro('não tem nenhuma entrada nesse período.');
   const soma = k => notas.reduce((s, n) => s + n[k], 0);
   if (!total || Math.abs(soma('quantidade') - total.J) > 0.001 || Math.abs(soma('valor') - total.P) > 0.05) erro('os totais não fecham com as notas. Gere o relatório de novo.');
+  // Os itens só valem se a soma deles fechar com o total da nota.
+  notas.forEach(n => { const l = [...n.porRef].map(([ref, q]) => ({ ref, q })); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
   return { arquivo: f.name, notas, titulos };
 }
 function janelaAtualizar() {
@@ -812,6 +816,7 @@ function janelaAtualizar() {
       r.certas ? h('div', { class: 'conf bloco certo' }, '✓ ' + r.certas + (r.certas === 1 ? ' certa' : ' certas')) : null,
       bloco('errado', r.divergentes.length + ' com divergência', r.divergentes, 'Clique em Resolver na tabela para ver a diferença.'),
       bloco('duvida', r.faltamTitulos.length + ' sem títulos confirmados', r.faltamTitulos, 'A entrada está conferida. Gere o relatório individual de cada uma para conferir os títulos.'),
+      bloco('lendo', r.semReferencia.length + ' sem conferência por referência', r.semReferencia, 'Loja, total e valor foram conferidos, mas não reconheci todas as referências. Clique no número da nota para ver.'),
       bloco('duvida', r.duvidas.length + ' em dúvida', r.duvidas, 'Mais de uma nota parecida no portal. Confira na mão.'),
       bloco('lendo', r.foraDoPortal.length + ' fora do portal', r.foraDoPortal, 'Têm entrada no USE, mas o XML ainda não foi enviado para o portal.'),
       botoes(h('button', { class: 'sec', onclick: inicio }, 'Conferir outro'), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto'))].filter(Boolean));
