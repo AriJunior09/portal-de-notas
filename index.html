@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p9W59USqowleuCbWx57tdVwCwzFKQWR9VfaCHlOMuKg=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VXwtVjhgG6R3jrrtwEZpCtQPUG8v1o2ahCiEsM3omqk=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -853,7 +853,7 @@ function janelaConferir() {
     if (fechada) return;
     if (s.busca && (s.busca.estado === 'pedido' || s.busca.estado === 'buscando')) return acompanhar(s.busca);
     const prontos = s.pcs.filter(p => p.pronto), semUse = s.pcs.filter(p => !p.pronto);
-    if (!prontos.length) return semRobo(semUse.length ? 'O robô está aberto no computador de ' + semUse.map(p => p.nome).join(' e ') + ', mas falta entrar no USE lá.' : 'Nenhum computador está com o robô ligado agora.');
+    if (!prontos.length) return semRobo(semUse.length ? 'O robô está aberto no computador de ' + semUse.map(p => p.nome).join(' e ') + ', mas falta entrar no USE lá.' : 'Nenhum computador está com o robô ligado agora.', semUse.length ? 'Nesse computador, abra o Baixar NF-e, vá em Conferir entradas, clique em "Entrar no USE" e faça o login na janela que abrir.' : '');
     const ok = h('button', { class: 'pri', onclick: () => ocupar(ok, 'Chamando...', async () => { acompanhar((await gravar('roboPedir', {})).busca); }) }, 'Buscar no USE');
     corpo.replaceChildren(h('p', {}, 'O robô busca no USE a entrada das notas que faltam e confere tudo aqui.'),
       h('p', { class: 'conf certo' }, '✓ Robô ligado no computador de ' + prontos.map(p => p.nome).join(' e ') + '.'), botoes(manual(), ok));
