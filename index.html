@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+S8xkJTrkI0JnujwGLEg7se0GkUb+5e5JW5a/8lJvD4=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Portal de Notas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314233c'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef1f5;color:#17202e;font:15px/1.35 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #6aa3ff;outline-offset:2px}
+[hidden]{display:none!important}
+.pri,.sec{font-weight:600;border-radius:6px;padding:0 18px;min-height:42px;white-space:nowrap;border:1px solid transparent}
+.pri{background:#1d5fc4;color:#fff}.pri:hover:enabled{background:#174fa6}
+.pri.verde{background:#17693f}.pri.verde:hover:enabled{background:#115231}
+.sec{background:#fff;border-color:#b9c2cf}.sec:hover:enabled{background:#f3f6fa}
+.pri.vermelho{background:#b3261e}.pri.vermelho:hover:enabled{background:#8f1d17}
+.link{color:#1d5fc4;font-weight:600;padding:8px 6px}.link:hover{text-decoration:underline}
+.perigo{color:#a3130c}
+.largo{width:100%;min-height:48px}
+.mut{color:#5d697b}
+/* entrada */
+.entrada{min-height:100vh;background:#14233c;display:grid;place-items:center;padding:20px}
+.cartao{width:100%;max-width:420px;background:#fff;border-radius:10px;padding:38px 36px 32px}
+.cartao h1{margin:0;font-size:27px}.sub{margin:6px 0 26px;color:#4b586b}.rod{text-align:center;color:#4b586b;font-size:14px;margin:18px 0 0}
+.campo{margin-bottom:18px}.campo label,.campo .rot{display:block;font-size:14px;color:#4b586b;margin-bottom:6px}
+.campo input:not([type=file]),.campo select,.lin input,.lin select,textarea,dialog select{width:100%;min-height:44px;border:1px solid #8d99aa;border-radius:6px;padding:8px 12px;background:#fff}
+textarea{resize:vertical;display:block}
+.comver{position:relative}.comver input{padding-right:90px!important}.ver{position:absolute;right:4px;top:0;height:44px;padding:0 10px;color:#1d5fc4;font-weight:600;font-size:14px}
+.errologin{color:#a3130c;font-weight:600;margin:0}.errologin:not(:empty){margin-bottom:14px}
+/* topo */
+header{background:#14233c;color:#fff;padding:14px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.marca b{font-size:21px;margin-right:14px}.marca span,.usu span{color:#c3cede}
+.usu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.eu b{color:#fff;margin-right:7px}
+.claro{background:#fff;color:#14233c;font-weight:600;border-radius:5px;padding:9px 15px}.vazado{border:1px solid #7f90ac;border-radius:5px;padding:8px 14px}
+.painel{padding:24px 28px 28px;max-width:1700px;margin:auto}
+.cartoes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.k{background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:12px 18px;display:flex;align-items:baseline;gap:11px;text-align:left}
+.k:hover{border-color:#8d99aa}.k.ativo{border-color:#1d5fc4;box-shadow:inset 0 0 0 1px #1d5fc4}
+.k strong{font-size:29px}.g strong{color:#17693f}.y strong{color:#8a5700}.r strong{color:#b3261e}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:20px 0 16px}
+.f{flex:1 1 130px;max-width:190px;min-width:0}.rot{display:block;font-size:13px;color:#4b586b;margin-bottom:5px}
+.sel{width:100%;height:42px;background:#fff;border:1px solid #8d99aa;border-radius:6px;padding:0 12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.sel{padding-right:28px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2317202e'/%3E%3C/svg%3E") no-repeat right 11px center}
+.acoes{display:flex;gap:10px;margin-left:auto}
+/* menus */
+.menu{position:absolute;z-index:20;min-width:270px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #c3cbd7;border-radius:8px;box-shadow:0 14px 34px rgba(20,35,60,.28);padding:6px 0;overflow:hidden}
+.lista{max-height:min(430px,60vh);overflow:auto}
+.item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer}.item:hover,.item:focus-within{background:#eaf1fc}
+.item span{flex:1}.item b,.op b{color:#4b586b;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#1d5fc4;flex:none}
+s{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.procura{display:block;width:calc(100% - 24px);margin:6px 12px 8px;height:40px;border:1px solid #8d99aa;border-radius:6px;padding:0 12px}
+.pe{width:100%;text-align:left;padding:12px 16px;border-top:1px solid #e4e8ee;margin-top:6px;color:#1d5fc4;font-weight:600}
+.op{display:flex;justify-content:space-between;gap:24px;width:100%;padding:11px 18px;text-align:left}.op:hover:enabled,.op:focus-visible{background:#eaf1fc}
+.vazio,.dica{color:#4b586b;font-size:13px;margin:0;padding:10px 16px}.miolo .dica{padding:0;margin-bottom:16px}
+.datas{display:flex;padding:0}.atalhos{display:flex;flex-direction:column;padding:8px 0;border-right:1px solid #e4e8ee}.atalhos button{padding:10px 18px;text-align:left;white-space:nowrap}.atalhos button:hover{background:#eaf1fc}
+.entre{padding:14px 16px;display:flex;flex-direction:column;gap:5px}.entre label{font-size:13px;color:#4b586b}.entre input{height:40px;border:1px solid #8d99aa;border-radius:6px;padding:0 10px;margin-bottom:6px}
+/* tabela */
+.caixa{background:#fff;border:1px solid #d5dbe4;border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{text-align:left;font-size:13px;color:#4b586b;background:#f7f9fb;padding:0 8px;height:42px;white-space:nowrap}
+th button{font-weight:700;height:42px}th button:hover{color:#17202e}th i{font-style:normal;display:inline-block;width:14px;margin-left:2px;text-align:center;color:#9aa5b4}th i.on{color:#1d5fc4;font-weight:800}th button:hover i{color:#1d5fc4}
+td{padding:0 8px;height:66px;border-top:1px solid #e4e8ee;white-space:nowrap}
+.meio{text-align:center}
+tr.bad td{background:#fff6f5}
+@media(hover:hover){tbody tr:not(.nada):hover td{background:#eaf1fc}}
+tr.hv td,tr:focus-within td{background:#eaf1fc}
+.nf{font-weight:700;font-size:16px;padding:8px 0}.nf:hover{text-decoration:underline}
+.mar{font-weight:600;padding:8px 0}button.mar:hover{text-decoration:underline dotted;text-underline-offset:4px}
+.c{display:inline-block;font-size:13px;font-weight:700;border-radius:5px;padding:4px 9px;line-height:18px}
+.ok{background:#dcf2e5;color:#145a36}.no{background:#fbdcd9;color:#98201a}.wa{background:#fdecc4;color:#744800}.in{background:#dfeafc;color:#174a99}.maisn{margin-left:5px}
+.al{position:relative;height:26px;display:inline-flex;align-items:center;vertical-align:middle}
+.al time,.al .M{position:absolute;left:50%;transform:translateX(-50%);top:27px;line-height:15px;visibility:hidden}
+.al time{font-size:12px;color:#33435a}
+.al .M{font-size:14px;color:#66758a;padding:0 9px 3px}.al .M:hover{color:#17202e}.al .M.on{visibility:visible;color:#c4120b;font-weight:800}
+tr.hv time,tr.hv .M,tr:focus-within time,tr:focus-within .M{visibility:visible}
+@media(hover:hover){tr:hover time,tr:hover .M{visibility:visible}}
+.bx{display:grid;place-items:center;width:24px;height:24px;border:2px solid #7b8899;border-radius:5px;background:#fff;position:relative}
+.bx.on{background:#1d5fc4;border-color:#1d5fc4}button.bx::after{content:"";position:absolute;inset:-10px}.bcad:hover{background:#c5e8d3}
+th:first-child,td:first-child{padding-left:14px}
+.dv{display:flex;align-items:center;gap:8px}.res{min-height:34px;padding:0 13px;font-size:13px;margin-left:auto}
+.bobs{padding:7px;vertical-align:middle}.ico{display:block;width:26px;height:26px}.ico svg{display:block;width:100%;height:100%}.bx .ico{width:20px;height:20px}
+.arq{font-weight:600;font-size:13px;color:#1d5fc4;border:1px solid #b5cbee;border-radius:5px;padding:7px 8px;margin-right:4px;background:#fff}.arq:hover{background:#eaf1fc}.arq.pedido{color:#a3130c;border-color:#efb4b0}
+.nada td{text-align:center;color:#4b586b;height:120px}
+.pe-tabela{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;color:#4b586b;font-size:14px}
+.arq.falta{border-style:dashed;border-color:#b87400;color:#744800;background:#fffaf0}.tres{width:28px;height:34px;border-radius:5px;font-size:20px;font-weight:700;line-height:1;color:#4b586b;vertical-align:middle}.tres:hover{background:rgba(20,35,60,.1)}
+.op.perigo{color:#a3130c}
+/* janelas */
+dialog{border:0;border-radius:10px;padding:0;width:560px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);box-shadow:0 18px 50px rgba(20,35,60,.4);color:inherit}
+dialog.estreita{width:430px}dialog::backdrop{background:rgba(20,35,60,.42)}
+.topo{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 12px 14px 24px;border-bottom:1px solid #e4e8ee;z-index:1}.topo h2{margin:0;font-size:18px}
+.x{width:40px;height:40px;border-radius:6px;font-weight:700}.x:hover{background:rgba(20,35,60,.08)}
+.miolo{padding:18px 24px 22px}.miolo p{margin:0 0 16px;overflow-wrap:anywhere}.qual{font-weight:600}
+.bts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}.conta,.bts>.perigo{margin-right:auto}.conta{font-size:13px;color:#4b586b}
+.postit{background:#fff3b0;width:440px}.postit .topo{background:#ffe27a;border-color:#d9bd4a}.postit .conta{color:#5c4a08}.postit textarea{background:#fffbe3;border-color:#a88d26}.lido{white-space:pre-wrap;min-height:90px;line-height:1.5}
+.divs{border:1px solid #d5dbe4;border-radius:8px;margin-bottom:16px;overflow:hidden}.divs+.sec{margin-bottom:16px}small{display:block;font-size:13px;color:#4b586b;margin-top:2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{color:#4b586b}dd{margin:0;font-weight:500;overflow-wrap:anywhere}dl ul{margin:0;padding:0;list-style:none}.chave{font-size:13px}
+.oculto{position:absolute;opacity:0;width:1px;height:1px}.oculto:focus-visible+.dz{outline:3px solid #6aa3ff;outline-offset:2px}
+.campo label.dz{border:2px dashed #8d99aa;border-radius:8px;background:#f7f9fc;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#17202e;font-size:15px;margin:0;text-align:center;padding:12px}.dz.em{background:#eaf1fc!important;border-color:#1d5fc4!important}.dz u{color:#1d5fc4;font-weight:600}
+.fl{display:flex;align-items:center;gap:12px;border:1px solid #d5dbe4;border-radius:8px;padding:8px 8px 8px 12px;margin-top:10px}.fl span{flex:1;overflow-wrap:anywhere}.ex{background:#dfeafc;color:#174a99;font-size:12px;border-radius:5px;padding:7px 8px}
+.lin{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e9edf2}form.lin{border:0;padding-bottom:14px}.lin .cresce{flex:1}.lin input{flex:2;min-width:0}.lin select{flex:1;min-width:110px;width:auto}.lin.off .cresce{opacity:.6}.fixo{color:#5d697b;font-size:13px;padding:8px 6px}
+.miolo h3{font-size:13px;color:#4b586b;margin:14px 0 6px}
+.conf{margin:0!important;border-radius:8px;font-weight:600}.conf:not(:empty){padding:11px 14px;margin:-6px 0 18px!important}.conf.lendo{background:#f3f5f8;color:#4b586b}.conf.certo{background:#dcf2e5;color:#145a36}.conf.errado{background:#fbdcd9;color:#98201a}.conf.duvida{background:#fdecc4;color:#744800}
+.bloco{display:block;padding:12px 14px!important;margin:0 0 10px!important}.bloco small{color:inherit;font-weight:400}.bloco ul{margin:8px 0 0;padding:0;list-style:none;max-height:170px;overflow:auto;font-weight:400}.bloco li{padding:3px 0}.placar strong{font-size:26px}.tit{font-weight:600;color:#17202e}.divs .item{align-items:flex-start}.divs .item+.item{border-top:1px solid #e4e8ee}
+.arqlin{padding:10px 0}.arqlin .ex{min-width:62px;text-align:center}.ex.falta{background:#fdecc4;color:#744800}
+.provisoria{font:700 24px/1.2 Consolas,Menlo,monospace;letter-spacing:2px;text-align:center;background:#f3f5f8;border-radius:8px;padding:16px;user-select:all}
+.aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#17202e;color:#fff;border-radius:8px;padding:13px 20px;z-index:50;max-width:calc(100vw - 32px);box-shadow:0 8px 26px rgba(0,0,0,.3)}.aviso.erro{background:#98201a}
+@media(max-width:1000px){header{padding:14px 18px}.painel{padding:18px}.cartoes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:760px){
+  .cartoes{grid-template-columns:1fr 1fr;gap:8px}.k{padding:9px 12px;gap:8px;font-size:14px}.k strong{font-size:22px}
+  .f{flex:1 1 44%;max-width:none}.acoes{width:100%}.acoes button{flex:1}.cartao{padding:28px 22px}#hora{display:none}
+  .caixa{background:none;border:0;overflow:visible}thead{display:none}table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 10px;background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:14px;margin-bottom:10px}
+  tr.bad{background:#fff6f5!important;border-color:#efc4c0}td,tr td{display:block;height:auto;border:0;padding:0;white-space:normal;background:none!important}
+  td::before{content:attr(data-rot);display:block;font-size:12px;color:#4b586b;margin-bottom:4px}.meio{text-align:left}.bobs{padding:0}
+  td[data-rot="Emissão"],td[data-rot="Obs"]{order:0}td[data-rot="Divergência"]{grid-column:2/-1}td[data-rot="Obs"]{order:1}td[data-rot="Baixar"]{order:2;grid-column:2/-1}
+  td:first-child{padding-left:0}.dv{flex-wrap:wrap}.res{margin-left:0;min-height:42px}.nada{display:block!important}.nada td::before{display:none}.al{height:auto;flex-direction:column;align-items:flex-start;gap:3px}.al time,.al .M{position:static;transform:none;visibility:visible}.al .M{padding:4px 12px 4px 0;min-height:30px}.arq{padding:11px 13px}.tres{width:44px;height:42px}.lin{flex-wrap:wrap}.datas{flex-direction:column}.atalhos{border:0;border-bottom:1px solid #e4e8ee}
+}
+@media print{header .usu,.filtros,.pe-tabela button{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><main class="entrada"><p style="color:#fff">Carregando...</p></main></div>
+<noscript>O Portal de Notas precisa do JavaScript ligado no navegador.</noscript>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbwavac4sGp7BQBTS5es_S-EmP3fuEgzj6a__bC20Qu0Wzh-uNPw4jhYLx1c1h-8GLY8/exec';
+
+/* ---------- ajudantes ---------- */
+const $ = s => document.querySelector(s);
+/** Cria elemento. Todo dado entra como texto, nunca como HTML. */
+function h(tag, attrs, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else if (k in e && typeof v !== 'string') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...filhos.flat(9).filter(f => f !== null && f !== undefined && f !== false));
+  return e;
+}
+const ICONES = {
+  mais: '<circle cx="13" cy="13" r="11.5" fill="#2f9e44"/><path d="M13 7.5v11M7.5 13h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  nota: '<path d="M4 3.5h18v13l-6 6H4z" fill="#ffe27a" stroke="#8a6a00" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 16.5h-6v6" fill="#f3c93a" stroke="#8a6a00" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8.5h10M8 12.5h7" stroke="#8a6a00" stroke-width="1.6" stroke-linecap="round"/>',
+  certo: '<path d="M6 13.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icone(nome) {
+  const s = document.createElement('span');
+  s.className = 'ico';
+  s.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true">' + ICONES[nome] + '</svg>'; // só desenhos fixos acima
+  return s;
+}
+const normal = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const dataBR = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const quando = d => d ? dataBR(d) + ' às ' + d.slice(11, 16) : '';
+const reais = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+/* ---------- estado ---------- */
+const E = {
+  token: null, eu: null, notas: [], tudo: false, status: [], marcas: [], lojas: [],
+  f: { lojas: new Set(), marcas: new Set(), status: new Set(), de: '', ate: '', busca: '' },
+  ordem: { col: 'emissao', desc: true }, limite: 200, recem: new Set()
+};
+const pode = (...p) => E.eu && p.includes(E.eu.perfil);
+/** Colunas de data: a setinha fica sempre à vista e a mais nova vem primeiro. */
+const COM_SETA = ['emissao', 'cadastro', 'entrada'];
+const COR_ERRO = ['entrada_erro', 'titulos_erro', 'titulos_nao_lancados', 'complementar'];
+const DIVERGENCIAS = ['conferir_titulos', 'entrada_erro', 'titulos_erro', 'titulos_nao_lancados', 'complementar'];
+const guarda = {
+  ler() { try { return localStorage.getItem('fiscalhub'); } catch (e) { return null; } },
+  por(v) { try { v ? localStorage.setItem('fiscalhub', v) : localStorage.removeItem('fiscalhub'); } catch (e) { /* sem armazenamento */ } }
+};
+
+/* ---------- servidor ---------- */
+class Falha extends Error { constructor(r) { super(r.erro); this.codigo = r.codigo; this.extra = r.extra || {}; } }
+async function chamar(acao, dados) {
+  const corte = new AbortController();
+  const relogio = setTimeout(() => corte.abort(), 90000);
+  let r;
+  try {
+    const resp = await fetch(API, { method: 'POST', body: JSON.stringify({ ...dados, acao, token: E.token }), signal: corte.signal });
+    r = await resp.json();
+  } catch (e) {
+    throw new Falha({ codigo: 'REDE', erro: 'Não consegui falar com o servidor. Confira a internet e tente de novo.' });
+  } finally { clearTimeout(relogio); }
+  if (r.ok) return r.dados;
+  if (r.codigo === 'SESSAO' && E.token) { encerrar(); aviso(r.erro, true); }
+  throw new Falha(r);
+}
+/** Gravações saem em ordem, uma de cada vez. */
+let fila = Promise.resolve();
+function gravar(acao, dados) {
+  const p = fila.then(() => chamar(acao, dados));
+  fila = p.catch(() => {});
+  return p;
+}
+function aviso(texto, erro) {
+  const a = h('div', { class: 'aviso' + (erro ? ' erro' : ''), role: erro ? 'alert' : 'status' }, texto);
+  // Janela aberta fica por cima de tudo: o aviso precisa ir dentro dela.
+  (document.querySelector('dialog[open]') || document.body).append(a);
+  setTimeout(() => a.remove(), erro ? 7000 : 3500);
+}
+function trocarNota(n) {
+  const i = E.notas.findIndex(x => x.chave === n.chave);
+  if (i >= 0) E.notas[i] = n; else E.notas.unshift(n);
+  desenhar();
+}
+/** Desliga o botão enquanto trabalha e mostra o erro se houver. */
+async function ocupar(botao, texto, fn) {
+  const antes = botao.textContent;
+  botao.disabled = true; botao.textContent = texto;
+  try { return await fn(); }
+  catch (e) { if (e.codigo !== 'SESSAO') aviso(e.message, true); if (!(e instanceof Falha)) console.error(e); }
+  finally { botao.disabled = false; botao.textContent = antes; }
+}
+
+/* ---------- login ---------- */
+function campoSenha(id, rotulo, auto) {
+  const inp = h('input', { id, type: 'password', autocomplete: auto, required: true, maxlength: '200' });
+  const ver = h('button', { type: 'button', class: 'ver', 'aria-pressed': 'false', onclick() {
+    const mostra = inp.type === 'password';
+    inp.type = mostra ? 'text' : 'password';
+    ver.textContent = mostra ? 'Ocultar' : 'Mostrar'; ver.setAttribute('aria-pressed', String(mostra));
+  } }, 'Mostrar');
+  return h('div', { class: 'campo' }, h('label', { for: id }, rotulo), h('div', { class: 'comver' }, inp, ver));
+}
+function telaEntrada(titulo, sub, campos, botaoTexto, rodape, enviar) {
+  const erro = h('p', { class: 'errologin', role: 'alert' });
+  const botao = h('button', { class: 'pri largo' }, botaoTexto);
+  const form = h('form', { class: 'cartao', async onsubmit(ev) {
+    ev.preventDefault(); erro.textContent = ''; botao.disabled = true; botao.textContent = 'Aguarde...';
+    try { await enviar(); } catch (e) { erro.textContent = e.message; }
+    botao.disabled = false; botao.textContent = botaoTexto;
+  } }, h('h1', {}, titulo), h('p', { class: 'sub' }, sub), campos, erro, botao, rodape && h('p', { class: 'rod' }, rodape));
+  document.querySelectorAll('dialog').forEach(d => d.remove());
+  $('#app').replaceChildren(h('main', { class: 'entrada' }, form));
+  form.querySelector('input').focus();
+}
+function telaLogin() {
+  telaEntrada('Portal de Notas', 'Universo Shoes', [
+    h('div', { class: 'campo' }, h('label', { for: 'usuario' }, 'Usuário'),
+      h('input', { id: 'usuario', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true, maxlength: '30' })),
+    campoSenha('senha', 'Senha', 'current-password')
+  ], 'Entrar', 'Esqueceu a senha? Fale com o administrador.', async () => {
+    const senha = $('#senha').value;
+    const r = await chamar('login', { usuario: $('#usuario').value, senha });
+    E.token = r.token; guarda.por(r.token);
+    if (r.trocarSenha) telaSenha(senha, true); else await iniciar();
+  });
+}
+function telaSenha(atual, primeira) {
+  telaEntrada(primeira ? 'Crie sua senha' : 'Trocar senha', 'Pelo menos 8 caracteres, com letras e números.', [
+    !atual && campoSenha('atual', 'Senha atual', 'current-password'),
+    campoSenha('nova', 'Senha nova', 'new-password'), campoSenha('repete', 'Repita a senha nova', 'new-password')
+  ].filter(Boolean), 'Salvar senha', '', async () => {
+    if ($('#nova').value !== $('#repete').value) throw new Error('As duas senhas não estão iguais.');
+    await chamar('trocarSenha', { atual: atual || $('#atual').value, nova: $('#nova').value });
+    await iniciar(); aviso('Senha salva.');
+  });
+}
+function encerrar() { E.token = null; E.eu = null; E.notas = []; E.tudo = false; guarda.por(null); telaLogin(); }
+
+/* ---------- carregar ---------- */
+async function iniciar() {
+  periodo('mes');
+  await carregar();
+  montar(); desenhar();
+}
+let pedidoAtual = 0;
+async function carregar() {
+  const meu = ++pedidoAtual;
+  const semData = !!E.f.busca;
+  const r = await chamar('listar', semData ? {} : { de: E.f.de, ate: E.f.ate });
+  if (meu !== pedidoAtual) return; // chegou atrasado: já existe um pedido mais novo
+  Object.assign(E, { eu: r.eu, notas: r.notas, status: r.status, marcas: r.marcas, lojas: r.lojas, tudo: semData, usoEm: r.atualizadoEm, usoPor: r.atualizadoPor });
+  E.hora = new Date().toTimeString().slice(0, 5);
+}
+async function recarregar() {
+  const b = $('#atualizar');
+  if (b) await ocupar(b, 'Carregando...', carregar);
+  if (E.eu && $('#corpo')) desenhar();
+}
+const ATALHOS = [['hoje', 'Hoje'], ['7dias', 'Últimos 7 dias'], ['mes', 'Este mês'], ['passado', 'Mês passado'], ['tudo', 'Todas as datas']];
+function periodo(qual) {
+  const h0 = new Date(), a = h0.getFullYear(), m = h0.getMonth();
+  const [de, ate] = {
+    hoje: [h0, h0], '7dias': [new Date(a, m, h0.getDate() - 6), h0], mes: [new Date(a, m, 1), new Date(a, m + 1, 0)],
+    passado: [new Date(a, m - 1, 1), new Date(a, m, 0)], tudo: [null, null]
+  }[qual];
+  E.f.de = de ? iso(de) : ''; E.f.ate = ate ? iso(ate) : '';
+}
+
+/* ---------- filtros e ordem ---------- */
+function filtradas(semStatus) {
+  const f = E.f, busca = f.busca.replace(/\D/g, '');
+  let l = E.notas.filter(n =>
+    (!f.lojas.size || f.lojas.has(n.loja)) && (!f.marcas.size || f.marcas.has(n.marca)) &&
+    (semStatus || !f.status.size || n.status.some(s => f.status.has(s))) &&
+    (!busca || n.numero.includes(busca) || (busca.length === 44 && n.chave === busca)));
+  const { col, desc } = E.ordem;
+  const v = { loja: n => n.loja, numero: n => Number(n.numero), marca: n => normal(n.marca), emissao: n => n.emissao + n.enviadaEm,
+    cadastro: n => n.cadastroEm, entrada: n => n.entradaEm, titulos: n => n.titulos, divergencia: n => abertas(n).length }[col];
+  l = l.slice().sort((a, b) => { const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : 0) * (desc ? -1 : 1) || (a.emissao < b.emissao ? 1 : a.emissao > b.emissao ? -1 : 0); });
+  if (busca) l.sort((a, b) => b.numero.startsWith(busca) - a.numero.startsWith(busca));
+  return l;
+}
+const abertas = n => n.divergencias.filter(d => !d.resolvida);
+const nomeStatus = id => (E.status.find(s => s.id === id) || { nome: id }).nome;
+
+/* ---------- menus suspensos ---------- */
+let menuAberto = null;
+function fecharMenu(devolveFoco) {
+  if (!menuAberto) return;
+  const { painel, botao } = menuAberto; menuAberto = null;
+  painel.remove(); botao.setAttribute('aria-expanded', 'false'); if (devolveFoco) botao.focus();
+}
+function abrirMenu(botao, painel) {
+  if (menuAberto) { const mesmo = menuAberto.botao === botao; fecharMenu(); if (mesmo) return; }
+  painel.classList.add('menu'); document.body.append(painel);
+  const r = botao.getBoundingClientRect(), larg = painel.offsetWidth;
+  painel.style.top = r.bottom + scrollY + 6 + 'px';
+  painel.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - larg - 8)) + 'px';
+  botao.setAttribute('aria-expanded', 'true'); menuAberto = { painel, botao };
+  const alvo = painel.querySelector('input,button'); if (alvo) alvo.focus({ preventScroll: true });
+}
+document.addEventListener('mousedown', e => { if (menuAberto && !menuAberto.painel.contains(e.target) && !menuAberto.botao.contains(e.target)) fecharMenu(); });
+document.addEventListener('keydown', e => {
+  if (!menuAberto) return;
+  if (e.key === 'Escape') { e.preventDefault(); fecharMenu(true); return; }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const l = [...menuAberto.painel.querySelectorAll('input,button')].filter(x => x.offsetParent && x.type !== 'date');
+  const i = l.indexOf(document.activeElement); if (i < 0) return;
+  e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus();
+});
+
+/** Lista com caixinhas; "buscar" liga o campo de digitar. */
+function menuLista(botao, itens, conjunto, buscar, rodape) {
+  const lista = h('div', { class: 'lista' });
+  const mostrar = t => {
+    const alvo = normal(t);
+    const vis = itens.filter(i => !alvo || [i.nome, ...(i.apelidos || [])].some(x => normal(x).includes(alvo)));
+    lista.replaceChildren(...vis.map(i => h('label', { class: 'item' },
+      h('input', { type: 'checkbox', checked: conjunto.has(i.id), onchange(e) { e.target.checked ? conjunto.add(i.id) : conjunto.delete(i.id); E.limite = 200; desenhar(); } }),
+      i.cor && bolinha(i.cor), h('span', {}, i.nome), h('b', {}, i.qtd || ''))));
+    if (!vis.length) lista.append(h('p', { class: 'vazio' }, 'Nada encontrado.'));
+  };
+  mostrar('');
+  abrirMenu(botao, h('div', {},
+    buscar && h('input', { class: 'procura', placeholder: buscar, 'aria-label': buscar, oninput: e => mostrar(e.target.value),
+      onkeydown(e) { if (e.key === 'Enter') { const c = lista.querySelector('input'); if (c) c.click(); } } }),
+    lista, rodape));
+}
+const bolinha = cor => { const s = h('s', {}); s.style.background = cor; return s; };
+const contar = (lista, fn) => { const m = new Map(); lista.forEach(n => [].concat(fn(n)).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return m; };
+
+/* ---------- moldura da tela ---------- */
+function montar() {
+  const campo = (id, rot, fn) => h('div', { class: 'f' }, h('span', { class: 'rot', id: 'r-' + id }, rot),
+    h('button', { id: 'f-' + id, class: 'sel', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-labelledby': 'r-' + id + ' f-' + id, onclick: e => fn(e.currentTarget) }));
+  const col = (id, nome) => h('th', { scope: 'col', 'data-col': id }, h('button', { onclick() {
+    // Clicar de novo desfaz e volta para a emissão mais nova. Na própria emissão, inverte.
+    const maiorPrimeiro = COM_SETA.includes(id) || id === 'divergencia';
+    E.ordem = E.ordem.col !== id ? { col: id, desc: maiorPrimeiro } : { col: 'emissao', desc: id === 'emissao' ? !E.ordem.desc : true }; desenhar();
+  } }, nome, h('i', { 'aria-hidden': 'true' })));
+  let espera;
+  $('#app').replaceChildren(
+    h('header', {}, h('div', { class: 'marca' }, h('b', {}, 'Portal de Notas'), h('span', {}, 'Universo Shoes')),
+      h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'claro', onclick: janelaAtualizar }, 'Atualizar'),
+        h('span', { class: 'eu' }, h('b', {}, E.eu.nome), { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro' }[E.eu.perfil]),
+        h('button', { class: 'vazado', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuAjustes(e.currentTarget) }, 'Menu'))),
+    h('main', { class: 'painel' },
+      h('div', { class: 'cartoes', id: 'cartoes' }),
+      h('div', { class: 'filtros' },
+        campo('loja', 'Loja', b => { const c = contar(E.notas, n => n.loja); menuLista(b, E.lojas.map(l => ({ id: l, nome: 'Loja ' + l, qtd: c.get(l) })), E.f.lojas); }),
+        campo('marca', 'Marca', b => { const c = contar(E.notas, n => n.marca);
+          menuLista(b, E.marcas.filter(m => c.has(m.nome) || E.f.marcas.has(m.nome)).map(m => ({ id: m.nome, nome: m.nome, apelidos: m.apelidos, qtd: c.get(m.nome) || 0 })).sort((x, y) => y.qtd - x.qtd || x.nome.localeCompare(y.nome)), E.f.marcas, 'Digite a marca'); }),
+        campo('status', 'Status', b => { const c = contar(filtradas(true), n => n.status);
+          menuLista(b, E.status.map(s => ({ ...s, qtd: c.get(s.id) })), E.f.status, null,
+            pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar status')); }),
+        campo('de', 'Período de', menuDatas), campo('ate', 'Até', menuDatas),
+        h('div', { class: 'f' }, h('label', { class: 'rot', for: 'busca' }, 'Número da nota'),
+          h('input', { id: 'busca', class: 'sel', inputmode: 'numeric', placeholder: 'Buscar', autocomplete: 'off', oninput(e) {
+            E.f.busca = e.target.value.trim(); E.limite = 200; desenhar(); clearTimeout(espera);
+            if (!!E.f.busca !== E.tudo) espera = setTimeout(async () => { try { await carregar(); desenhar(); } catch (x) { aviso(x.message, true); } }, 350);
+          } })),
+        h('div', { class: 'acoes' },
+          pode('admin', 'cadastro') && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar nota'),
+          h('button', { class: 'pri', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuExportar(e.currentTarget) }, 'Exportar ▾'))),
+      h('div', { class: 'caixa' }, h('table', {}, h('thead', {}, h('tr', {},
+        col('loja', 'Loja'), col('numero', 'Nº da nota'), col('marca', 'Marca'), col('emissao', 'Emissão'), col('cadastro', 'Cadastro'),
+        col('entrada', 'Entrada'), col('titulos', 'Títulos'), col('divergencia', 'Divergência'),
+        h('th', { scope: 'col', class: 'meio' }, 'Obs'), h('th', { scope: 'col' }, 'Baixar'))), h('tbody', { id: 'corpo' }))),
+      h('div', { class: 'pe-tabela' }, h('span', { id: 'conta', role: 'status' }), h('button', { id: 'mais', class: 'link', onclick() { E.limite += 200; desenhar(); } }, 'Mostrar mais'),
+        h('button', { id: 'limpar', class: 'link', onclick: limpar }, 'Limpar filtros'))));
+}
+async function limpar() {
+  ['lojas', 'marcas', 'status'].forEach(k => E.f[k].clear()); E.f.busca = ''; $('#busca').value = ''; periodo('mes'); await recarregar();
+}
+function menuDatas(botao) {
+  const muda = async () => { fecharMenu(true); E.limite = 200; desenhar(); await recarregar(); };
+  const de = h('input', { type: 'date', id: 'd-de', value: E.f.de }), ate = h('input', { type: 'date', id: 'd-ate', value: E.f.ate });
+  abrirMenu(botao, h('div', { class: 'datas' },
+    h('div', { class: 'atalhos' }, ATALHOS.map(([id, nome]) => h('button', { onclick() { periodo(id); muda(); } }, nome))),
+    h('div', { class: 'entre' }, h('label', { for: 'd-de' }, 'De'), de, h('label', { for: 'd-ate' }, 'Até'), ate,
+      h('button', { class: 'pri', onclick() {
+        if (de.value && ate.value && de.value > ate.value) return aviso('A data "De" está depois da data "Até".', true);
+        E.f.de = de.value; E.f.ate = ate.value; muda();
+      } }, 'Aplicar'))));
+}
+function menuAjustes(botao) {
+  const item = (nome, fn) => h('button', { class: 'op', onclick() { fecharMenu(); fn(); } }, nome);
+  abrirMenu(botao, h('div', {}, pode('admin') && [item('Usuários', janelaUsuarios), item('Juntar marcas', janelaMarcas)],
+    pode('admin', 'financeiro') && item('Cadastro de status', janelaStatus), item('Trocar minha senha', () => telaSenha('', false)),
+    item('Sair', () => { chamar('sair').catch(() => {}); encerrar(); })));
+}
+
+/* ---------- tabela ---------- */
+function desenhar() {
+  if (!$('#corpo')) return;
+  const f = E.f, um = (c, todos, nome) => c.size === 0 ? todos : c.size === 1 ? nome([...c][0]) : c.size + ' escolhidos';
+  $('#f-loja').textContent = um(f.lojas, 'Todas as lojas', x => 'Loja ' + x);
+  $('#f-marca').textContent = um(f.marcas, 'Todas', x => x);
+  $('#f-status').textContent = um(f.status, 'Todos', nomeStatus);
+  $('#f-de').textContent = f.busca ? 'Todas' : dataBR(f.de) || 'Início'; $('#f-ate').textContent = f.busca ? 'Todas' : dataBR(f.ate) || 'Hoje';
+  $('#hora').textContent = E.usoEm ? 'Entradas atualizadas em ' + quando(E.usoEm) : 'Entradas ainda não conferidas'; $('#hora').title = (E.usoPor ? 'Por ' + E.usoPor + '. ' : '') + 'Lista carregada às ' + E.hora;
+
+  const base = filtradas(true), tem = ids => base.filter(n => n.status.some(s => ids.includes(s))).length;
+  $('#cartoes').replaceChildren(...[
+    ['notas', base.length, [], ''], ['conferidas', tem(['conferida', 'resolvida']), ['conferida', 'resolvida'], 'g'],
+    ['aguardando cadastro', tem(['ag_cadastro']), ['ag_cadastro'], 'y'], ['aguardando entrada', tem(['ag_entrada', 'ag_titulos']), ['ag_entrada', 'ag_titulos'], 'y'],
+    ['com divergência', tem(DIVERGENCIAS), DIVERGENCIAS, 'r']
+  ].map(([nome, qtd, ids, cor]) => {
+    const ativo = ids.length === f.status.size && ids.every(i => f.status.has(i));
+    return h('button', { class: 'k ' + cor + (ativo && ids.length ? ' ativo' : ''), 'aria-pressed': String(ativo), onclick() {
+      f.status.clear(); if (!ativo) ids.forEach(i => f.status.add(i)); E.limite = 200; desenhar();
+    } }, h('strong', {}, qtd), h('span', {}, nome));
+  }));
+
+  document.querySelectorAll('th[data-col]').forEach(t => {
+    const a = t.dataset.col === E.ordem.col;
+    t.setAttribute('aria-sort', a ? (E.ordem.desc ? 'descending' : 'ascending') : 'none');
+    const i = t.querySelector('i');
+    i.textContent = a ? (E.ordem.desc ? '↓' : '↑') : COM_SETA.includes(t.dataset.col) ? '↓' : ''; i.className = a ? 'on' : '';
+  });
+  const l = filtradas(), foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.foco : null;
+  $('#corpo').replaceChildren(...l.slice(0, E.limite).map(linha));
+  if (!l.length) $('#corpo').append(h('tr', { class: 'nada' }, h('td', { colspan: '10' }, E.notas.length ? 'Nenhuma nota com esses filtros.' : 'Nenhuma nota neste período.')));
+  if (foco) { const e = document.querySelector('[data-foco="' + CSS.escape(foco) + '"]'); if (e) e.focus({ preventScroll: true }); }
+  $('#conta').textContent = 'Mostrando ' + Math.min(l.length, E.limite) + ' de ' + l.length + ' notas';
+  $('#mais').hidden = l.length <= E.limite;
+  $('#limpar').hidden = !(f.lojas.size || f.marcas.size || f.status.size || f.busca);
+}
+const CHIPS = { ok: ['ok', '✓ Ok'], aguardando: ['wa', 'Aguardando'], erro: ['no', 'Com erro'], nao_lancado: ['no', 'Não lançado'], conferir: ['wa', 'Conferir'] };
+const chip = v => h('b', { class: 'c ' + (CHIPS[v] || ['wa'])[0] }, (CHIPS[v] || ['', v])[1]);
+
+function linha(n) {
+  const ab = abertas(n), cad = pode('admin', 'cadastro'), fin = pode('admin', 'financeiro');
+  const td = (rot, ...c) => h('td', { 'data-rot': rot }, c);
+  const foco = x => x + '-' + n.chave;
+  const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': 'Baixar ' + nome + ' da nota ' + n.numero, onclick: e => baixar(n, tipo, e.currentTarget) }, nome);
+  const compl = n.divergencias.find(d => d.tipo === 'complementar');
+  const falta = nome => h('button', { class: 'arq falta', title: 'Falta o ' + nome + '. Clique para anexar', onclick: () => janelaArquivos(n) }, '+ ' + nome);
+  const temM = n.complementar || cad;
+  return h('tr', { class: ab.some(d => COR_ERRO.includes(d.tipo)) ? 'bad' : '', onclick(e) { if (matchMedia('(hover: none)').matches && !e.target.closest('button')) e.currentTarget.classList.toggle('hv'); } },
+    td('Loja', 'Loja ' + n.loja),
+    td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
+    td('Marca', cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: 'mar' }, n.marca)),
+    td('Emissão', dataBR(n.emissao)),
+    td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', {}, dataBR(n.cadastroEm)))),
+    td('Entrada', h('div', { class: 'al' }, chip(n.entrada), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
+    td('Títulos', h('div', { class: 'al' }, chip(n.titulos), temM && (cad
+      ? h('button', { class: 'M' + (n.complementar ? ' on' : ''), 'data-foco': foco('m'), 'aria-pressed': String(n.complementar), title: n.complementar ? 'Nota com parte complementar' : 'Marcar nota com parte complementar', 'aria-label': 'Parte complementar da nota ' + n.numero, onclick: () => compl && compl.resolvida ? aviso('Essa parte complementar já foi resolvida.') : janelaComplementar(n) }, 'M')
+      : h('span', { class: 'M on', title: 'Nota com parte complementar' }, 'M')))),
+    td('Divergência', h('div', { class: 'dv' }, ab.length
+      ? [h('span', {}, h('b', { class: 'c ' + (ab[0].tipo === 'conferir_titulos' ? 'wa' : 'no'), title: ab[0].detalhe }, ab[0].texto), ab.length > 1 && h('b', { class: 'c no maisn', title: ab.slice(1).map(d => d.texto).join('; ') }, '+' + (ab.length - 1))),
+        fin && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver')]
+      : n.divergencias.length ? h('b', { class: 'c ok' }, '✓ Resolvida') : h('span', { class: 'mut' }, n.entrada === 'aguardando' ? '—' : 'Nenhuma'),
+      n.statusManual && h('b', { class: 'c in' }, nomeStatus(n.statusManual)))),
+    h('td', { 'data-rot': 'Obs', class: 'meio' }, h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
+    h('td', { 'data-rot': 'Baixar', class: 'arqs' }, n.temPdf && arq('pdf', 'PDF'), n.temXml && arq('xml', 'XML'), n.temPedido && arq('pedido', 'PEDIDO'),
+      cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), n.complementar && !n.temPedido && falta('PEDIDO'),
+        h('button', { class: 'tres', 'data-foco': foco('op'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Mais opções', 'aria-label': 'Mais opções da nota ' + n.numero, onclick: e => menuNota(n, e.currentTarget) }, '⋮')]));
+}
+
+/* ---------- cadastro ---------- */
+function celulaCadastro(n, cad, foco) {
+  const feito = !!n.cadastroEm;
+  if (!cad) return feito ? chip('ok') : h('span', { class: 'bx', role: 'img', 'aria-label': 'Cadastro não liberado' });
+  const recem = E.recem.has(n.chave);
+  return h('button', { class: feito && !recem ? 'c ok bcad' : 'bx' + (feito ? ' on' : ''), 'data-foco': foco, role: 'checkbox', 'aria-checked': String(feito),
+    'aria-label': 'Cadastro liberado, nota ' + n.numero, title: feito ? 'Clique para desmarcar' : 'Marcar cadastro liberado', onclick: () => alternarCadastro(n) },
+  feito ? (recem ? icone('certo') : '✓ Ok') : '');
+}
+async function alternarCadastro(n) {
+  const marcar = !n.cadastroEm;
+  if (!marcar && !E.recem.has(n.chave)) {
+    const extra = n.entrada !== 'aguardando' ? ' A loja já deu entrada nessa nota.' : '';
+    if (!await confirmar('Desmarcar cadastro?', 'A data ' + dataBR(n.cadastroEm) + ' da nota ' + n.numero + ' será apagada.' + extra, 'Desmarcar')) return;
+  }
+  const antes = n;
+  const agora = iso(new Date()) + ' ' + new Date().toTimeString().slice(0, 8);
+  if (marcar) { E.recem.add(n.chave); setTimeout(() => { E.recem.delete(n.chave); desenhar(); }, 2000); } else E.recem.delete(n.chave);
+  trocarNota({ ...n, cadastroEm: marcar ? agora : '', cadastroPor: marcar ? E.eu.nome : '',
+    status: n.entrada !== 'aguardando' ? n.status.filter(s => s !== 'ag_cadastro').concat(marcar ? [] : 'ag_cadastro') : n.status.map(s => s === 'ag_cadastro' && marcar ? 'ag_entrada' : s === 'ag_entrada' && !marcar ? 'ag_cadastro' : s) });
+  try {
+    const nova = await gravar('marcarCadastro', { chave: n.chave, marcado: marcar });
+    const atual = E.notas.find(x => x.chave === n.chave);
+    if (atual && !!atual.cadastroEm === marcar) trocarNota(nova); // não desfaz um clique mais novo
+  } catch (e) { E.recem.delete(n.chave); if (e.codigo !== 'SESSAO') { trocarNota(antes); aviso(e.message, true); } }
+}
+
+/* ---------- janelas ---------- */
+function janela(titulo, ...conteudo) {
+  const d = h('dialog', { 'aria-label': titulo, onclose: () => d.remove(), onmousedown(e) { if (e.target === d && !d.querySelector('textarea,input')) d.close(); } },
+    h('div', { class: 'topo' }, h('h2', {}, titulo), h('button', { class: 'x', 'aria-label': 'Fechar', onclick: () => d.close() }, '✕')), h('div', { class: 'miolo' }, conteudo));
+  document.body.append(d); d.showModal(); return d;
+}
+const botoes = (...b) => h('div', { class: 'bts' }, b);
+const identifica = n => h('p', { class: 'qual' }, 'NF ' + n.numero + ' · ' + n.marca + ' · Loja ' + n.loja);
+function confirmar(titulo, texto, sim) {
+  return new Promise(ok => {
+    let r = false;
+    const d = janela(titulo, h('p', {}, texto), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), h('button', { class: 'pri', onclick() { r = true; d.close(); } }, sim)));
+    d.classList.add('estreita'); d.addEventListener('close', () => ok(r));
+  });
+}
+function janelaDetalhe(n) {
+  const li = (a, b) => [h('dt', {}, a), h('dd', {}, b || '—')];
+  const ab = abertas(n);
+  const manuais = E.status.filter(s => s.tipo === 'manual');
+  const sel = h('select', { id: 'stm', async onchange() {
+    sel.disabled = true;
+    try { trocarNota(await gravar('definirStatus', { chave: n.chave, status: sel.value })); aviso('Status salvo.'); } catch (e) { aviso(e.message, true); }
+    sel.disabled = false;
+  } }, h('option', { value: '' }, 'Nenhum'), manuais.map(s => h('option', { value: s.id, selected: s.id === n.statusManual }, s.nome)));
+  janela('Nota ' + n.numero, h('dl', {},
+    li('Fornecedor', n.fornecedor), li('Marca', n.marca), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
+    li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
+    n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor)),
+    ab.map(d => li('Divergência', d.texto + (d.detalhe ? ': ' + d.detalhe : ''))),
+    li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && n.cadastroPor + ', ' + quando(n.cadastroEm)),
+    n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
+    li('Chave', h('span', { class: 'chave' }, n.chave))),
+  pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
+}
+function janelaObs(n) {
+  const max = 500, cont = h('span', { class: 'conta' });
+  const ta = h('textarea', { rows: '7', maxlength: String(max), 'aria-label': 'Observação', oninput: () => { cont.textContent = ta.value.length + ' de ' + max; } }, n.obs);
+  const salvar = h('button', { class: 'pri', onclick: () => ocupar(salvar, 'Salvando...', async () => { trocarNota(await gravar('salvarObs', { chave: n.chave, obs: ta.value })); d.close(); }) }, 'Salvar');
+  const editar = () => { d.querySelector('.miolo').replaceChildren(identifica(n), ta, botoes(cont, h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), salvar)); ta.oninput; cont.textContent = ta.value.length + ' de ' + max; ta.focus(); };
+  const d = janela('Observação', identifica(n), h('p', { class: 'lido' }, n.obs), botoes(h('span', { class: 'conta' }, n.obsPor + ', ' + quando(n.obsEm)), h('button', { class: 'sec', onclick: editar }, 'Editar')));
+  d.classList.add('postit'); if (!n.obs) editar();
+}
+function janelaResolver(n) {
+  const ab = abertas(n);
+  const caixas = ab.map(d => [d, h('input', { type: 'checkbox', checked: true })]);
+  const ta = h('textarea', { id: 'feito', rows: '4', maxlength: '500' });
+  const ok = h('button', { class: 'pri verde', onclick() {
+    const ids = caixas.filter(c => c[1].checked).map(c => c[0].id);
+    if (!ids.length) return aviso('Marque o que foi resolvido.', true);
+    if (!ta.value.trim()) { ta.focus(); return aviso('Escreva o que foi feito.', true); }
+    ocupar(ok, 'Salvando...', async () => { trocarNota(await gravar('resolver', { chave: n.chave, ids, texto: ta.value })); d.close(); aviso('Divergência resolvida.'); });
+  } }, 'Marcar como resolvido');
+  const d = janela('Resolver divergência', identifica(n), h('div', { class: 'divs' }, caixas.map(([x, c]) => h('label', { class: 'item' }, c, h('span', {}, h('b', { class: 'tit' }, x.texto), x.detalhe && x.detalhe.split('; ').map(t => h('small', {}, t)), x.por && h('small', {}, 'Marcada por ' + x.por + ', ' + quando(x.em)))))),
+    n.temPedido && h('button', { class: 'sec', onclick: e => baixar(n, 'pedido', e.currentTarget) }, 'Baixar pedido'),
+    h('div', { class: 'campo' }, h('label', { for: 'feito' }, 'O que foi feito?'), ta),
+    h('p', { class: 'dica' }, 'Isto não altera nada no USE. Corrija lá primeiro.'), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+  ta.focus();
+}
+
+/* ---------- arquivos ---------- */
+const lerArquivo = f => new Promise((ok, no) => {
+  const r = new FileReader(); r.onload = () => ok({ base64: r.result.split(',')[1] || '' }); r.onerror = () => no(new Error('Não consegui ler o arquivo.')); r.readAsDataURL(f);
+});
+function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
+  let arquivos = [];
+  const lista = h('div', { 'aria-live': 'polite' });
+  const receber = fs => {
+    for (const f of fs) {
+      const ext = f.name.split('.').pop().toLowerCase();
+      if (!tipos.includes(ext)) { aviso('"' + f.name + '" não serve. Aceita: ' + tipos.join(', ').toUpperCase() + '.', true); continue; }
+      if (f.size > 10 * 1048576) { aviso('"' + f.name + '" passou de 10 MB.', true); continue; }
+      arquivos = arquivos.filter(a => guardaTodos ? a.name !== f.name || a.size !== f.size : varios && a.name.split('.').pop().toLowerCase() !== ext).concat(f);
+    }
+    inp.value = ''; mostrar(); if (aoMudar) aoMudar(arquivos);
+  };
+  const mostrar = () => lista.replaceChildren(...arquivos.map(f => h('div', { class: 'fl' }, h('b', { class: 'ex' }, f.name.split('.').pop().toUpperCase()),
+    h('span', {}, f.name, h('small', {}, Math.max(1, Math.round(f.size / 1024)) + ' KB')),
+    h('button', { class: 'x', 'aria-label': 'Tirar ' + f.name, onclick() { arquivos = arquivos.filter(a => a !== f); mostrar(); if (aoMudar) aoMudar(arquivos); } }, '✕'))));
+  const inp = h('input', { type: 'file', id, class: 'oculto', accept: tipos.map(t => '.' + t).join(), multiple: !!varios, onchange: e => receber([...e.target.files]) });
+  const zona = h('label', { for: id, class: 'dz', ondragover(e) { e.preventDefault(); zona.classList.add('em'); }, ondragleave: () => zona.classList.remove('em'),
+    ondrop(e) { e.preventDefault(); zona.classList.remove('em'); receber([...e.dataTransfer.files]); } },
+  h('b', {}, 'Arraste ' + (varios ? 'os arquivos' : 'o arquivo') + ' aqui'), h('span', {}, 'ou ', h('u', {}, 'escolha no computador')), h('small', {}, dica));
+  return { el: h('div', { class: 'campo' }, h('span', { class: 'rot' }, rotulo), inp, zona, lista), pegar: ext => arquivos.find(a => !ext || a.name.toLowerCase().endsWith('.' + ext)), todos: () => arquivos };
+}
+/* ---------- XML e PDF são da mesma nota? ---------- */
+const numeroDaChave = c => String(Number(c.slice(25, 34)));
+async function chaveDoXml(f) { return ((await f.text()).match(/Id="NFe(\d{44})"/) || [])[1] || ''; }
+const LEITOR = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+const PARTES = [['pdf.worker.min.js', 'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'], ['pdf.min.js', 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e']];
+let leitor = null;
+/** O leitor de PDF só é baixado quando alguém escolhe um PDF. O código "integrity" garante que é o original. */
+function carregarLeitor() {
+  if (!leitor) {
+    leitor = PARTES.reduce((p, [arq, cod]) => p.then(() => new Promise((ok, no) => {
+      document.head.append(h('script', { src: LEITOR + arq, integrity: cod, crossorigin: 'anonymous', onload: ok, onerror: () => no(new Error('leitor de PDF não carregou')) }));
+    })), Promise.resolve()).then(() => window.pdfjsLib);
+    leitor.catch(() => { leitor = null; });
+  }
+  return leitor;
+}
+function chaveValida(c) {
+  let s = 0; for (let i = 0; i < 43; i++) s += c[42 - i] * (2 + i % 8);
+  return c.slice(20, 22) === '55' && +c[43] === (s % 11 < 2 ? 0 : 11 - s % 11);
+}
+/** 'igual', a chave da outra nota, ou '' quando o PDF não tem chave legível (foto, escaneado). */
+async function conferirPdf(f, chave) {
+  try {
+    const lib = await carregarLeitor();
+    const doc = await lib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false, disableFontFace: true, useSystemFonts: false, verbosity: 0 }).promise;
+    let texto = '';
+    for (let i = 1; i <= Math.min(doc.numPages, 20); i++) texto += (await (await doc.getPage(i)).getTextContent()).items.map(x => x.str).join(' ') + '\n';
+    doc.destroy();
+    if (texto.replace(/\D/g, '').includes(chave)) return 'igual';
+    for (const trecho of texto.match(/\d(?:[\d .\-]*\d)?/g) || []) {
+      const d = trecho.replace(/\D/g, '');
+      for (let i = 0; i + 44 <= d.length; i++) if (chaveValida(d.slice(i, i + 44))) return d.slice(i, i + 44);
+    }
+  } catch (e) { console.warn('PDF sem leitura:', e.message); }
+  return '';
+}
+/** Mostra o resultado embaixo do arquivo. ok(): pode enviar? */
+function conferencia() {
+  const el = h('p', { class: 'conf', role: 'status' });
+  let estado = 'nada', vez = 0;
+  const por = (e, t) => { estado = e; el.className = 'conf ' + e; el.textContent = t; };
+  return { el, limpar() { vez++; por('nada', ''); }, semLeitura: () => estado === 'duvida',
+    async rodar(pdf, chave) {
+      const minha = ++vez; por('lendo', 'Conferindo se o PDF é da nota ' + numeroDaChave(chave) + '...');
+      const r = await conferirPdf(pdf, chave); if (minha !== vez) return;
+      if (r === 'igual') por('certo', '✓ O PDF é da mesma nota (' + numeroDaChave(chave) + ').');
+      else if (r) por('errado', numeroDaChave(r) === numeroDaChave(chave) ? 'O PDF é de outra nota com o mesmo número ' + numeroDaChave(r) + ', de outro fornecedor ou série. Escolha o PDF certo.'
+        : 'Notas diferentes: o PDF é da nota ' + numeroDaChave(r) + ', e deveria ser da ' + numeroDaChave(chave) + '. Escolha o PDF certo.');
+      else por('duvida', 'Não consegui ler a chave neste PDF. Abra o arquivo e confira se ele é da nota ' + numeroDaChave(chave) + '.');
+    },
+    async ok(numero) {
+      if (estado === 'lendo') { aviso('Espere a conferência do PDF terminar.', true); return false; }
+      if (estado === 'errado') { aviso('O PDF não é desta nota. Troque o arquivo.', true); return false; }
+      return estado !== 'duvida' || confirmar('Você conferiu o PDF?', 'O painel não conseguiu ler a chave dele. Confirme que o PDF é mesmo da nota ' + numero + '. Isso fica registrado com o seu nome.', 'Conferi, é da nota ' + numero);
+    } };
+}
+
+/* ---------- arquivos e exclusão ---------- */
+const NOMES = { pdf: 'PDF', xml: 'XML', pedido: 'PEDIDO' };
+function menuNota(n, botao) {
+  const item = (nome, fn, cl) => h('button', { class: 'op ' + (cl || ''), onclick() { fecharMenu(); fn(n); } }, nome);
+  abrirMenu(botao, h('div', {}, item('Ver detalhes', janelaDetalhe), item('Trocar ou remover arquivos', janelaArquivos), item('Excluir nota', janelaExcluir, 'perigo')));
+}
+function janelaArquivos(nota) {
+  const corpo = h('div', {}); janela('Arquivos da nota', identifica(nota), corpo);
+  const mostrar = n => {
+    const resolvido = n.divergencias.some(x => x.tipo === 'complementar' && x.resolvida);
+    const lin = (tipo, tem) => {
+      const trava = tipo === 'pedido' && resolvido;
+      const tirar = h('button', { class: 'link perigo', async onclick() {
+        if (await confirmar('Remover o ' + NOMES[tipo] + '?', 'O arquivo sai do painel e vai para a lixeira do Drive. A nota continua, e você pode anexar o certo depois.', 'Remover'))
+          ocupar(tirar, 'Removendo...', async () => { const r = await gravar('removerArquivo', { chave: n.chave, tipo }); trocarNota(r); mostrar(r); });
+      } }, 'Remover');
+      return h('div', { class: 'lin arqlin' }, h('b', { class: 'ex' + (tem ? '' : ' falta') }, NOMES[tipo]), h('span', { class: 'cresce' }, tem ? 'Anexado' : 'Faltando'),
+        trava ? h('span', { class: 'fixo' }, 'Já resolvido') : [tem && h('button', { class: 'link', onclick: e => baixar(n, tipo, e.currentTarget) }, 'Baixar'),
+          h('button', { class: 'link', onclick: () => trocar(n, tipo, tem) }, tem ? 'Trocar' : 'Anexar'), tem && tirar]);
+    };
+    corpo.replaceChildren(lin('pdf', n.temPdf), lin('xml', n.temXml), n.complementar ? lin('pedido', n.temPedido) : '');
+  };
+  const trocar = (n, tipo, tem) => {
+    const conf = conferencia(), ehPedido = tipo === 'pedido';
+    const s = soltar('troca', (tem ? 'Novo ' : '') + NOMES[tipo] + ' da nota ' + n.numero, (ehPedido ? 'PDF ou Excel' : NOMES[tipo]) + ', até 10 MB', ehPedido ? ['pdf', 'xlsx', 'xls'] : [tipo], false, async ([f]) => {
+      conf.limpar(); if (!f || ehPedido) return;
+      if (tipo === 'pdf') conf.rodar(f, n.chave);
+    });
+    const ok = h('button', { class: 'pri', async onclick() {
+      const f = s.pegar(); if (!f) return aviso('Escolha o arquivo.', true);
+      if (!await conf.ok(n.numero)) return;
+      ocupar(ok, 'Enviando...', async () => {
+        const arquivo = await lerArquivo(f);
+        const r = ehPedido ? await gravar('marcarComplementar', { chave: n.chave, pedido: arquivo }) : await gravar('trocarArquivo', { chave: n.chave, tipo, arquivo, pdfSemLeitura: conf.semLeitura() });
+        trocarNota(r); mostrar(r); aviso(NOMES[tipo] + ' anexado.');
+      });
+    } }, tem ? 'Trocar arquivo' : 'Anexar');
+    corpo.replaceChildren(s.el, conf.el, botoes(h('button', { class: 'sec', onclick: () => mostrar(n) }, 'Voltar'), ok));
+  };
+  mostrar(nota);
+}
+function janelaExcluir(n) {
+  const andou = n.entrada !== 'aguardando' || n.divergencias.some(d => d.resolvida);
+  if (andou && !pode('admin')) return aviso('Essa nota já tem entrada ou divergência resolvida. Só o administrador pode excluir.', true);
+  const motivo = h('input', { id: 'motivo', maxlength: '200', autocomplete: 'off', placeholder: 'Ex.: enviada para a loja errada' });
+  const ok = h('button', { class: 'pri vermelho' }, 'Excluir nota');
+  const d = janela('Excluir nota', h('form', { onsubmit(e) {
+    e.preventDefault(); if (!motivo.value.trim()) { motivo.focus(); return aviso('Escreva o motivo.', true); }
+    ocupar(ok, 'Excluindo...', async () => { await gravar('excluirNota', { chave: n.chave, motivo: motivo.value }); E.notas = E.notas.filter(x => x.chave !== n.chave); desenhar(); d.close(); aviso('Nota ' + n.numero + ' excluída.'); });
+  } }, identifica(n), h('p', {}, 'A nota sai do painel para todo mundo, e ' + ['temPdf', 'temXml', 'temPedido'].filter(k => n[k]).map(k => k.slice(3).toUpperCase()).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' vão para a lixeira do Drive, onde ficam por 30 dias.'),
+  andou && h('p', { class: 'conf errado' }, 'Atenção: essa nota já tem entrada ou divergência resolvida.'),
+  h('p', { class: 'dica' }, 'Isto não altera nada no USE. Para corrigir só um arquivo, use "Trocar ou remover arquivos".'),
+  h('div', { class: 'campo' }, h('label', { for: 'motivo' }, 'Motivo'), motivo), botoes(h('button', { type: 'button', class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok)));
+  motivo.focus();
+}
+function janelaComplementar(n) {
+  const s = soltar('ped', n.complementar ? 'Trocar o pedido' : 'Pedido dos produtos', 'PDF ou Excel, até 10 MB', ['pdf', 'xlsx', 'xls']);
+  const ok = h('button', { class: 'pri', onclick() {
+    const f = s.pegar(); if (!f) return aviso('Anexe o pedido para marcar a nota.', true);
+    ocupar(ok, 'Enviando...', async () => { trocarNota(await gravar('marcarComplementar', { chave: n.chave, pedido: await lerArquivo(f) })); d.close(); aviso('Pedido anexado.'); });
+  } }, n.complementar ? 'Trocar arquivo' : 'Marcar e anexar');
+  const tirar = n.complementar && h('button', { class: 'sec perigo', async onclick() {
+    if (!await confirmar('Desmarcar parte complementar?', 'O pedido anexado vai para a lixeira do Drive e a divergência some.', 'Desmarcar')) return;
+    ocupar(tirar, 'Desmarcando...', async () => { trocarNota(await gravar('desmarcarComplementar', { chave: n.chave })); d.close(); });
+  } }, 'Desmarcar');
+  const d = janela('Nota com parte complementar', identifica(n), s.el, botoes(tirar, h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+}
+async function baixar(n, tipo, botao) {
+  await ocupar(botao, '...', async () => {
+    const r = await chamar('baixarArquivo', { chave: n.chave, tipo });
+    salvar(Uint8Array.from(atob(r.base64), c => c.charCodeAt(0)), r.mime, r.nome);
+  });
+}
+function salvar(bytes, mime, nome) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  h('a', { href: url, download: nome }).click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/* ---------- relatório de entrada do USE ---------- */
+async function abrirZip(f) {
+  const b = new Uint8Array(await f.arrayBuffer()), v = new DataView(b.buffer), dec = new TextDecoder();
+  let fim = b.length - 22; while (fim >= 0 && v.getUint32(fim, true) !== 0x06054b50) fim--;
+  if (fim < 0) throw new Error('não é um Excel (.xlsx)');
+  const itens = {}; let p = v.getUint32(fim + 16, true);
+  for (let i = v.getUint16(fim + 10, true); i > 0; i--) {
+    const nome = v.getUint16(p + 28, true), local = v.getUint32(p + 42, true);
+    itens[dec.decode(b.subarray(p + 46, p + 46 + nome))] = { met: v.getUint16(p + 10, true), tam: v.getUint32(p + 20, true), pos: local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true) };
+    p += 46 + nome + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return async nome => {
+    const z = itens[nome]; if (!z) return null;
+    const cru = new Blob([b.subarray(z.pos, z.pos + z.tam)]);
+    const t = z.met === 0 ? await cru.text() : await new Response(cru.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    return new DOMParser().parseFromString(t.replace(/^\uFEFF/, ''), 'application/xml');
+  };
+}
+const tags = (el, t) => [...el.getElementsByTagNameNS('*', t)];
+/** Lê o "Entrada de Produtos" e confere se os totais do próprio relatório fecham. */
+async function lerRelatorio(f) {
+  const erro = t => { throw new Error('"' + f.name + '": ' + t); };
+  let abre; try { abre = await abrirZip(f); } catch (e) { erro(e.message); }
+  const textos = await abre('xl/sharedStrings.xml'), folha = await abre('xl/worksheets/sheet1.xml');
+  if (!folha) erro('não encontrei a planilha dentro do arquivo.');
+  const lista = textos ? tags(textos, 'si').map(si => tags(si, 't').map(t => t.textContent).join('')) : [];
+  const linhas = tags(folha, 'row').map(r => {
+    const o = {};
+    tags(r, 'c').forEach(c => {
+      const v = tags(c, 'v')[0], tipo = c.getAttribute('t'), col = c.getAttribute('r').replace(/\d/g, '');
+      const t = tipo === 'inlineStr' ? tags(c, 't').map(x => x.textContent).join('') : v ? v.textContent : '';
+      if (t !== '') o[col] = tipo === 's' ? lista[+t] : tipo === 'inlineStr' || tipo === 'str' ? t : Number(t);
+    });
+    return o;
+  });
+  if (!linhas.length || normal(linhas[0].A) !== 'ENTRADADEPRODUTOS') erro('não é o relatório "Entrada de Produtos" do USE.');
+  const cab = linhas.find(l => normal(l.B) === 'FORNECEDOR') || {};
+  if (normal(cab.D) !== 'LOJAEMISSAO' || normal(cab.F) !== 'DATAEMISSAO' || normal(cab.G) !== 'DATAENTRADA' || normal(cab.H) !== 'DOCUMENTO' || normal(cab.J) !== 'TOTALQTD' || normal(cab.P) !== 'TOTALNOTA') erro('as colunas mudaram de lugar. Me avise antes de usar.');
+  const dia = v => typeof v === 'number' ? new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0, 10) : /^\d\d\/\d\d\/\d{4}/.test(v || '') ? v.slice(6, 10) + '-' + v.slice(3, 5) + '-' + v.slice(0, 2) : '';
+  const notas = [], titulos = []; let noFim = false, total = null;
+  for (const l of linhas.slice(linhas.indexOf(cab) + 1)) {
+    if (normal(l.B) === 'CONTASAPAGAR') noFim = true;
+    else if (noFim) { if (dia(l.D) && typeof l.E === 'number') titulos.push({ venc: dia(l.D), valor: l.E }); }
+    else if (!l.A && !l.B && typeof l.J === 'number' && !total) total = l;
+    else if (!l.A && l.B && dia(l.F) && dia(l.G) && l.H !== undefined) notas.push({ fornecedor: String(l.B), loja: Number(l.D), emissao: dia(l.F), entrada: dia(l.G), numero: String(l.H), quantidade: Number(l.J), valor: Number(l.P) });
+  }
+  if (!notas.length) erro('não tem nenhuma entrada nesse período.');
+  const soma = k => notas.reduce((s, n) => s + n[k], 0);
+  if (!total || Math.abs(soma('quantidade') - total.J) > 0.001 || Math.abs(soma('valor') - total.P) > 0.05) erro('os totais não fecham com as notas. Gere o relatório de novo.');
+  return { arquivo: f.name, notas, titulos };
+}
+function janelaAtualizar() {
+  const corpo = h('div', {}), d = janela('Atualizar entradas', corpo);
+  const inicio = () => {
+    const s = soltar('rel', 'Relatório de entrada do USE', 'Excel. Pode mandar vários de uma vez', ['xlsx'], true, null, true);
+    const ok = h('button', { class: 'pri', async onclick() {
+      if (!s.todos().length) return aviso('Escolha o relatório.', true);
+      await ocupar(ok, 'Conferindo...', async () => {
+        const relatorios = []; for (const f of s.todos()) relatorios.push(await lerRelatorio(f));
+        const r = await gravar('conferir', { relatorios });
+        await carregar(); desenhar(); resultado(r);
+      });
+    } }, 'Conferir');
+    corpo.replaceChildren(h('p', {}, 'No USE, abra Relatórios > Compras > Entrada de mercadoria, gere o relatório e exporte em Excel.'),
+      h('p', { class: 'dica' }, 'Com várias notas no mesmo relatório, o USE mistura os títulos. O portal confirma os que conseguir e avisa quais precisam do relatório individual.'), s.el,
+      botoes(h('button', { class: 'sec', onclick() { d.close(); recarregar(); } }, 'Só recarregar a lista'), ok));
+  };
+  const resultado = r => {
+    const bloco = (cor, titulo, l, dica) => l.length ? h('div', { class: 'conf bloco ' + cor }, titulo, h('small', {}, dica), h('ul', {}, l.map(n => h('li', {}, h('b', {}, n.numero), ' · Loja ' + n.loja + ' · ' + (n.marca || n.fornecedor))))) : null;
+    corpo.replaceChildren(...[h('p', { class: 'placar' }, h('strong', {}, r.total), r.total === 1 ? ' nota conferida' : ' notas conferidas'),
+      r.certas ? h('div', { class: 'conf bloco certo' }, '✓ ' + r.certas + (r.certas === 1 ? ' certa' : ' certas')) : null,
+      bloco('errado', r.divergentes.length + ' com divergência', r.divergentes, 'Clique em Resolver na tabela para ver a diferença.'),
+      bloco('duvida', r.faltamTitulos.length + ' sem títulos confirmados', r.faltamTitulos, 'A entrada está conferida. Gere o relatório individual de cada uma para conferir os títulos.'),
+      bloco('duvida', r.duvidas.length + ' em dúvida', r.duvidas, 'Mais de uma nota parecida no portal. Confira na mão.'),
+      bloco('lendo', r.foraDoPortal.length + ' fora do portal', r.foraDoPortal, 'Têm entrada no USE, mas o XML ainda não foi enviado para o portal.'),
+      botoes(h('button', { class: 'sec', onclick: inicio }, 'Conferir outro'), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto'))].filter(Boolean));
+  };
+  inicio();
+}
+
+/* ---------- marca e envio ---------- */
+let serieMarca = 0;
+function campoMarca(valor) {
+  const id = 'mk' + (++serieMarca);
+  const inp = h('input', { id, list: id + 'l', maxlength: '40', autocomplete: 'off', value: valor || '' });
+  return { inp, el: h('div', { class: 'campo' }, h('label', { for: id }, 'Marca'), inp, h('datalist', { id: id + 'l' }, E.marcas.map(m => h('option', { value: m.nome })))) };
+}
+/** Tenta gravar; se a marca parecer com outra, pergunta. */
+async function comMarca(acao, dados, inp) {
+  try { return await gravar(acao, { ...dados, marca: inp.value }); }
+  catch (e) {
+    if (e.codigo !== 'MARCA_PARECIDA') throw e;
+    const sim = await confirmar('Você quis dizer ' + e.extra.sugestao + '?', 'Já existe a marca ' + e.extra.sugestao + '. Você digitou ' + inp.value.trim() + '.', 'Usar ' + e.extra.sugestao);
+    if (sim) { inp.value = e.extra.sugestao; return gravar(acao, { ...dados, marca: inp.value }); }
+    if (await confirmar('Criar marca nova?', 'Cadastrar "' + inp.value.trim() + '" como uma marca diferente.', 'Criar')) return gravar(acao, { ...dados, marca: inp.value, marcaNova: true });
+    return null;
+  }
+}
+const lembrarMarca = m => { if (!E.marcas.some(x => x.nome === m)) E.marcas.push({ nome: m, apelidos: [] }); };
+function janelaMarca(n) {
+  const m = campoMarca(n.marca);
+  const ok = h('button', { class: 'pri' }, 'Salvar');
+  const d = janela('Corrigir marca', h('form', { onsubmit(e) {
+    e.preventDefault();
+    ocupar(ok, 'Salvando...', async () => { const r = await comMarca('alterarMarca', { chave: n.chave }, m.inp); if (r) { lembrarMarca(r.marca); trocarNota(r); d.close(); } });
+  } }, identifica(n), m.el, botoes(h('button', { type: 'button', class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok)));
+  d.classList.add('estreita'); m.inp.select();
+}
+function janelaEnviar() {
+  const m = campoMarca(''), conf = conferencia();
+  let chave = '';
+  const s = soltar('nota', 'Arquivos da nota', 'XML (obrigatório) e PDF, até 10 MB', ['xml', 'pdf'], true, async () => {
+    const x = s.pegar('xml'), p = s.pegar('pdf');
+    conf.limpar(); chave = x ? await chaveDoXml(x) : '';
+    if (x && !chave) aviso('Esse XML não parece ser de uma nota fiscal.', true);
+    if (chave && p) conf.rodar(p, chave);
+    if (!chave || m.inp.value) return;
+    try { const r = await chamar('sugerirMarca', { cnpj: chave.slice(6, 20) }); if (r.sugestao && !m.inp.value) m.inp.value = r.sugestao; } catch (e) { /* sugestão é só ajuda */ }
+  });
+  const ok = h('button', { class: 'pri', async onclick() {
+    const x = s.pegar('xml'), p = s.pegar('pdf');
+    if (!x || !chave) return aviso('Falta o XML da nota.', true);
+    if (!m.inp.value.trim()) { m.inp.focus(); return aviso('Informe a marca.', true); }
+    if (!await conf.ok(numeroDaChave(chave))) return;
+    ocupar(ok, 'Enviando...', async () => {
+      const r = await comMarca('enviarNota', { xml: await lerArquivo(x), pdf: p ? await lerArquivo(p) : undefined, pdfSemLeitura: conf.semLeitura() }, m.inp);
+      if (!r) return;
+      lembrarMarca(r.nota.marca); trocarNota(r.nota); d.close();
+      aviso(r.situacao === 'nova' ? 'Nota ' + r.nota.numero + ' enviada.' : r.situacao === 'completada' ? 'A nota já existia. O arquivo que faltava foi incluído.'
+        : 'Nota ' + r.nota.numero + ' já está no painel, enviada por ' + r.enviadaPor + ' em ' + dataBR(r.enviadaEm) + '.');
+    });
+  } }, 'Enviar');
+  const d = janela('Enviar nota', s.el, conf.el, m.el, botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+}
+
+/* ---------- ajustes ---------- */
+const CORES = [['Vermelho', '#b3261e'], ['Amarelo', '#b87400'], ['Azul', '#1d5fc4'], ['Roxo', '#7a3fb0'], ['Verde', '#17693f'], ['Cinza', '#66758a']];
+function formStatus(s, pronto) {
+  const nome = h('input', { maxlength: '40', required: true, value: s ? s.nome : '', placeholder: 'Nome do status', 'aria-label': 'Nome do status' });
+  const cor = h('select', { 'aria-label': 'Cor' }, CORES.map(([n, c]) => h('option', { value: c, selected: s && s.cor === c }, n)));
+  const b = h('button', { class: 'pri' }, s ? 'Salvar' : 'Adicionar');
+  return h('form', { class: 'lin', onsubmit(e) {
+    e.preventDefault();
+    ocupar(b, '...', async () => {
+      const r = await gravar(s ? 'editarStatus' : 'criarStatus', { id: s && s.id, nome: nome.value, cor: cor.value });
+      const i = E.status.findIndex(x => x.id === r.id); if (i >= 0) E.status[i] = r; else E.status.push(r);
+      desenhar(); pronto();
+    });
+  } }, nome, cor, b, s && h('button', { type: 'button', class: 'sec', onclick: pronto }, 'Cancelar'));
+}
+function janelaStatus() {
+  const corpo = h('div', {});
+  const excluir = async (s, substituto) => {
+    try { await gravar('excluirStatus', { id: s.id, substituto }); E.status = E.status.filter(x => x.id !== s.id); await recarregar(); mostrar(); aviso('Status excluído.'); }
+    catch (e) {
+      if (e.codigo !== 'EM_USO') return aviso(e.message, true);
+      const outros = E.status.filter(x => x.tipo === 'manual' && x.id !== s.id);
+      if (!outros.length) return aviso(e.message + ' Crie outro status primeiro.', true);
+      const sel = h('select', { 'aria-label': 'Substituto' }, outros.map(o => h('option', { value: o.id }, o.nome)));
+      const d = janela('Status em uso', h('p', {}, e.message), sel, botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), h('button', { class: 'pri', onclick() { d.close(); excluir(s, sel.value); } }, 'Trocar e excluir')));
+      d.classList.add('estreita');
+    }
+  };
+  const lin = s => { const l = h('div', { class: 'lin' }, bolinha(s.cor), h('span', { class: 'cresce' }, s.nome),
+    h('button', { class: 'link', 'aria-label': 'Editar ' + s.nome, onclick: () => l.replaceWith(formStatus(s, mostrar)) }, 'Editar'),
+    s.tipo === 'manual' ? h('button', { class: 'link perigo', 'aria-label': 'Excluir ' + s.nome, async onclick() { if (await confirmar('Excluir status?', '"' + s.nome + '" deixa de existir.', 'Excluir')) excluir(s); } }, 'Excluir') : h('span', { class: 'fixo' }, 'Fixo')); return l; };
+  const mostrar = () => corpo.replaceChildren(formStatus(null, mostrar),
+    h('h3', {}, 'Automáticos (o painel marca sozinho)'), ...E.status.filter(s => s.tipo !== 'manual').map(lin),
+    h('h3', {}, 'Manuais (o financeiro escolhe)'), ...E.status.filter(s => s.tipo === 'manual').map(lin));
+  mostrar(); janela('Cadastro de status', corpo);
+}
+const PERFIS = [['cadastro', 'Cadastro'], ['financeiro', 'Financeiro'], ['admin', 'Administrador']];
+function mostrarSenha(r) {
+  const d = janela('Senha provisória', h('p', {}, 'Passe para ', h('b', {}, r.usuario), ' por um canal seguro. Ela só aparece agora e será trocada no primeiro acesso.'), h('p', { class: 'provisoria' }, r.senhaProvisoria), botoes(h('button', { class: 'pri', onclick: () => d.close() }, 'Já anotei')));
+  d.classList.add('estreita');
+}
+async function janelaUsuarios() {
+  const corpo = h('div', {}, 'Carregando...'); janela('Usuários', corpo);
+  const mostrar = async () => {
+    let lista; try { lista = await chamar('listarUsuarios'); } catch (e) { corpo.textContent = e.message; return; }
+    const nome = h('input', { placeholder: 'Nome', 'aria-label': 'Nome', required: true, maxlength: '60' }), usu = h('input', { placeholder: 'usuário', 'aria-label': 'Usuário', required: true, maxlength: '30', autocapitalize: 'none' });
+    const per = h('select', { 'aria-label': 'Tipo de acesso' }, PERFIS.map(([v, t]) => h('option', { value: v }, t))), b = h('button', { class: 'pri' }, 'Criar');
+    corpo.replaceChildren(h('form', { class: 'lin', onsubmit(e) { e.preventDefault(); ocupar(b, '...', async () => { const r = await gravar('criarUsuario', { usuario: usu.value, nome: nome.value, perfil: per.value }); await mostrar(); mostrarSenha(r); }); } }, nome, usu, per, b),
+      ...lista.map(u => {
+        const muda = async d => { try { await gravar('editarUsuario', { usuario: u.usuario, ...d }); aviso('Usuário salvo.'); } catch (e) { aviso(e.message, true); } mostrar(); };
+        return h('div', { class: 'lin' + (u.ativo ? '' : ' off') }, h('span', { class: 'cresce' }, h('b', {}, u.nome), h('small', {}, u.usuario + (u.ativo ? '' : ' · desativado') + (u.senhaProvisoria ? ' · senha provisória' : '') + (u.bloqueado ? ' · bloqueado' : ''))),
+          h('select', { 'aria-label': 'Acesso de ' + u.nome, onchange: e => muda({ perfil: e.target.value }) }, PERFIS.map(([v, t]) => h('option', { value: v, selected: v === u.perfil }, t))),
+          h('button', { class: 'link', async onclick() { if (await confirmar('Gerar senha nova?', u.nome + ' vai precisar entrar de novo.', 'Gerar')) { try { const r = await gravar('redefinirSenha', { usuario: u.usuario }); if (u.usuario === E.eu.usuario) encerrar(); else mostrar(); mostrarSenha(r); } catch (e) { aviso(e.message, true); } } } }, 'Nova senha'),
+          h('button', { class: 'link' + (u.ativo ? ' perigo' : ''), async onclick() { if (!u.ativo || await confirmar('Desativar ' + u.nome + '?', 'O acesso acaba na hora. O histórico continua.', 'Desativar')) muda({ ativo: !u.ativo }); } }, u.ativo ? 'Desativar' : 'Ativar'));
+      }));
+  };
+  mostrar();
+}
+function janelaMarcas() {
+  const nomes = E.marcas.map(m => m.nome).sort((a, b) => a.localeCompare(b));
+  const sel = id => h('select', { id }, nomes.map(n => h('option', { value: n }, n))), de = sel('jde'), para = sel('jpa');
+  const ok = h('button', { class: 'pri', onclick: () => ocupar(ok, 'Juntando...', async () => { const r = await gravar('juntarMarcas', { de: de.value, para: para.value }); d.close(); await recarregar(); aviso(r.notas + ' nota(s) mudaram para ' + para.value + '.'); }) }, 'Juntar');
+  const d = janela('Juntar marcas', h('p', {}, 'Use quando a mesma marca foi cadastrada duas vezes.'), h('div', { class: 'campo' }, h('label', { for: 'jde' }, 'Marca repetida (vai sumir)'), de), h('div', { class: 'campo' }, h('label', { for: 'jpa' }, 'Marca certa (fica)'), para), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+  d.classList.add('estreita');
+}
+
+/* ---------- exportar ---------- */
+function menuExportar(botao) {
+  const base = filtradas(true), q = (...ids) => base.filter(n => n.status.some(s => ids.includes(s)));
+  const op = (nome, l) => h('button', { class: 'op', disabled: !l.length, onclick() { fecharMenu(true); exportar(nome, l); } }, nome, h('b', {}, l.length));
+  abrirMenu(botao, h('div', {}, op('Como está na tela', filtradas()), op('Todas as notas', base), op('Com divergência', q(...DIVERGENCIAS)), op('Aguardando cadastro', q('ag_cadastro')), op('Aguardando entrada', q('ag_entrada', 'ag_titulos')),
+    op('Títulos não lançados', q('titulos_nao_lancados')), op('Conferidas', q('conferida', 'resolvida')), op('Divergências resolvidas', base.filter(n => n.divergencias.some(d => d.resolvida))), h('p', { class: 'dica' }, 'Baixa em Excel, com loja, marca e datas da tela')));
+}
+function exportar(nome, l) {
+  const t = v => (CHIPS[v] || ['', v])[1].replace('✓ ', ''), dt = s => s ? { data: s.slice(0, 10) } : '';
+  const cab = ['Loja', 'Nº da nota', 'Marca', 'Fornecedor', 'Emissão', 'Quantidade', 'Valor total', 'Cadastro em', 'Cadastro por', 'Entrada', 'Entrada em', 'Títulos', 'Divergências abertas', 'Divergências resolvidas', 'Situação', 'Observação', 'Enviada por', 'Enviada em', 'Chave de acesso'];
+  const larg = [7, 12, 16, 32, 12, 11, 13, 13, 14, 13, 13, 13, 34, 44, 26, 40, 14, 13, 48];
+  const linhas = l.map(n => [n.loja, n.numero, n.marca, n.fornecedor, dt(n.emissao), n.quantidade, { reais: n.valor }, dt(n.cadastroEm), n.cadastroPor, t(n.entrada), dt(n.entradaEm), t(n.titulos),
+    abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
+  salvar(planilha(cab, linhas, larg), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Portal de Notas - ' + nome + ' - ' + iso(new Date()) + '.xlsx');
+}
+/** Monta um .xlsx simples, sem depender de nada de fora. */
+function planilha(cab, linhas, larg) {
+  const esc = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const letra = i => String.fromCharCode(65 + i);
+  const cel = (v, i, l, est) => {
+    const r = ' r="' + letra(i) + l + '"';
+    if (v === '' || v === null || v === undefined) return '';
+    if (v.data) return '<c' + r + ' s="2"><v>' + (Date.UTC(+v.data.slice(0, 4), v.data.slice(5, 7) - 1, +v.data.slice(8, 10)) / 864e5 + 25569) + '</v></c>';
+    if (v.reais !== undefined) return '<c' + r + ' s="3"><v>' + v.reais + '</v></c>';
+    if (typeof v === 'number') return '<c' + r + '><v>' + v + '</v></c>';
+    return '<c' + r + ' t="inlineStr"' + (est ? ' s="' + est + '"' : '') + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+  };
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/';
+  const fim = letra(cab.length - 1) + (linhas.length + 1);
+  return zip({
+    '[Content_Types].xml': X + '<Types xmlns="' + P + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels': X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml': X + '<workbook xmlns="' + M + '" xmlns:r="' + R + '"><sheets><sheet name="Notas" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels': X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml': X + '<styleSheet xmlns="' + M + '"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="&quot;R$&quot;\\ #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14233C"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>',
+    'xl/worksheets/sheet1.xml': X + '<worksheet xmlns="' + M + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + larg.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData><row r="1">' + cab.map((c, i) => cel(c, i, 1, 1)).join('') + '</row>' + linhas.map((l, j) => '<row r="' + (j + 2) + '">' + l.map((c, i) => cel(c, i, j + 2)).join('') + '</row>').join('') + '</sheetData><autoFilter ref="A1:' + fim + '"/></worksheet>'
+  });
+}
+function zip(arquivos) {
+  const tab = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const enc = new TextEncoder(), partes = [], indice = []; let pos = 0, tamIndice = 0;
+  const cabecalho = (sig, campos) => { const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[1], 0)), v = new DataView(b.buffer); v.setUint32(0, sig, true); let p = 4; for (const [x, t] of campos) { t === 2 ? v.setUint16(p, x, true) : v.setUint32(p, x, true); p += t; } return b; };
+  for (const [nome, texto] of Object.entries(arquivos)) {
+    const n = enc.encode(nome), d = enc.encode(texto); let c = 0xffffffff;
+    for (const b of d) c = tab[(c ^ b) & 255] ^ (c >>> 8); c = (c ^ 0xffffffff) >>> 0;
+    const comum = [[20, 2], [2048, 2], [0, 2], [0, 2], [33, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    const l = cabecalho(0x04034b50, comum), i = cabecalho(0x02014b50, [[20, 2], ...comum, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]]);
+    partes.push(l, n, d); indice.push(i, n); pos += l.length + n.length + d.length; tamIndice += i.length + n.length;
+  }
+  const q = Object.keys(arquivos).length, tudo = [...partes, ...indice, cabecalho(0x06054b50, [[0, 2], [0, 2], [q, 2], [q, 2], [tamIndice, 4], [pos, 4], [0, 2]])];
+  const r = new Uint8Array(tudo.reduce((s, x) => s + x.length, 0)); let p = 0; for (const x of tudo) { r.set(x, p); p += x.length; } return r;
+}
+
+/* ---------- começo ---------- */
+(async () => {
+  E.token = guarda.ler();
+  if (!E.token) return telaLogin();
+  try { await iniciar(); }
+  catch (e) {
+    if (e.codigo === 'TROCAR_SENHA') return telaSenha('', true);
+    if (E.token) { telaLogin(); $('.errologin').textContent = e.message; }
+  }
+})();
+</script>
+</body>
+</html>
