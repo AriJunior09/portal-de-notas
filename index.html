@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UbKh+BrTUwjyrsX6SoRCDiGd6iHT1I8l9YbRSTUfIaI=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XjcRNaY/Mp8PFdyG+F6SZ/RLoEQAosfzYj/b3l7YOBA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -71,8 +71,8 @@ th button{font-weight:700;height:42px}th button:hover{color:#17202e}th i{font-st
 td{padding:0 8px;height:66px;border-top:1px solid #e4e8ee;white-space:nowrap}
 .meio{text-align:center}
 tr.bad td{background:#fff6f5}
-@media(hover:hover){tbody tr:not(.nada):hover td{background:#eaf1fc}}
-tr.hv td,tr:focus-within td{background:#eaf1fc}
+@media(hover:hover){#corpo tr:not(.nada):hover td{background:#eaf1fc}}
+tr.hv td,#corpo tr:focus-within td{background:#eaf1fc}
 .nf{font-weight:700;font-size:16px;padding:8px 0}.nf:hover{text-decoration:underline}
 .mar{font-weight:600;padding:8px 0}button.mar:hover{text-decoration:underline dotted;text-underline-offset:4px}
 .c{display:inline-block;font-size:13px;font-weight:700;border-radius:5px;padding:4px 9px;line-height:18px}
@@ -114,15 +114,22 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{c
 .provisoria{font:700 24px/1.2 Consolas,Menlo,monospace;letter-spacing:2px;text-align:center;background:#f3f5f8;border-radius:8px;padding:16px;user-select:all}
 .aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#17202e;color:#fff;border-radius:8px;padding:13px 20px;z-index:50;max-width:calc(100vw - 32px);box-shadow:0 8px 26px rgba(0,0,0,.3)}.aviso.erro{background:#98201a}
 @media(max-width:1000px){header{padding:14px 18px}.painel{padding:18px}.cartoes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* cor e referência */
+.bola{position:absolute;left:100%;top:50%;margin-left:5px;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#e8720c;box-shadow:0 0 0 2px #fff}.bola::after{content:"";position:absolute;inset:-12px -8px}.bola:hover{background:#c45c05}
+dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px}.refs .bloco .sec{margin-top:10px;min-height:38px;color:#17202e}.refs{margin-bottom:20px}
+.cores{border:1px solid #d5dbe4;border-radius:8px;overflow:hidden}.cores th{padding:0 12px;height:38px}.cores td{height:auto;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}.cores .num{text-align:right;white-space:nowrap}.cores tfoot td{font-weight:700;background:#f7f9fb}
+.cores .dif td{background:#fdecc4;color:#744800;font-weight:700}.cores .dif small{color:inherit;font-weight:400}
 @media(max-width:760px){
   .cartoes{grid-template-columns:1fr 1fr;gap:8px}.k{padding:9px 12px;gap:8px;font-size:14px}.k strong{font-size:22px}
   .f{flex:1 1 44%;max-width:none}.acoes{width:100%}.acoes button{flex:1}.cartao{padding:28px 22px}#hora{display:none}
-  .caixa{background:none;border:0;overflow:visible}thead{display:none}table,tbody{display:block}
-  tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 10px;background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:14px;margin-bottom:10px}
-  tr.bad{background:#fff6f5!important;border-color:#efc4c0}td,tr td{display:block;height:auto;border:0;padding:0;white-space:normal;background:none!important}
-  td::before{content:attr(data-rot);display:block;font-size:12px;color:#4b586b;margin-bottom:4px}.meio{text-align:left}.bobs{padding:0}
+  .caixa{background:none;border:0;overflow:visible}.caixa thead{display:none}.caixa table,.caixa tbody{display:block}
+  #corpo tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 10px;background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:14px;margin-bottom:10px}
+  tr.bad{background:#fff6f5!important;border-color:#efc4c0}#corpo td{display:block;height:auto;border:0;padding:0;white-space:normal;background:none!important}
+  #corpo td::before{content:attr(data-rot);display:block;font-size:12px;color:#4b586b;margin-bottom:4px}.meio{text-align:left}.bobs{padding:0}
   td[data-rot="Emissão"],td[data-rot="Obs"]{order:0}td[data-rot="Divergência"]{grid-column:2/-1}td[data-rot="Obs"]{order:1}td[data-rot="Baixar"]{order:2;grid-column:2/-1}
-  td:first-child{padding-left:0}.dv{flex-wrap:wrap}.res{margin-left:0;min-height:42px}.nada{display:block!important}.nada td::before{display:none}.al{height:auto;flex-direction:column;align-items:flex-start;gap:3px}.al time,.al .M{position:static;transform:none;visibility:visible}.al .M{padding:4px 12px 4px 0;min-height:30px}.arq{padding:11px 13px}.tres{width:44px;height:42px}.lin{flex-wrap:wrap}.datas{flex-direction:column}.atalhos{border:0;border-bottom:1px solid #e4e8ee}
+  #corpo td:first-child{padding-left:0}.dv{flex-wrap:wrap}.res{margin-left:0;min-height:42px}.nada{display:block!important}#corpo .nada td::before{display:none}.al{height:auto;flex-direction:column;align-items:flex-start;gap:3px}.al time,.al .M{position:static;transform:none;visibility:visible}.al .M{padding:4px 12px 4px 0;min-height:30px}.arq{padding:11px 13px}.tres{width:44px;height:42px}.lin{flex-wrap:wrap}.datas{flex-direction:column}.atalhos{border:0;border-bottom:1px solid #e4e8ee}
+  .bola{top:13px;left:58px;margin:0}
+  .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
 }
 @media print{header .usu,.filtros,.pe-tabela button{display:none}}
 </style>
@@ -478,7 +485,7 @@ function linha(n) {
     td('Marca', cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: 'mar' }, n.marca)),
     td('Emissão', dataBR(n.emissao)),
     td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', {}, dataBR(n.cadastroEm)))),
-    td('Entrada', h('div', { class: 'al' }, chip(n.entrada), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
+    td('Entrada', h('div', { class: 'al' }, chip(n.entrada), corAberta(n) && h('button', { class: 'bola', 'data-foco': foco('cor'), title: 'Cor diferente entre a nota e a entrada. Clique para ver', 'aria-label': 'Cor diferente na nota ' + n.numero + '. Ver', onclick: () => janelaDetalhe(n, true) }), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
     td('Títulos', h('div', { class: 'al' }, chip(n.titulos), temM && (cad
       ? h('button', { class: 'M' + (n.complementar ? ' on' : ''), 'data-foco': foco('m'), 'aria-pressed': String(n.complementar), title: n.complementar ? 'Nota com parte complementar' : 'Marcar nota com parte complementar', 'aria-label': 'Parte complementar da nota ' + n.numero, onclick: () => compl && compl.resolvida ? aviso('Essa parte complementar já foi resolvida.') : janelaComplementar(n) }, 'M')
       : h('span', { class: 'M on', title: 'Nota com parte complementar' }, 'M')))),
@@ -535,7 +542,27 @@ function confirmar(titulo, texto, sim) {
     d.classList.add('estreita'); d.addEventListener('close', () => ok(r));
   });
 }
-function janelaDetalhe(n) {
+const corAberta = n => !!(n.conferencia && n.conferencia.corDif && !n.conferencia.corVista);
+/** Referência e cor, lado a lado: o que veio na nota e o que a loja lançou. */
+function porReferencia(n) {
+  const c = n.conferencia, tab = c && c.tabela && c.tabela.length ? c.tabela : null;
+  if (!c || !c.refs) return null;
+  const quebra = t => t.replace(/\//g, '/\u200b'); // deixa mudar de linha depois da barra
+  const num = v => v.toLocaleString('pt-BR'), soma = k => num(tab.reduce((s, l) => s + l[k], 0));
+  const visto = h('button', { class: 'sec', onclick: () => ocupar(visto, 'Salvando...', async () => {
+    const nova = await gravar('corConferida', { chave: n.chave }); trocarNota(nova); caixa.replaceWith(porReferencia(nova)); aviso('Marcado como conferido.');
+  }) }, 'Já conferi');
+  const caixa = h('section', { class: 'refs' }, h('h3', {}, 'Por referência'),
+    corAberta(n) && h('div', { class: 'conf bloco duvida' }, 'A cor da entrada não bate com a nota', h('small', {}, 'A quantidade da referência está certa, mas a cor não. Confira com a loja.'), pode('admin', 'financeiro') && visto),
+    c.corDif && c.corVista && h('p', { class: 'dica' }, 'Diferença de cor conferida por ' + c.corVista.por + ', ' + quando(c.corVista.em) + '.'),
+    c.refs === 'nao' && h('div', { class: 'conf bloco lendo' }, 'Não conferida por referência', h('small', {}, c.refsDetalhe)),
+    tab ? h('table', { class: 'cores' }, h('thead', {}, h('tr', {}, ['Referência', 'Cor', 'Na nota', 'Na entrada'].map((t, i) => h('th', { scope: 'col', class: i > 1 ? 'num' : '' }, t)))),
+      h('tbody', {}, tab.map(l => h('tr', { class: l.x ? 'dif' : '' }, h('td', {}, l.r || 'Não achei na entrada'), h('td', {}, quebra(l.c) || '—', l.u && h('small', {}, 'No USE: ' + quebra(l.u))), h('td', { class: 'num' }, num(l.n)), h('td', { class: 'num' }, num(l.e))))),
+      h('tfoot', {}, h('tr', {}, h('td', { colspan: '2' }, 'Total'), h('td', { class: 'num' }, soma('n')), h('td', { class: 'num' }, soma('e')))))
+      : c.refs !== 'nao' && h('p', { class: 'dica' }, 'Mande o relatório do USE de novo para ver a tabela com as cores.'));
+  return caixa;
+}
+function janelaDetalhe(n, irParaCor) {
   const li = (a, b) => [h('dt', {}, a), h('dd', {}, b || '—')];
   const ab = abertas(n);
   const manuais = E.status.filter(s => s.tipo === 'manual');
@@ -544,16 +571,17 @@ function janelaDetalhe(n) {
     try { trocarNota(await gravar('definirStatus', { chave: n.chave, status: sel.value })); aviso('Status salvo.'); } catch (e) { aviso(e.message, true); }
     sel.disabled = false;
   } }, h('option', { value: '' }, 'Nenhum'), manuais.map(s => h('option', { value: s.id, selected: s.id === n.statusManual }, s.nome)));
-  janela('Nota ' + n.numero, h('dl', {},
+  const refs = porReferencia(n);
+  const d = janela('Nota ' + n.numero, h('dl', {},
     li('Fornecedor', n.fornecedor), li('Marca', n.marca), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
     li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
     n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor)),
-    n.conferencia && n.conferencia.refs && li('Por referência', { ok: '✓ Conferida. ', nao: 'Não conferida. ', erro: 'Diferente. ' }[n.conferencia.refs] + n.conferencia.refsDetalhe),
     ab.map(d => li('Divergência', d.texto + (d.detalhe ? ': ' + d.detalhe : ''))),
     li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && n.cadastroPor + ', ' + quando(n.cadastroEm)),
     n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
     li('Chave', h('span', { class: 'chave' }, n.chave))),
-  pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
+  refs, pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
+  d.classList.add('larga'); if (irParaCor && refs) d.scrollTop = refs.offsetTop - 80;
 }
 function janelaObs(n) {
   const max = 500, cont = h('span', { class: 'conta' });
@@ -785,13 +813,13 @@ async function lerRelatorio(f) {
     else if (noFim) { if (dia(l.D) && typeof l.E === 'number') titulos.push({ venc: dia(l.D), valor: l.E }); }
     else if (!l.A && !l.B && typeof l.J === 'number' && !total) total = l;
     else if (!l.A && l.B && dia(l.F) && dia(l.G) && l.H !== undefined) notas.push({ fornecedor: String(l.B), loja: Number(l.D), emissao: dia(l.F), entrada: dia(l.G), numero: String(l.H), quantidade: Number(l.J), valor: Number(l.P), porRef: new Map() });
-    else if (l.A && l.F !== undefined && typeof l.J === 'number' && notas.length) { const m = notas[notas.length - 1].porRef, r = String(l.F).trim(); m.set(r, (m.get(r) || 0) + l.J); }
+    else if (l.A && l.F !== undefined && typeof l.J === 'number' && notas.length) { const m = notas[notas.length - 1].porRef, cor = [...new Set([l.G, l.H, l.I].filter(x => x !== undefined).map(x => String(x).trim()))].join('/'), r = JSON.stringify([String(l.F).trim(), cor]); m.set(r, (m.get(r) || 0) + l.J); }
   }
   if (!notas.length) erro('não tem nenhuma entrada nesse período.');
   const soma = k => notas.reduce((s, n) => s + n[k], 0);
   if (!total || Math.abs(soma('quantidade') - total.J) > 0.001 || Math.abs(soma('valor') - total.P) > 0.05) erro('os totais não fecham com as notas. Gere o relatório de novo.');
   // Os itens só valem se a soma deles fechar com o total da nota.
-  notas.forEach(n => { const l = [...n.porRef].map(([ref, q]) => ({ ref, q })); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
+  notas.forEach(n => { const l = [...n.porRef].map(([k, q]) => { const [ref, cor] = JSON.parse(k); return { ref, cor, q }; }); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
   return { arquivo: f.name, notas, titulos };
 }
 function janelaAtualizar() {
@@ -815,6 +843,7 @@ function janelaAtualizar() {
     corpo.replaceChildren(...[h('p', { class: 'placar' }, h('strong', {}, r.total), r.total === 1 ? ' nota conferida' : ' notas conferidas'),
       r.certas ? h('div', { class: 'conf bloco certo' }, '✓ ' + r.certas + (r.certas === 1 ? ' certa' : ' certas')) : null,
       bloco('errado', r.divergentes.length + ' com divergência', r.divergentes, 'Clique em Resolver na tabela para ver a diferença.'),
+      bloco('duvida', (r.corDiferente || []).length + ' com cor diferente', r.corDiferente || [], 'A quantidade está certa, mas a cor não. Clique na bolinha laranja ao lado do Ok da Entrada.'),
       bloco('duvida', r.faltamTitulos.length + ' sem títulos confirmados', r.faltamTitulos, 'A entrada está conferida. Gere o relatório individual de cada uma para conferir os títulos.'),
       bloco('lendo', r.semReferencia.length + ' sem conferência por referência', r.semReferencia, 'Loja, total e valor foram conferidos, mas não reconheci todas as referências. Clique no número da nota para ver.'),
       bloco('duvida', r.duvidas.length + ' em dúvida', r.duvidas, 'Mais de uma nota parecida no portal. Confira na mão.'),
@@ -957,7 +986,7 @@ function exportar(nome, l) {
   const cab = ['Loja', 'Nº da nota', 'Marca', 'Fornecedor', 'Emissão', 'Quantidade', 'Valor total', 'Cadastro em', 'Cadastro por', 'Entrada', 'Entrada em', 'Títulos', 'Divergências abertas', 'Divergências resolvidas', 'Situação', 'Observação', 'Enviada por', 'Enviada em', 'Chave de acesso'];
   const larg = [7, 12, 16, 32, 12, 11, 13, 13, 14, 13, 13, 13, 34, 44, 26, 40, 14, 13, 48];
   const linhas = l.map(n => [n.loja, n.numero, n.marca, n.fornecedor, dt(n.emissao), n.quantidade, { reais: n.valor }, dt(n.cadastroEm), n.cadastroPor, t(n.entrada), dt(n.entradaEm), t(n.titulos),
-    abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
+    abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).concat(corAberta(n) ? 'Cor diferente (' + n.conferencia.tabela.filter(l => l.x).map(l => l.r + ' ' + l.c + ': nota ' + l.n + ', entrada ' + l.e).join('; ') + ')' : []).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
   salvar(planilha(cab, linhas, larg), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Portal de Notas - ' + nome + ' - ' + iso(new Date()) + '.xlsx');
 }
 /** Monta um .xlsx simples, sem depender de nada de fora. */
