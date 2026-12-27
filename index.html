@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VXwtVjhgG6R3jrrtwEZpCtQPUG8v1o2ahCiEsM3omqk=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rp7JUtUlh+W//SsfsFXcfBgKDju/CVXHZxJFD2gAlgo=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -141,6 +141,23 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
   .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
 }
 @media print{header .usu,.filtros,.pe-tabela button{display:none}}
+/* PDF aberto no portal */
+dialog.leitor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:none;box-shadow:none;color:#e8eaed;overflow:hidden}
+dialog.leitor[open]{display:flex;flex-direction:column}dialog.leitor::backdrop{background:rgba(0,0,0,.86)}
+.lbarra{flex:none;display:flex;align-items:center;gap:12px;padding:8px 14px}.lnome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lgrupo{display:flex;white-space:nowrap;align-items:center;gap:4px;background:#323639;border-radius:24px;padding:4px 14px}.lgrupo i{width:1px;height:20px;background:#5f6368;margin:0 8px}
+.lgrupo input,.lgrupo select{background:#202124;border:1px solid #80868b;border-radius:4px;height:30px;color:#fff}.lgrupo input{width:44px;text-align:center;margin:0 6px}.lgrupo select{padding:0 4px}
+.lb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#e8eaed}.lb:hover:enabled{background:#50565b}.lb .ico{width:24px;height:24px}
+.lmeio{flex:1;min-height:0;display:flex}.lminis{flex:none;width:136px;overflow:auto;padding:12px 8px;scrollbar-width:thin;scrollbar-color:#5f6368 transparent}
+.lmini{display:flex;gap:8px;width:100%;margin-bottom:14px;color:#e8eaed;font-size:13px}.lmini span{width:18px;text-align:right}.lmini canvas{display:block;width:84px;background:#fff;border-radius:4px}.lmini[aria-current] canvas{outline:3px solid #8ab4f8}
+.lpags{flex:1;min-width:0;overflow:auto;position:relative;padding:12px 16px 24px;outline-offset:-3px;scrollbar-color:#5f6368 transparent}
+.lfolha{background:#fff;margin:0 auto 14px}.lfolha canvas{display:block;width:100%;height:100%}.lmsg{text-align:center;margin:18vh auto 0;max-width:420px}
+.impressao{display:none}
+@media(max-width:760px){.lminis,.lnome{display:none}.lbarra{padding:6px;gap:4px;justify-content:space-between}.lgrupo{padding:2px 6px;gap:0}.lgrupo i,.lrot,.lcabe{display:none}.lpags{padding:8px}}
+@media print{
+  body.imprimindo{background:#fff}body.imprimindo>:not(.impressao){display:none!important}
+  .imprimindo .impressao{display:block}.impressao canvas{display:block;margin:0 auto;max-width:100%;object-fit:contain;break-inside:avoid;break-after:page}.impressao canvas:last-child{break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -166,6 +183,9 @@ function h(tag, attrs, ...filhos) {
   return e;
 }
 const ICONES = {
+  baixar: '<path d="M13 4v12M8 11.5l5 5 5-5M5 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2"/>',
+  imprimir: '<path d="M8 10V4.5h10V10M8 18H4.5v-8h17v8H18M8 15h10v6.5H8z" fill="none" stroke="currentColor" stroke-width="2"/>',
+  caber: '<path d="M5 10V5h5M16 5h5v5M21 16v5h-5M10 21H5v-5" fill="none" stroke="currentColor" stroke-width="2"/>',
   mais: '<circle cx="13" cy="13" r="11.5" fill="#2f9e44"/><path d="M13 7.5v11M7.5 13h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
   nota: '<path d="M4 3.5h18v13l-6 6H4z" fill="#ffe27a" stroke="#8a6a00" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 16.5h-6v6" fill="#f3c93a" stroke="#8a6a00" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8.5h10M8 12.5h7" stroke="#8a6a00" stroke-width="1.6" stroke-linecap="round"/>',
   certo: '<path d="M6 13.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -189,6 +209,8 @@ const E = {
   ordem: { col: 'chegada', desc: true }, limite: 200, recem: new Set()
 };
 const pode = (...p) => E.eu && p.includes(E.eu.perfil);
+/** O tipo "consulta" só vê e baixa. O servidor também barra. */
+const altera = () => pode('admin', 'cadastro', 'financeiro');
 /** Colunas de data: a setinha fica sempre à vista e a mais nova vem primeiro. */
 const COM_SETA = ['emissao', 'cadastro', 'entrada'];
 const COR_ERRO = ['entrada_erro', 'titulos_erro', 'titulos_nao_lancados', 'complementar'];
@@ -393,8 +415,8 @@ function montar() {
   $('#app').replaceChildren(
     h('header', {}, h('div', { class: 'marca' }, h('b', {}, 'Portal de Notas'), h('span', {}, 'Universo Shoes')),
       h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'vazado gira', title: 'Recarregar a lista', 'aria-label': 'Recarregar a lista', onclick: recarregar }, '↻'),
-        h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
-        h('span', { class: 'eu' }, h('b', {}, E.eu.nome), { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro' }[E.eu.perfil]),
+        altera() && h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
+        h('span', { class: 'eu' }, h('b', {}, E.eu.nome), { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro', consulta: 'Consulta' }[E.eu.perfil]),
         h('button', { class: 'vazado', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuAjustes(e.currentTarget) }, 'Menu'))),
     h('main', { class: 'painel' },
       h('div', { class: 'cartoes', id: 'cartoes' }),
@@ -437,9 +459,14 @@ function menuDatas(botao) {
 }
 function menuAjustes(botao) {
   const item = (nome, fn) => h('button', { class: 'op', onclick() { fecharMenu(); fn(); } }, nome);
-  abrirMenu(botao, h('div', {}, pode('admin') && [item('Usuários', janelaUsuarios), item('Juntar marcas', janelaMarcas)],
+  abrirMenu(botao, h('div', {}, pode('admin') && [item('Usuários', janelaUsuarios), item('Marcas', () => menuMarcas(botao))],
     pode('admin', 'financeiro') && item('Cadastro de status', janelaStatus), item('Trocar minha senha', () => telaSenha('', false)),
     item('Sair', () => { chamar('sair').catch(() => {}); encerrar(); })));
+}
+function menuMarcas(botao) {
+  const item = (nome, fn) => h('button', { class: 'op', onclick() { fecharMenu(); fn(); } }, nome);
+  abrirMenu(botao, h('div', {}, item('Juntar marcas', janelaMarcas), item('Editar nomes', janelaNomes),
+    h('button', { class: 'pe', onclick() { fecharMenu(); menuAjustes(botao); } }, '‹ Voltar')));
 }
 
 /* ---------- tabela ---------- */
@@ -485,7 +512,7 @@ function linha(n) {
   const ab = abertas(n), cad = pode('admin', 'cadastro'), fin = pode('admin', 'financeiro');
   const td = (rot, ...c) => h('td', { 'data-rot': rot }, c);
   const foco = x => x + '-' + n.chave;
-  const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': 'Baixar ' + nome + ' da nota ' + n.numero, onclick: e => baixar(n, tipo, e.currentTarget) }, nome);
+  const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, onclick: e => (tipo === 'xml' ? baixar : abrir)(n, tipo, e.currentTarget) }, nome);
   const compl = n.divergencias.find(d => d.tipo === 'complementar');
   const falta = nome => h('button', { class: 'arq falta', title: 'Falta o ' + nome + '. Clique para anexar', onclick: () => janelaArquivos(n) }, '+ ' + nome);
   const temM = n.complementar || cad;
@@ -504,7 +531,7 @@ function linha(n) {
         fin && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver')]
       : n.divergencias.length ? h('b', { class: 'c ok' }, '✓ Resolvida') : h('span', { class: 'mut' }, n.entrada === 'aguardando' ? '—' : 'Nenhuma'),
       n.statusManual && h('b', { class: 'c in' }, nomeStatus(n.statusManual)))),
-    h('td', { 'data-rot': 'Obs', class: 'meio' }, h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
+    h('td', { 'data-rot': 'Obs', class: 'meio' }, !n.obs && !altera() ? h('span', { class: 'mut' }, '—') : h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
     h('td', { 'data-rot': 'Baixar', class: 'arqs' }, n.temPdf && arq('pdf', 'PDF'), n.temXml && arq('xml', 'XML'), n.temPedido && arq('pedido', 'PEDIDO'),
       cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), n.complementar && !n.temPedido && falta('PEDIDO'),
         h('button', { class: 'tres', 'data-foco': foco('op'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Mais opções', 'aria-label': 'Mais opções da nota ' + n.numero, onclick: e => menuNota(n, e.currentTarget) }, '⋮')]));
@@ -598,7 +625,7 @@ function janelaObs(n) {
   const ta = h('textarea', { rows: '7', maxlength: String(max), 'aria-label': 'Observação', oninput: () => { cont.textContent = ta.value.length + ' de ' + max; } }, n.obs);
   const salvar = h('button', { class: 'pri', onclick: () => ocupar(salvar, 'Salvando...', async () => { trocarNota(await gravar('salvarObs', { chave: n.chave, obs: ta.value })); d.close(); }) }, 'Salvar');
   const editar = () => { d.querySelector('.miolo').replaceChildren(identifica(n), ta, botoes(cont, h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), salvar)); ta.oninput; cont.textContent = ta.value.length + ' de ' + max; ta.focus(); };
-  const d = janela('Observação', identifica(n), h('p', { class: 'lido' }, n.obs), botoes(h('span', { class: 'conta' }, n.obsPor + ', ' + quando(n.obsEm)), h('button', { class: 'sec', onclick: editar }, 'Editar')));
+  const d = janela('Observação', identifica(n), h('p', { class: 'lido' }, n.obs), botoes(h('span', { class: 'conta' }, n.obsPor + ', ' + quando(n.obsEm)), altera() && h('button', { class: 'sec', onclick: editar }, 'Editar')));
   d.classList.add('postit'); if (!n.obs) editar();
 }
 function janelaResolver(n) {
@@ -775,15 +802,140 @@ function janelaComplementar(n) {
   } }, 'Desmarcar');
   const d = janela('Nota com parte complementar', identifica(n), s.el, botoes(tirar, h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
 }
+async function buscarArquivo(n, tipo) {
+  const r = await chamar('baixarArquivo', { chave: n.chave, tipo });
+  return { nome: r.nome, mime: r.mime, bytes: Uint8Array.from(atob(r.base64), c => c.charCodeAt(0)) };
+}
 async function baixar(n, tipo, botao) {
+  await ocupar(botao, '...', async () => { const a = await buscarArquivo(n, tipo); salvar(a.bytes, a.mime, a.nome); });
+}
+/** PDF abre na tela. O pedido também pode ser Excel, que o navegador não mostra: esse baixa direto. */
+async function abrir(n, tipo, botao) {
+  if (tipo === 'pdf') return verPdf(n.marca + ' NF ' + n.numero, buscarArquivo(n, tipo));
   await ocupar(botao, '...', async () => {
-    const r = await chamar('baixarArquivo', { chave: n.chave, tipo });
-    salvar(Uint8Array.from(atob(r.base64), c => c.charCodeAt(0)), r.mime, r.nome);
+    const a = await buscarArquivo(n, tipo);
+    if (String.fromCharCode(...a.bytes.subarray(0, 4)) === '%PDF') verPdf(a.nome, Promise.resolve(a)); else salvar(a.bytes, a.mime, a.nome);
   });
 }
 function salvar(bytes, mime, nome) {
   const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
   h('a', { href: url, download: nome }).click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/* ---------- PDF aberto no portal ---------- */
+const ZOOMS = [50, 75, 100, 125, 150, 200, 300];
+const PONTO = 96 / 72; // o PDF mede em pontos; a tela, em pixels
+async function verPdf(titulo, chegando) {
+  let arquivo = null, doc = null, zoom = 100, cabe = 'largura', atual = 1, fechado = false;
+  const folhas = [], botao = (nome, dica, fn, cl) => h('button', { class: 'lb ' + (cl || ''), title: dica, 'aria-label': dica, disabled: true, onclick: fn }, ICONES[nome] ? icone(nome) : nome);
+  const pagina = h('input', { inputmode: 'numeric', 'aria-label': 'Ir para a página', value: '1', disabled: true, onfocus: e => e.target.select(), onchange() { irPara(Number(pagina.value) || atual); } });
+  const total = h('span', {}, '/ …'), nome = h('span', { class: 'lnome' }, titulo);
+  const escolhido = h('option', { value: 'x', hidden: true }), nivel = h('select', { 'aria-label': 'Zoom', disabled: true, onchange() { mudarZoom(Number(nivel.value)); } }, escolhido, ZOOMS.map(z => h('option', { value: String(z) }, z + '%')));
+  const bBaixar = botao('baixar', 'Baixar', () => salvar(arquivo.bytes, arquivo.mime, arquivo.nome)), bImprimir = botao('imprimir', 'Imprimir', imprimir);
+  const passo = lado => mudarZoom(lado > 0 ? ZOOMS.find(z => z > zoom) || 300 : ZOOMS.filter(z => z < zoom).pop() || Math.min(zoom, 50));
+  const controles = [pagina, nivel, bImprimir, botao('caber', 'Página inteira ou largura da tela', () => { cabe = cabe === 'pagina' ? 'tela' : 'pagina'; ajustar(); }, 'lcabe'), botao('−', 'Diminuir', () => passo(-1)), botao('+', 'Aumentar', () => passo(1))];
+  const minis = h('nav', { class: 'lminis', 'aria-label': 'Páginas' });
+  const area = h('div', { class: 'lpags', tabindex: '0', role: 'region', 'aria-label': 'PDF', onscroll: marcar, onclick(e) { if (e.target === area) d.close(); } }, h('p', { class: 'lmsg', role: 'status' }, 'Abrindo o PDF...'));
+  const d = h('dialog', { class: 'leitor', 'aria-label': titulo, onclose() { fechado = true; olho.disconnect(); removeEventListener('resize', ajustar); d.remove(); if (doc) doc.destroy(); },
+    onkeydown(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); if (!bImprimir.disabled) imprimir(); }
+      else if (doc && !e.ctrlKey && !e.metaKey && e.target !== pagina && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); passo(e.key === '-' ? -1 : 1); }
+    } },
+  h('div', { class: 'lbarra' },
+    h('div', { class: 'lgrupo' }, h('span', { class: 'lrot' }, 'Página'), pagina, total, h('i', {}), bBaixar, bImprimir, controles[3], h('i', {}), controles[4], nivel, controles[5]),
+    nome, h('button', { class: 'lb', title: 'Fechar', 'aria-label': 'Fechar', onclick: () => d.close() }, '✕')),
+  h('div', { class: 'lmeio' }, minis, area));
+  // Só desenha as páginas que estão perto da tela; as outras soltam a memória.
+  const olho = new IntersectionObserver(l => l.forEach(x => { const f = folhas.find(y => y.el === x.target); f.perto = x.isIntersecting; if (f.perto) pintar(f); else soltarFolha(f); }), { root: area, rootMargin: '500px' });
+
+  function soltarFolha(f) { if (f.tarefa) f.tarefa.cancel(); f.tarefa = null; f.feito = 0; f.el.replaceChildren(); }
+  async function pintar(f) {
+    if (f.feito === zoom) return;
+    if (f.tarefa) f.tarefa.cancel();
+    const t = f.pag.getViewport({ scale: 1 }), limite = Math.sqrt(16e6 / (t.width * t.height)); // celular não aceita desenho maior que isso
+    const v = f.pag.getViewport({ scale: Math.min(PONTO * zoom / 100 * (devicePixelRatio || 1), limite) });
+    const c = h('canvas', { width: Math.round(v.width), height: Math.round(v.height) });
+    f.feito = zoom;
+    const tarefa = f.tarefa = f.pag.render({ canvasContext: c.getContext('2d'), viewport: v });
+    try { await tarefa.promise; if (f.tarefa === tarefa) f.el.replaceChildren(c); }
+    catch (e) { if (e.name !== 'RenderingCancelledException') console.error(e); }
+    finally { if (f.tarefa === tarefa) f.tarefa = null; }
+  }
+  function mudarZoom(novo, modo) {
+    if (!doc || !novo) return;
+    const f = folhas[atual - 1], ponto = (area.scrollTop - f.el.offsetTop) / f.el.offsetHeight || 0; // continua no mesmo trecho da nota
+    cabe = modo || ''; zoom = novo;
+    folhas.forEach(x => { x.el.style.width = x.larg * PONTO * zoom / 100 + 'px'; x.el.style.height = x.alt * PONTO * zoom / 100 + 'px'; });
+    area.scrollTop = f.el.offsetTop + ponto * f.el.offsetHeight;
+    folhas.forEach(x => { if (x.perto) pintar(x); });
+    escolhido.textContent = Math.round(zoom) + '%'; nivel.value = ZOOMS.includes(zoom) ? String(zoom) : 'x';
+  }
+  /** "largura": 100%, ou menos se a tela for estreita. "tela": ocupa a largura toda. "pagina": a folha inteira à vista. */
+  function ajustar() {
+    if (!doc || !cabe) return;
+    const f = folhas[atual - 1], e = getComputedStyle(area), larg = (area.clientWidth - parseFloat(e.paddingLeft) * 2) / f.larg / PONTO * 100, alt = (area.clientHeight - 26) / f.alt / PONTO * 100;
+    mudarZoom(Math.max(10, cabe === 'pagina' ? Math.min(larg, alt) : cabe === 'tela' ? Math.min(larg, 300) : Math.min(larg, 100)), cabe);
+  }
+  function irPara(n) { n = Math.max(1, Math.min(folhas.length, Math.round(n))); area.scrollTop = folhas[n - 1].el.offsetTop - 12; marcar(); pagina.value = atual; }
+  function marcar() {
+    if (!folhas.length) return;
+    const meio = area.scrollTop + area.clientHeight / 3, fim = area.scrollTop > 0 && area.scrollTop + area.clientHeight >= area.scrollHeight - 2;
+    const n = fim ? folhas.length : Math.max(1, folhas.filter(f => f.el.offsetTop <= meio).length);
+    if (n === atual && minis.querySelector('[aria-current]')) return;
+    atual = n; pagina.value = n;
+    [...minis.children].forEach((m, i) => { if (i === n - 1) { m.setAttribute('aria-current', 'page'); m.scrollIntoView({ block: 'nearest' }); } else m.removeAttribute('aria-current'); });
+  }
+  async function imprimir() {
+    await ocuparIcone(bImprimir, async () => {
+      const pontos = (folhas.length <= 4 ? 300 : folhas.length <= 12 ? 200 : 150) / 72, deitada = folhas[0].larg > folhas[0].alt, papel = h('div', { class: 'impressao' });
+      for (const f of folhas) {
+        const v = f.pag.getViewport({ scale: pontos }), c = h('canvas', { width: Math.round(v.width), height: Math.round(v.height) });
+        c.style.height = deitada ? '198mm' : '285mm';
+        await f.pag.render({ canvasContext: c.getContext('2d'), viewport: v, intent: 'print' }).promise;
+        if (fechado) return;
+        papel.append(c);
+      }
+      // Margem de 5 mm: a DANFE vai quase até a borda, e a impressora cortaria.
+      papel.prepend(h('style', {}, '@page{size:A4 ' + (deitada ? 'landscape' : 'portrait') + ';margin:5mm}'));
+      const antes = document.title;
+      document.body.append(papel); document.body.classList.add('imprimindo'); document.title = arquivo.nome.replace(/\.pdf$/i, '');
+      addEventListener('afterprint', () => { papel.remove(); document.body.classList.remove('imprimindo'); document.title = antes; }, { once: true });
+      print();
+    });
+  }
+  async function ocuparIcone(b, fn) {
+    b.disabled = true; b.setAttribute('aria-busy', 'true');
+    try { await fn(); } catch (e) { if (!fechado) { console.error(e); aviso('Não consegui preparar a impressão. Baixe o PDF e imprima por ele.', true); } }
+    finally { b.disabled = false; b.removeAttribute('aria-busy'); }
+  }
+
+  document.body.append(d); d.showModal(); area.focus();
+  const lendo = carregarLeitor(); lendo.catch(() => {}); // o leitor vem enquanto a nota chega
+  try { arquivo = await chegando; }
+  catch (e) { if (!fechado) d.close(); if (e.codigo !== 'SESSAO') aviso(e.message, true); return; }
+  if (fechado) return;
+  nome.textContent = arquivo.nome; bBaixar.disabled = false;
+  try {
+    const lib = await lendo;
+    const aberto = await lib.getDocument({ data: arquivo.bytes.slice(), isEvalSupported: false, useSystemFonts: false, standardFontDataUrl: LEITOR.replace('build/', 'standard_fonts/'), verbosity: 0 }).promise;
+    if (fechado) { aberto.destroy(); return; }
+    const pags = []; for (let i = 1; i <= aberto.numPages; i++) pags.push(await aberto.getPage(i));
+    if (fechado) { aberto.destroy(); return; }
+    doc = aberto;
+    pags.forEach(pag => { const v = pag.getViewport({ scale: 1 }); folhas.push({ pag, larg: v.width, alt: v.height, el: h('div', { class: 'lfolha' }), feito: 0 }); });
+    area.replaceChildren(...folhas.map(f => f.el));
+    minis.replaceChildren(...folhas.map((f, i) => h('button', { class: 'lmini', 'aria-label': 'Página ' + (i + 1), onclick: () => irPara(i + 1) }, h('span', {}, i + 1), h('canvas', { width: 168, height: Math.round(168 * f.alt / f.larg) }))));
+    total.textContent = '/ ' + folhas.length; controles.forEach(c => { c.disabled = false; });
+    ajustar(); marcar(); addEventListener('resize', ajustar); folhas.forEach(f => olho.observe(f.el));
+    for (const [i, f] of folhas.entries()) {
+      if (fechado) return;
+      await f.pag.render({ canvasContext: minis.children[i].querySelector('canvas').getContext('2d'), viewport: f.pag.getViewport({ scale: 168 / f.larg }) }).promise;
+    }
+  } catch (e) {
+    if (fechado) return;
+    console.error(e);
+    if (!doc) area.replaceChildren(h('p', { class: 'lmsg', role: 'alert' }, 'Não consegui mostrar este PDF aqui. Use o botão de baixar, ali em cima, para abrir no computador.'));
+  }
 }
 
 /* ---------- relatório de entrada do USE ---------- */
@@ -1015,7 +1167,7 @@ function janelaStatus() {
     h('h3', {}, 'Manuais (o financeiro escolhe)'), ...E.status.filter(s => s.tipo === 'manual').map(lin));
   mostrar(); janela('Cadastro de status', corpo);
 }
-const PERFIS = [['cadastro', 'Cadastro'], ['financeiro', 'Financeiro'], ['admin', 'Administrador']];
+const PERFIS = [['cadastro', 'Cadastro'], ['financeiro', 'Financeiro'], ['consulta', 'Consulta'], ['admin', 'Administrador']];
 function mostrarSenha(r) {
   const d = janela('Senha provisória', h('p', {}, 'Passe para ', h('b', {}, r.usuario), ' por um canal seguro. Ela só aparece agora e será trocada no primeiro acesso.'), h('p', { class: 'provisoria' }, r.senhaProvisoria), botoes(h('button', { class: 'pri', onclick: () => d.close() }, 'Já anotei')));
   d.classList.add('estreita');
@@ -1027,6 +1179,7 @@ async function janelaUsuarios() {
     const nome = h('input', { placeholder: 'Nome', 'aria-label': 'Nome', required: true, maxlength: '60' }), usu = h('input', { placeholder: 'usuário', 'aria-label': 'Usuário', required: true, maxlength: '30', autocapitalize: 'none' });
     const per = h('select', { 'aria-label': 'Tipo de acesso' }, PERFIS.map(([v, t]) => h('option', { value: v }, t))), b = h('button', { class: 'pri' }, 'Criar');
     corpo.replaceChildren(h('form', { class: 'lin', onsubmit(e) { e.preventDefault(); ocupar(b, '...', async () => { const r = await gravar('criarUsuario', { usuario: usu.value, nome: nome.value, perfil: per.value }); await mostrar(); mostrarSenha(r); }); } }, nome, usu, per, b),
+      h('p', { class: 'dica' }, 'Consulta: vê todas as notas, abre e baixa os arquivos, mas não altera nada.'),
       ...lista.map(u => {
         const muda = async d => { try { await gravar('editarUsuario', { usuario: u.usuario, ...d }); aviso('Usuário salvo.'); } catch (e) { aviso(e.message, true); } mostrar(); };
         return h('div', { class: 'lin' + (u.ativo ? '' : ' off') }, h('span', { class: 'cresce' }, h('b', {}, u.nome), h('small', {}, u.usuario + (u.ativo ? '' : ' · desativado') + (u.senhaProvisoria ? ' · senha provisória' : '') + (u.bloqueado ? ' · bloqueado' : ''))),
@@ -1043,6 +1196,35 @@ function janelaMarcas() {
   const ok = h('button', { class: 'pri', onclick: () => ocupar(ok, 'Juntando...', async () => { const r = await gravar('juntarMarcas', { de: de.value, para: para.value }); d.close(); await recarregar(); aviso(r.notas + ' nota(s) mudaram para ' + para.value + '.'); }) }, 'Juntar');
   const d = janela('Juntar marcas', h('p', {}, 'Use quando a mesma marca foi cadastrada duas vezes.'), h('div', { class: 'campo' }, h('label', { for: 'jde' }, 'Marca repetida (vai sumir)'), de), h('div', { class: 'campo' }, h('label', { for: 'jpa' }, 'Marca certa (fica)'), para), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
   d.classList.add('estreita');
+}
+/** Corrige o nome de uma marca; as notas dela mudam junto. */
+function janelaNomes() {
+  const lista = h('div', {});
+  const busca = h('input', { class: 'procura', placeholder: 'Digite para achar a marca', 'aria-label': 'Digite para achar a marca', oninput: () => mostrar() });
+  busca.style.cssText = 'width:100%;margin:0 0 10px';
+  const editar = m => {
+    const nome = h('input', { maxlength: '40', required: true, autocomplete: 'off', value: m.nome, 'aria-label': 'Nome da marca' }), ok = h('button', { class: 'pri' }, 'Salvar');
+    const f = h('form', { class: 'lin', onsubmit(e) {
+      e.preventDefault();
+      ocupar(ok, 'Salvando...', async () => {
+        const r = await gravar('renomearMarca', { de: m.nome, nome: nome.value });
+        if (E.f.marcas.delete(m.nome)) E.f.marcas.add(r.nome); // o filtro acompanha o nome novo
+        await recarregar(); mostrar(); aviso(r.nome === m.nome ? 'O nome continua o mesmo.' : m.nome + ' agora é ' + r.nome + '. ' + r.notas + ' nota(s) corrigida(s).');
+      });
+    } }, nome, ok, h('button', { type: 'button', class: 'sec', onclick: () => mostrar() }, 'Cancelar'));
+    mostrar(m, f); nome.select();
+  };
+  /** Redesenha a lista; a marca em edição vira o formulário. */
+  const mostrar = (editada, form) => {
+    const alvo = normal(busca.value);
+    const vis = E.marcas.filter(m => !alvo || [m.nome, ...(m.apelidos || [])].some(a => normal(a).includes(alvo))).sort((a, b) => a.nome.localeCompare(b.nome));
+    lista.replaceChildren(...vis.map(m => m === editada ? form : h('div', { class: 'lin' },
+      h('span', { class: 'cresce' }, m.nome, (m.apelidos || []).length > 0 && h('small', {}, 'Nomes antigos: ' + m.apelidos.join(', '))),
+      h('button', { class: 'link', 'aria-label': 'Editar ' + m.nome, onclick: () => editar(m) }, 'Editar'))));
+    if (!vis.length) lista.append(h('p', { class: 'vazio' }, 'Nenhuma marca encontrada.'));
+  };
+  mostrar();
+  janela('Editar nomes', h('p', {}, 'O nome novo vale para todas as notas da marca, inclusive as antigas.'), busca, lista);
 }
 
 /* ---------- exportar ---------- */
