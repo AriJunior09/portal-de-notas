@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0+Ae+AJFjUm6BIgiKoSQpgAOT4QXIt+5ecycYFDxkrE=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WNfOifwFOWMR8T+ovUt4ijoAgeVZgSflZ1DYZnbBW7k=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -249,11 +249,11 @@ function gravar(acao, dados) {
   fila = p.catch(() => {});
   return p;
 }
-function aviso(texto, erro) {
+function aviso(texto, erro, tempo) {
   const a = h('div', { class: 'aviso' + (erro ? ' erro' : ''), role: erro ? 'alert' : 'status' }, texto);
   // Janela aberta fica por cima de tudo: o aviso precisa ir dentro dela.
   (document.querySelector('dialog[open]') || document.body).append(a);
-  setTimeout(() => a.remove(), erro ? 7000 : 3500);
+  setTimeout(() => a.remove(), tempo || (erro ? 7000 : 3500));
 }
 function trocarNota(n) {
   const i = E.notas.findIndex(x => x.chave === n.chave);
@@ -521,7 +521,7 @@ function linha(n) {
   const ab = abertas(n), cad = pode('admin', 'cadastro'), fin = pode('admin', 'financeiro');
   const td = (rot, ...c) => h('td', { 'data-rot': rot }, c);
   const foco = x => x + '-' + n.chave;
-  const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, onclick: e => (tipo === 'xml' ? baixar : abrir)(n, tipo, e.currentTarget) }, nome);
+  const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? WINDOWS ? 'Opções do ' : 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, ...(tipo === 'xml' && WINDOWS && { 'aria-haspopup': 'true', 'aria-expanded': 'false' }), onclick: e => (tipo === 'xml' ? menuXml : abrir)(n, tipo, e.currentTarget) }, nome);
   const compl = n.divergencias.find(d => d.tipo === 'complementar');
   const falta = nome => h('button', { class: 'arq falta', title: 'Falta o ' + nome + '. Clique para anexar', onclick: () => janelaArquivos(n) }, '+ ' + nome);
   const temM = n.complementar || cad;
@@ -825,6 +825,21 @@ async function buscarArquivo(n, tipo) {
 }
 async function baixar(n, tipo, botao) {
   await ocupar(botao, '...', async () => { const a = await buscarArquivo(n, tipo); salvar(a.bytes, a.mime, a.nome); });
+}
+/** O Resumo XML é um programa do Windows. No celular não há o que escolher: o XML baixa direto. */
+const WINDOWS = /Windows/.test(navigator.userAgent);
+function menuXml(n, tipo, botao) {
+  if (!WINDOWS) return baixar(n, tipo, botao);
+  const item = (nome, fn) => h('button', { class: 'op', onclick() { fecharMenu(); fn(n, tipo, botao); } }, nome);
+  abrirMenu(botao, h('div', {}, item('Resumo XML', abrirResumo), item('Baixar XML', baixar)));
+}
+/** O link leva só um código que vale uma vez; o programa troca o código pelo XML. */
+async function abrirResumo(n, tipo, botao) {
+  await ocupar(botao, '...', async () => {
+    const r = await chamar('linkResumo', { chave: n.chave });
+    h('a', { href: 'resumoxml:' + r.codigo }).click();
+    aviso('Abrindo o Resumo XML... Se nada abrir, este computador ainda não tem a versão 3.3.0 do programa.', false, 8000);
+  });
 }
 /** PDF abre na tela. O pedido também pode ser Excel, que o navegador não mostra: esse baixa direto. */
 async function abrir(n, tipo, botao) {
