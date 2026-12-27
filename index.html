@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cCTH05xOcYOnI/oLMSREetJ1etqUs0gkifEFD8GPBbg=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0+Ae+AJFjUm6BIgiKoSQpgAOT4QXIt+5ecycYFDxkrE=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -574,8 +574,10 @@ async function alternarCadastro(n) {
 }
 
 /* ---------- janelas ---------- */
+// A barra de rolagem conta como a própria janela no clique: só a posição do mouse diz se foi fora dela.
+function foraDe(el, e) { const r = el.getBoundingClientRect(); return e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom; }
 function janela(titulo, ...conteudo) {
-  const d = h('dialog', { 'aria-label': titulo, onclose: () => d.remove(), onmousedown(e) { if (e.target === d && !d.querySelector('textarea,input')) d.close(); } },
+  const d = h('dialog', { 'aria-label': titulo, onclose: () => d.remove(), onmousedown(e) { if (e.target === d && foraDe(d, e) && !d.querySelector('textarea,input')) d.close(); } },
     h('div', { class: 'topo' }, h('h2', {}, titulo), h('button', { class: 'x', 'aria-label': 'Fechar', onclick: () => d.close() }, '✕')), h('div', { class: 'miolo' }, conteudo));
   document.body.append(d); d.showModal(); return d;
 }
@@ -850,7 +852,7 @@ async function verPdf(titulo, chegando) {
   const passo = lado => mudarZoom(lado > 0 ? ZOOMS.find(z => z > zoom) || 300 : ZOOMS.filter(z => z < zoom).pop() || Math.min(zoom, 50));
   const controles = [pagina, nivel, bImprimir, botao('caber', 'Página inteira ou largura da tela', () => { cabe = cabe === 'pagina' ? 'tela' : 'pagina'; ajustar(); }, 'lcabe'), botao('−', 'Diminuir', () => passo(-1)), botao('+', 'Aumentar', () => passo(1))];
   const minis = h('nav', { class: 'lminis', 'aria-label': 'Páginas' });
-  const area = h('div', { class: 'lpags', tabindex: '0', role: 'region', 'aria-label': 'PDF', onscroll: marcar, onclick(e) { if (e.target === area) d.close(); } }, h('p', { class: 'lmsg', role: 'status' }, 'Abrindo o PDF...'));
+  const area = h('div', { class: 'lpags', tabindex: '0', role: 'region', 'aria-label': 'PDF', onscroll: marcar, onclick(e) { const r = area.getBoundingClientRect(); if (e.target === area && e.clientX < r.left + area.clientWidth && e.clientY < r.top + area.clientHeight) d.close(); } }, h('p', { class: 'lmsg', role: 'status' }, 'Abrindo o PDF...'));
   const d = h('dialog', { class: 'leitor', 'aria-label': titulo, onclose() { fechado = true; olho.disconnect(); removeEventListener('resize', ajustar); d.remove(); if (doc) doc.destroy(); },
     onkeydown(e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); if (!bImprimir.disabled) imprimir(); }
