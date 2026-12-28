@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vs2eZe24+lOBDjJPfU2zz1QcQjR1ZKhsUtnwAvRoXqs=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CfPwtJoaon6Zl6Cq62bsd1NPAxK9Wpiyohx2tlquz9w=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -485,7 +485,7 @@ function montar() {
       h('div', { class: 'usu' }, h('span', { class: 'vao' }, h('span', { id: 'hora' })),
         h('span', { class: 'seta', onmouseenter: () => subirHora(true), onmouseleave: () => subirHora(false), onfocusin: () => subirHora(), onfocusout: () => subirHora(false) },
           h('button', { id: 'atualizar', class: 'vazado gira', 'aria-label': 'Recarregar a lista', 'aria-describedby': 'hora', onclick: recarregar }, '↻')),
-        altera() && h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
+        altera() && h('button', { id: 'conferir', class: 'claro', onclick: () => janelaConferir() }, 'Conferir entradas'),
         h('span', { class: 'eu' }, h('b', {}, E.eu.nome), h('span', {}, { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro', consulta: 'Consulta' }[E.eu.perfil])),
         h('button', { class: 'vazado', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuAjustes(e.currentTarget) }, 'Menu'))),
     h('main', { class: 'painel' },
@@ -1104,8 +1104,10 @@ async function lerRelatorio(f) {
   notas.forEach(n => { const l = [...n.porRef].map(([k, q]) => { const [ref, cor] = JSON.parse(k); return { ref, cor, q }; }); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
   return { arquivo: f.name, notas, titulos };
 }
-/** Quem está acompanhando a busca agora: a última janela que pediu, ou a retomada depois de recarregar a página. */
+/** A busca do robô que esta página acompanha: { b: última notícia, minha: pedida por quem está aqui }. */
 let seguindo = null;
+/** A janela "Conferir entradas" que está mostrando o andamento, se houver: { d, andamento, pronto, erro }. */
+let painelRobo = null;
 const contagem = { id: null, n: 0, total: 0, volta: 0 };
 /** Mostra no botão "Conferir entradas" a busca do robô; sem busca, ou com erro, ele volta ao normal. */
 function botaoRobo(b) {
@@ -1129,36 +1131,49 @@ function botaoRobo(b) {
   bt.querySelector('.cheio').style.width = (c.total ? Math.min(100, c.n / c.total * 100) : 0) + '%';
   if (fim) c.volta = setTimeout(() => botaoRobo(null), 5000);
 }
+/** Espera a pessoa terminar o que está fazendo em outra janela ou menu, para não abrir nada por cima. */
+function quandoLivre(eu, fn) {
+  if (!E.token || seguindo !== eu) return;
+  if (menuAberto || $('dialog[open]')) setTimeout(() => quandoLivre(eu, fn), 500); else fn();
+}
+/** Acompanha a busca até o fim, com a janela aberta ou fechada. Uma busca nova toma o lugar da anterior. */
+async function seguirRobo(b, minha) {
+  const eu = seguindo = { b, minha }, painel = () => painelRobo && painelRobo.d.isConnected ? painelRobo : null;
+  while (b.estado === 'pedido' || b.estado === 'buscando') {
+    eu.b = b; botaoRobo(b);
+    if (painel()) painel().andamento(b);
+    await new Promise(r => setTimeout(r, 3000));
+    if (!E.token || seguindo !== eu) return;
+    let s = null; try { s = await chamar('roboSituacao'); } catch (e) { /* sem internet por um momento: tenta na próxima volta */ }
+    if (!E.token || seguindo !== eu) return;
+    if (s && !s.busca) { seguindo = null; botaoRobo(null); if (painel()) painel().d.close(); return; }
+    if (s) b = s.busca;
+  }
+  if (b.estado === 'feito') {
+    try { await carregar(); desenhar(); } catch (e) { /* o resultado aparece mesmo assim */ }
+    if (!E.token || seguindo !== eu) return;
+  }
+  eu.b = b; botaoRobo(b);
+  const tela = b.estado === 'feito' ? 'pronto' : 'erro';
+  if (painel()) painel()[tela](b);
+  else if (b.estado === 'feito' && !b.grupos.length) aviso('Não faltava conferir nenhuma nota.', false, 7000);
+  else if (minha) quandoLivre(eu, () => janelaConferir(tela, b));
+  else aviso(b.estado === 'feito' ? 'Entradas conferidas com o USE.' : b.msg, b.estado !== 'feito');
+}
 /** Ao abrir ou recarregar a página com o robô trabalhando, o botão volta a mostrar o andamento. */
 async function retomarRobo() {
-  const eu = {}, antes = seguindo;
-  let meu = false;
-  while (E.token) {
-    let s = null; try { s = await chamar('roboSituacao'); } catch (e) { if (!meu) return; }
-    if (seguindo !== (meu ? eu : antes)) return;
-    const b = s && s.busca;
-    if (!meu) {
-      if (!b || (b.estado !== 'pedido' && b.estado !== 'buscando')) return;
-      seguindo = eu; meu = true;
-    }
-    if (s && !b) return botaoRobo(null);
-    if (b && b.estado === 'erro') { botaoRobo(null); aviso(b.msg, true); return; }
-    if (b && b.estado === 'feito') {
-      try { await carregar(); desenhar(); } catch (e) { /* a lista fica para a próxima atualização */ }
-      if (seguindo === eu && E.token) { botaoRobo(b); aviso('Entradas conferidas com o USE.'); }
-      return;
-    }
-    if (b) botaoRobo(b);
-    await new Promise(r => setTimeout(r, 3000));
-  }
+  const antes = seguindo;
+  let b; try { b = (await chamar('roboSituacao')).busca; } catch (e) { return; }
+  if (E.token && seguindo === antes && b && (b.estado === 'pedido' || b.estado === 'buscando')) seguirRobo(b, b.por === E.eu.nome);
 }
-/** Pergunta como conferir: o robô do Baixar NF-e busca no USE, ou a pessoa anexa o Excel. Um clique já começa. */
-function janelaConferir() {
+/** Pergunta como conferir: o robô do Baixar NF-e busca no USE, ou a pessoa anexa o Excel. Um clique já começa.
+    Com o robô trabalhando, mostra o andamento. No fim da busca, abre direto em 'pronto' ou 'erro'. */
+function janelaConferir(tela, busca) {
   const corpo = h('div', {}), d = janela('Conferir entradas', corpo);
-  let relogio = null, fechada = false;
-  d.addEventListener('close', () => { fechada = true; });
-  const depois = (fn, ms) => { clearTimeout(relogio); relogio = setTimeout(fn, ms); };
-  const manual = () => h('button', { class: 'sec', onclick: () => { clearTimeout(relogio); inicio(); } }, 'Anexar manual');
+  let fechada = false, fica = false; // fica: a pessoa abriu para ver o andamento, então não fecha sozinha
+  const largar = () => { if (painelRobo && painelRobo.d === d) painelRobo = null; };
+  d.addEventListener('close', () => { fechada = true; largar(); });
+  const manual = () => h('button', { class: 'sec', onclick: () => { largar(); inicio(); } }, 'Anexar manual');
   const nomes = pcs => pcs.map(p => p.nome).join(' e ');
   const escolha = () => {
     const sinal = h('span', { class: 'sinal', role: 'status' }, 'Vendo se está ligado...');
@@ -1177,7 +1192,7 @@ function janelaConferir() {
   /** Pede a busca direto. Se já houver uma andando, o servidor devolve a mesma; sem robô, explica o que falta. */
   const robo = async () => {
     corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, 'Chamando o robô...'));
-    try { const s = await gravar('roboPedir', {}); seguindo = d; return acompanhar(s.busca); }
+    try { const s = await gravar('roboPedir', {}); if (!fechada) mostrarRobo(); seguirRobo(s.busca, true); }
     catch (e) {
       if (e.codigo === 'SESSAO') return;
       if (fechada) return aviso(e.message, true);
@@ -1191,25 +1206,16 @@ function janelaConferir() {
   const semRobo = (texto, dica) => corpo.replaceChildren(h('div', { class: 'conf bloco duvida' }, texto,
     h('small', {}, dica || 'Para ligar: abra o Baixar NF-e, vá em Conferir entradas e marque "Atender pedidos do portal".')),
     botoes(h('button', { class: 'sec', onclick: robo }, 'Tentar de novo'), manual()));
-  const acompanhar = b => {
-    if (b.estado === 'feito') return pronto(b);
-    if (b.estado === 'erro') { botaoRobo(null); if (fechada) aviso(b.msg, true); else semRobo(b.msg); return; }
-    botaoRobo(b);
-    if (!fechada) corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, 'Buscando no USE', h('small', {}, b.msg)),
+  /** Enquanto o robô não pega o pedido, a janela espera. Quando ele começa, ela fecha e o andamento fica no botão. */
+  const andamento = b => {
+    if (b.estado === 'buscando' && !fica) return d.close();
+    corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, b.estado === 'pedido' ? 'Chamando o robô' : 'Buscando no USE', h('small', {}, b.estado === 'pedido' ? 'Esperando ele começar.' : b.msg)),
       h('p', { class: 'dica' }, 'Pedido por ' + b.por + '. Pode fechar esta janela: a busca continua, e a lista se atualiza sozinha no fim.'),
-      botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar')));
-    depois(async () => {
-      if (!E.token || seguindo !== d) return;
-      let s; try { s = await chamar('roboSituacao'); } catch (e) { return depois(() => acompanhar(b), 5000); }
-      if (seguindo !== d) return;
-      if (s.busca) acompanhar(s.busca); else botaoRobo(null);
-    }, 3000);
+      botoes(manual(), h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar')));
   };
-  const pronto = async b => {
-    try { await carregar(); desenhar(); } catch (e) { /* o resultado aparece mesmo assim */ }
-    if (seguindo === d) botaoRobo(b);
+  const mostrarRobo = () => { painelRobo = { d, andamento, pronto, erro: b => semRobo(b.msg) }; };
+  const pronto = b => {
     const total = b.grupos.reduce((s, g) => s + g.qtd, 0);
-    if (fechada) return aviso(total ? 'Entradas conferidas com o USE.' : 'Não faltava conferir nenhuma nota.');
     const cor = { vencido: 'errado', vencendo: 'duvida', sem: 'lendo' };
     corpo.replaceChildren(...(total ? b.grupos.map(g => h('div', { class: 'conf bloco ' + (cor[g.tipo] || 'certo') }, (g.tipo ? '' : '✓ ') + g.qtd + ' · ' + g.texto,
       g.notas.length ? h('ul', {}, g.notas.map(n => h('li', {}, h('b', {}, n[0]), ' · Loja ' + n[1] + ' · ' + n[2]))) : null))
@@ -1242,7 +1248,11 @@ function janelaConferir() {
       bloco('lendo', r.foraDoPortal.length + ' fora do portal', r.foraDoPortal, 'Têm entrada no USE, mas o XML ainda não foi enviado para o portal.'),
       botoes(h('button', { class: 'sec', onclick: inicio }, 'Conferir outro'), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto'))].filter(Boolean));
   };
-  escolha();
+  const agora = seguindo && seguindo.b;
+  if (tela === 'pronto') pronto(busca);
+  else if (tela === 'erro') semRobo(busca.msg);
+  else if (agora && (agora.estado === 'pedido' || agora.estado === 'buscando')) { fica = true; mostrarRobo(); andamento(agora); }
+  else escolha();
 }
 
 /* ---------- marca e envio ---------- */
