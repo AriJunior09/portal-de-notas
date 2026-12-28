@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6TUTw8R+6Dar2BCvmSWi1KMpTT5b7QiaY54OC0QAXM8=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vs2eZe24+lOBDjJPfU2zz1QcQjR1ZKhsUtnwAvRoXqs=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -130,8 +130,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{c
 /* barra no celular: logo e título em cima; Conferir entradas, nome e Menu embaixo */
 @media(max-width:760px){header .gira,.eu span{display:none}.usu{width:100%;flex-wrap:nowrap}.usu button{flex:none}.eu{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eu b{margin:0}}
 /* filtros no celular: escondidos até tocar em "Filtros"; o número diz quantos estão em uso */
-#filtrar{display:none}
-@media(max-width:760px){#filtrar{display:flex;align-items:center;justify-content:space-between;width:100%;border-color:#8d99aa;padding:0 14px}#filtrar::after{content:"";width:8px;height:8px;border:solid #17202e;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#filtrar[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.filtros:not(.aberto) .f{display:none}}
+@media(min-width:761px){
+  .filtros{gap:10px 12px;align-items:center}.filtros .busca{display:flex;align-items:center;gap:9px;flex:none;max-width:none;margin-left:6px}.busca .rot{margin:0;font-size:14px}.busca .sel{width:170px}
+  #filtrar{display:flex;align-items:center;gap:11px;border-color:#8d99aa}#filtrar::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#filtrar[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+  #filtrar.usando{background:#1d5fc4;border-color:#1d5fc4;color:#fff}#filtrar.usando:hover{background:#174fa6}
+  .grupo{order:1;width:100%;display:flex;gap:14px;background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:9px 16px 13px}.grupo .f{max-width:none}.filtros:not(.aberto) .grupo{display:none}
+}
+@media(max-width:760px){.grupo{display:contents}#filtrar{display:flex;align-items:center;justify-content:space-between;width:100%;border-color:#8d99aa;padding:0 14px}#filtrar::after{content:"";width:8px;height:8px;border:solid #17202e;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#filtrar[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.filtros:not(.aberto) .f{display:none}}
+/* "Entradas atualizadas em": escondido abaixo da barra; sobe com o mouse na seta (ver subirHora) */
+.vao{align-self:stretch;display:flex;align-items:center;overflow:hidden;margin:-7px 0}.vao #hora{transform:translateY(54px);white-space:nowrap}.seta{display:flex}.seta button:disabled{pointer-events:none}
+@media(max-width:760px){.vao,.seta{display:none}}
 /* topo e filtros fixos: só a lista de notas rola */
 @media(min-width:761px) and (min-height:480px){
   #app:has(>.painel){height:100vh;height:100dvh;display:flex;flex-direction:column}#app>.painel{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
@@ -139,6 +147,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{c
   .caixa thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #d5dbe4}#corpo tr:first-child td{border-top:0}
 }
 .girando::before{content:"";float:right;width:20px;height:20px;border:3px solid #c3cbd7;border-top-color:#1d5fc4;border-radius:50%;animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.girando::before{animation-duration:4s}}
+/* botão Conferir entradas enquanto o robô trabalha: luz girando na borda e o progresso enchendo por dentro */
+#conferir.robo{position:relative;isolation:isolate;overflow:hidden;padding:3px;border-radius:10px;background:#5f7391;color:#13233c;white-space:nowrap}
+.robo .luz{position:absolute;z-index:-1;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%;background:conic-gradient(transparent 0 50%,#2f9bff 72%,#ff8a3d 94%,transparent);animation:gira 1.8s linear infinite}
+.robo .dentro{position:relative;display:flex;align-items:center;gap:7px;overflow:hidden;border-radius:7px;background:#fff;padding:4px 12px;font-variant-numeric:tabular-nums}.robo .dentro>span{position:relative}
+.robo .cheio{position:absolute;left:0;top:0;bottom:0;width:0;background:#cfe2ff;transition:width .6s}
+.robo .pts{display:flex;gap:3px;padding-top:3px}.robo .pts i{width:5px;height:5px;border-radius:50%;background:#1f5fc8;animation:pula 1s ease-in-out infinite}.robo .pts i:nth-child(2){animation-delay:.15s}.robo .pts i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+#conferir.robo span{color:#13233c}#conferir.robo.fim{background:#2fa866}.fim .luz,.fim .pts{display:none}.fim .dentro{background:#c9efd7}.fim .cheio{opacity:0}
+@media(max-width:380px){#conferir.robo{font-size:14px}.robo .dentro{padding:4px 7px;gap:5px}.robo .pts{gap:2px}.robo .pts i{width:4px;height:4px}}
+@media(prefers-reduced-motion:reduce){.robo .luz{animation-duration:4s}.robo .pts i{animation-duration:2.4s}}
 /* como conferir */
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opcao{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid #b9c2cf;border-radius:8px;padding:16px;background:#fff}.opcao:hover{border-color:#1d5fc4;background:#f5f9ff}
 .opcao .ico{width:34px;height:34px;color:#1d5fc4}.opcao b{font-size:17px}.opcao>span{color:#4b586b}.opcao .sinal{margin-top:auto;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;background:#f3f5f8;overflow-wrap:anywhere}.opcao .sinal.certo{background:#dcf2e5;color:#145a36}.opcao .sinal.duvida{background:#fdecc4;color:#744800}
@@ -345,6 +363,7 @@ async function iniciar() {
   periodo('mes');
   await carregar();
   montar(); desenhar();
+  if (altera()) retomarRobo();
 }
 let pedidoAtual = 0;
 async function carregar() {
@@ -355,9 +374,22 @@ async function carregar() {
   Object.assign(E, { eu: r.eu, notas: r.notas, status: r.status, marcas: r.marcas, lojas: r.lojas, tudo: semData, usoEm: r.atualizadoEm, usoPor: r.atualizadoPor });
   E.hora = new Date().toTimeString().slice(0, 5);
 }
+/** Sobe ou desce o texto "Entradas atualizadas em". Feito aqui, e não em CSS, para se mexer também com os efeitos do Windows desligados. */
+const SOBE = { y: 54, relogio: 0 };
+function subirHora(mostrar) {
+  const seta = $('.seta'), alvo = mostrar ?? (seta.matches(':hover') || !!seta.querySelector(':focus-visible')) ? 0 : 54;
+  const de = SOBE.y, inicio = performance.now();
+  clearInterval(SOBE.relogio);
+  SOBE.relogio = setInterval(() => {
+    const p = Math.min(1, (performance.now() - inicio) / 600), texto = $('#hora');
+    SOBE.y = de + (alvo - de) * (1 - (1 - p) ** 3);
+    if (texto) texto.style.transform = 'translateY(' + SOBE.y + 'px)';
+    if (p === 1 || !texto) clearInterval(SOBE.relogio);
+  }, 16);
+}
 async function recarregar() {
   const b = $('#atualizar');
-  if (b) await ocupar(b, '…', carregar);
+  if (b) { await ocupar(b, '…', carregar); if ($('.seta')) subirHora(); }
   if (E.eu && $('#corpo')) desenhar();
 }
 const ATALHOS = [['hoje', 'Hoje'], ['7dias', 'Últimos 7 dias'], ['mes', 'Este mês'], ['passado', 'Mês passado'], ['tudo', 'Todas as datas']];
@@ -447,24 +479,28 @@ function montar() {
     E.ordem = E.ordem.col !== id ? { col: id, desc: maiorPrimeiro } : { col: 'chegada', desc: true }; desenhar(); $('.caixa').scrollTop = 0;
   } }, nome, h('i', { 'aria-hidden': 'true' })));
   let espera;
+  clearInterval(SOBE.relogio); SOBE.y = 54;
   $('#app').replaceChildren(
     h('header', {}, h('div', { class: 'marca' }, h('span', { class: 'unv', role: 'img', 'aria-label': 'UNV' }), h('b', {}, 'Portal de Notas')),
-      h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'vazado gira', title: 'Recarregar a lista', 'aria-label': 'Recarregar a lista', onclick: recarregar }, '↻'),
+      h('div', { class: 'usu' }, h('span', { class: 'vao' }, h('span', { id: 'hora' })),
+        h('span', { class: 'seta', onmouseenter: () => subirHora(true), onmouseleave: () => subirHora(false), onfocusin: () => subirHora(), onfocusout: () => subirHora(false) },
+          h('button', { id: 'atualizar', class: 'vazado gira', 'aria-label': 'Recarregar a lista', 'aria-describedby': 'hora', onclick: recarregar }, '↻')),
         altera() && h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
         h('span', { class: 'eu' }, h('b', {}, E.eu.nome), h('span', {}, { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro', consulta: 'Consulta' }[E.eu.perfil])),
         h('button', { class: 'vazado', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuAjustes(e.currentTarget) }, 'Menu'))),
     h('main', { class: 'painel' },
       h('div', { class: 'cartoes', id: 'cartoes' }),
       h('div', { class: 'filtros' },
-        h('button', { id: 'filtrar', class: 'sec', 'aria-expanded': 'false', onclick(e) { fecharMenu(); const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.parentNode.classList.toggle('aberto'))); } }, 'Filtros'),
+        h('button', { id: 'filtrar', class: 'sec', 'aria-expanded': 'false', onclick() { fecharMenu(); const abre = !$('.filtros').classList.contains('aberto'); abrirFiltros(abre); if (!CELULAR.matches) filtrosAbertos.por(abre); } }, 'Filtros'),
+        h('div', { class: 'grupo' },
         campo('loja', 'Loja', b => { const c = contar(E.notas, n => n.loja); menuLista(b, E.lojas.map(l => ({ id: l, nome: 'Loja ' + l, qtd: c.get(l) })), E.f.lojas); }),
         campo('marca', 'Marca', b => { const c = contar(E.notas, n => n.marca);
           menuLista(b, [...(c.has('') || E.f.marcas.has('') ? [{ id: '', nome: SEM_MARCA, qtd: c.get('') }] : []), ...E.marcas.filter(m => c.has(m.nome) || E.f.marcas.has(m.nome)).map(m => ({ id: m.nome, nome: m.nome, apelidos: m.apelidos, qtd: c.get(m.nome) || 0 })).sort((x, y) => y.qtd - x.qtd || x.nome.localeCompare(y.nome))], E.f.marcas, 'Digite a marca'); }),
         campo('status', 'Status', b => { const c = contar(filtradas(true), n => n.status);
           menuLista(b, E.status.map(s => ({ ...s, qtd: c.get(s.id) })), E.f.status, null,
             pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar status')); }),
-        campo('de', 'Período de', menuDatas), campo('ate', 'Até', menuDatas),
-        h('div', { class: 'f' }, h('label', { class: 'rot', for: 'busca' }, 'Número da nota'),
+        campo('de', 'Período de', menuDatas), campo('ate', 'Até', menuDatas)),
+        h('div', { class: 'f busca' }, h('label', { class: 'rot', for: 'busca' }, 'Número da nota'),
           h('input', { id: 'busca', class: 'sel', inputmode: 'numeric', placeholder: 'Buscar', autocomplete: 'off', oninput(e) {
             E.f.busca = e.target.value.trim(); E.limite = 200; desenhar(); clearTimeout(espera);
             if (!!E.f.busca !== E.tudo) espera = setTimeout(async () => { try { await carregar(); desenhar(); } catch (x) { aviso(x.message, true); } }, 350);
@@ -478,7 +514,15 @@ function montar() {
         h('th', { scope: 'col', class: 'meio' }, 'Obs'), h('th', { scope: 'col' }, 'Arquivos'))), h('tbody', { id: 'corpo' }))),
       h('div', { class: 'pe-tabela' }, h('span', { id: 'conta', role: 'status' }), h('button', { id: 'mais', class: 'link', onclick() { E.limite += 200; desenhar(); } }, 'Mostrar mais'),
         h('button', { id: 'limpar', class: 'link', onclick: limpar }, 'Limpar filtros'))));
+  if (!CELULAR.matches && filtrosAbertos.ler()) abrirFiltros(true);
 }
+const CELULAR = matchMedia('(max-width:760px)');
+/** No computador, o portal lembra se os filtros ficaram abertos. No celular começam sempre fechados. */
+const filtrosAbertos = {
+  ler() { try { return localStorage.getItem('fiscalhub-filtros') === '1'; } catch (e) { return false; } },
+  por(v) { try { localStorage.setItem('fiscalhub-filtros', v ? '1' : '0'); } catch (e) { /* sem armazenamento */ } }
+};
+function abrirFiltros(abre) { $('.filtros').classList.toggle('aberto', abre); $('#filtrar').setAttribute('aria-expanded', String(abre)); }
 async function limpar() {
   ['lojas', 'marcas', 'status'].forEach(k => E.f[k].clear()); E.f.busca = ''; $('#busca').value = ''; periodo('mes'); await recarregar();
 }
@@ -513,7 +557,7 @@ function desenhar() {
   $('#f-marca').textContent = um(f.marcas, 'Todas', x => x || SEM_MARCA);
   $('#f-status').textContent = um(f.status, 'Todos', nomeStatus);
   $('#f-de').textContent = f.busca ? 'Todas' : dataBR(f.de) || 'Início'; $('#f-ate').textContent = f.busca ? 'Todas' : dataBR(f.ate) || 'Hoje';
-  $('#hora').textContent = E.usoEm ? 'Entradas atualizadas em ' + quando(E.usoEm) : 'Entradas ainda não conferidas'; $('#hora').title = (E.usoPor ? 'Por ' + E.usoPor + '. ' : '') + 'Lista carregada às ' + E.hora;
+  $('#hora').textContent = E.usoEm ? 'Entradas atualizadas em ' + quando(E.usoEm) : 'Entradas ainda não conferidas'; $('#atualizar').title = 'Recarregar a lista. ' + (E.usoPor ? 'Por ' + E.usoPor + '. ' : '') + 'Lista carregada às ' + E.hora;
 
   const base = filtradas(true), tem = ids => base.filter(n => n.status.some(s => ids.includes(s))).length;
   $('#cartoes').replaceChildren(...[
@@ -540,8 +584,8 @@ function desenhar() {
   $('#conta').textContent = 'Mostrando ' + Math.min(l.length, E.limite) + ' de ' + l.length + ' notas';
   $('#mais').hidden = l.length <= E.limite;
   const hj = new Date(), mes = [iso(new Date(hj.getFullYear(), hj.getMonth(), 1)), iso(new Date(hj.getFullYear(), hj.getMonth() + 1, 0))];
-  const usados = [f.lojas.size, f.marcas.size, f.status.size, f.busca, !f.busca && (f.de !== mes[0] || f.ate !== mes[1])].filter(Boolean).length;
-  $('#filtrar').textContent = 'Filtros' + (usados ? ' (' + usados + ')' : '');
+  const usados = [f.lojas.size, f.marcas.size, f.status.size, f.busca && CELULAR.matches, !f.busca && (f.de !== mes[0] || f.ate !== mes[1])].filter(Boolean).length;
+  $('#filtrar').textContent = 'Filtros' + (usados ? ' (' + usados + ')' : ''); $('#filtrar').classList.toggle('usando', !!usados);
   $('#limpar').hidden = !(f.lojas.size || f.marcas.size || f.status.size || f.busca);
 }
 const CHIPS = { ok: ['ok', '✓ Ok'], aguardando: ['wa', 'Aguardando'], erro: ['no', 'Com erro'], nao_lancado: ['no', 'Não lançado'], conferir: ['wa', 'Conferir'] };
@@ -1060,6 +1104,54 @@ async function lerRelatorio(f) {
   notas.forEach(n => { const l = [...n.porRef].map(([k, q]) => { const [ref, cor] = JSON.parse(k); return { ref, cor, q }; }); delete n.porRef; if (l.length && Math.abs(l.reduce((s, x) => s + x.q, 0) - n.quantidade) < 0.001) n.refs = l; });
   return { arquivo: f.name, notas, titulos };
 }
+/** Quem está acompanhando a busca agora: a última janela que pediu, ou a retomada depois de recarregar a página. */
+let seguindo = null;
+const contagem = { id: null, n: 0, total: 0, volta: 0 };
+/** Mostra no botão "Conferir entradas" a busca do robô; sem busca, ou com erro, ele volta ao normal. */
+function botaoRobo(b) {
+  const bt = $('#conferir'), c = contagem;
+  clearTimeout(c.volta);
+  if (!bt) return;
+  if (!b || b.estado === 'erro') { c.id = null; bt.classList.remove('robo', 'fim'); bt.textContent = 'Conferir entradas'; return; }
+  if (c.id !== b.id) Object.assign(c, { id: b.id, n: 0, total: 0 });
+  // O robô escreve "Lendo a entrada da NF 123 (3 de 12)…". Nas mensagens sem número, fica a última contagem.
+  const m = /\((\d+) de (\d+)\)/.exec(b.msg || '');
+  if (m) { c.n = Number(m[1]); c.total = Number(m[2]); } else if (/^Conferindo no portal/.test(b.msg || '')) c.n = c.total;
+  // As peças são criadas uma vez só: refazer a cada notícia reiniciaria a luz.
+  if (!bt.classList.contains('robo')) {
+    bt.classList.add('robo');
+    bt.replaceChildren(h('i', { class: 'luz', 'aria-hidden': 'true' }), h('span', { class: 'dentro' }, h('i', { class: 'cheio' }), h('span', { class: 'txt' }),
+      h('span', { class: 'pts', 'aria-hidden': 'true' }, h('i', {}), h('i', {}), h('i', {}))));
+  }
+  const fim = b.estado === 'feito';
+  bt.classList.toggle('fim', fim);
+  bt.querySelector('.txt').textContent = fim ? '✓ Concluído' : c.total ? 'Conferindo ' + c.n + ' de ' + c.total : 'Buscando';
+  bt.querySelector('.cheio').style.width = (c.total ? Math.min(100, c.n / c.total * 100) : 0) + '%';
+  if (fim) c.volta = setTimeout(() => botaoRobo(null), 5000);
+}
+/** Ao abrir ou recarregar a página com o robô trabalhando, o botão volta a mostrar o andamento. */
+async function retomarRobo() {
+  const eu = {}, antes = seguindo;
+  let meu = false;
+  while (E.token) {
+    let s = null; try { s = await chamar('roboSituacao'); } catch (e) { if (!meu) return; }
+    if (seguindo !== (meu ? eu : antes)) return;
+    const b = s && s.busca;
+    if (!meu) {
+      if (!b || (b.estado !== 'pedido' && b.estado !== 'buscando')) return;
+      seguindo = eu; meu = true;
+    }
+    if (s && !b) return botaoRobo(null);
+    if (b && b.estado === 'erro') { botaoRobo(null); aviso(b.msg, true); return; }
+    if (b && b.estado === 'feito') {
+      try { await carregar(); desenhar(); } catch (e) { /* a lista fica para a próxima atualização */ }
+      if (seguindo === eu && E.token) { botaoRobo(b); aviso('Entradas conferidas com o USE.'); }
+      return;
+    }
+    if (b) botaoRobo(b);
+    await new Promise(r => setTimeout(r, 3000));
+  }
+}
 /** Pergunta como conferir: o robô do Baixar NF-e busca no USE, ou a pessoa anexa o Excel. Um clique já começa. */
 function janelaConferir() {
   const corpo = h('div', {}), d = janela('Conferir entradas', corpo);
@@ -1085,7 +1177,7 @@ function janelaConferir() {
   /** Pede a busca direto. Se já houver uma andando, o servidor devolve a mesma; sem robô, explica o que falta. */
   const robo = async () => {
     corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, 'Chamando o robô...'));
-    try { return acompanhar((await gravar('roboPedir', {})).busca); }
+    try { const s = await gravar('roboPedir', {}); seguindo = d; return acompanhar(s.busca); }
     catch (e) {
       if (e.codigo === 'SESSAO') return;
       if (fechada) return aviso(e.message, true);
@@ -1101,18 +1193,21 @@ function janelaConferir() {
     botoes(h('button', { class: 'sec', onclick: robo }, 'Tentar de novo'), manual()));
   const acompanhar = b => {
     if (b.estado === 'feito') return pronto(b);
-    if (b.estado === 'erro') { if (fechada) aviso(b.msg, true); else semRobo(b.msg); return; }
+    if (b.estado === 'erro') { botaoRobo(null); if (fechada) aviso(b.msg, true); else semRobo(b.msg); return; }
+    botaoRobo(b);
     if (!fechada) corpo.replaceChildren(h('p', { class: 'conf bloco lendo girando', role: 'status' }, 'Buscando no USE', h('small', {}, b.msg)),
       h('p', { class: 'dica' }, 'Pedido por ' + b.por + '. Pode fechar esta janela: a busca continua, e a lista se atualiza sozinha no fim.'),
       botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar')));
     depois(async () => {
-      if (!E.token) return;
+      if (!E.token || seguindo !== d) return;
       let s; try { s = await chamar('roboSituacao'); } catch (e) { return depois(() => acompanhar(b), 5000); }
-      if (s.busca) acompanhar(s.busca);
+      if (seguindo !== d) return;
+      if (s.busca) acompanhar(s.busca); else botaoRobo(null);
     }, 3000);
   };
   const pronto = async b => {
     try { await carregar(); desenhar(); } catch (e) { /* o resultado aparece mesmo assim */ }
+    if (seguindo === d) botaoRobo(b);
     const total = b.grupos.reduce((s, g) => s + g.qtd, 0);
     if (fechada) return aviso(total ? 'Entradas conferidas com o USE.' : 'Não faltava conferir nenhuma nota.');
     const cor = { vencido: 'errado', vencendo: 'duvida', sem: 'lendo' };
