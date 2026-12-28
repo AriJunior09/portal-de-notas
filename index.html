@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tz/pJYGyeuWDbo4EXBpacuyVdnLEfKojdCIAW4wPbdY=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6TUTw8R+6Dar2BCvmSWi1KMpTT5b7QiaY54OC0QAXM8=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -47,7 +47,7 @@ textarea{resize:vertical;display:block}
 /* topo */
 header{position:relative;background:radial-gradient(circle at 7% 0,rgba(47,117,232,.5),transparent 30%),radial-gradient(circle at 94% 130%,rgba(30,151,160,.42),transparent 32%),#14233c;color:#fff;padding:7px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#e2602c,#e2602c 8%,rgba(47,117,232,.8) 45%,rgba(30,151,160,.25))}
-.marca{display:flex;align-items:center;gap:14px}.marca .unv{width:86px;flex:none}.marca b{font-size:21px;padding-left:16px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}@media(max-width:520px){.marca span:not(.unv){display:none}}.marca span,.usu span{color:#c3cede}
+.marca{display:flex;align-items:center;gap:14px}.marca .unv{width:86px;flex:none}.marca b{font-size:21px;padding-left:16px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}.marca span,.usu span{color:#c3cede}
 .usu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.eu b{color:#fff;margin-right:7px}
 .claro{background:#fff;color:#14233c;font-weight:600;border-radius:5px;padding:7px 15px}.vazado{border:1px solid #7f90ac;border-radius:5px;padding:6px 14px}
 header .claro,header .vazado{border-radius:8px;transition:background .2s}header .vazado{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32)}header .vazado:hover:enabled{background:rgba(255,255,255,.2)}header .claro:hover:enabled{background:#e6eefb}
@@ -448,7 +448,7 @@ function montar() {
   } }, nome, h('i', { 'aria-hidden': 'true' })));
   let espera;
   $('#app').replaceChildren(
-    h('header', {}, h('div', { class: 'marca' }, h('span', { class: 'unv', role: 'img', 'aria-label': 'UNV' }), h('b', {}, 'Portal de Notas'), h('span', {}, 'Universo Shoes')),
+    h('header', {}, h('div', { class: 'marca' }, h('span', { class: 'unv', role: 'img', 'aria-label': 'UNV' }), h('b', {}, 'Portal de Notas')),
       h('div', { class: 'usu' }, h('span', { id: 'hora' }), h('button', { id: 'atualizar', class: 'vazado gira', title: 'Recarregar a lista', 'aria-label': 'Recarregar a lista', onclick: recarregar }, '↻'),
         altera() && h('button', { id: 'conferir', class: 'claro', onclick: janelaConferir }, 'Conferir entradas'),
         h('span', { class: 'eu' }, h('b', {}, E.eu.nome), h('span', {}, { admin: 'Administrador', cadastro: 'Cadastro', financeiro: 'Financeiro', consulta: 'Consulta' }[E.eu.perfil])),
