@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WNfOifwFOWMR8T+ovUt4ijoAgeVZgSflZ1DYZnbBW7k=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GfThGB6BneunlizksEE9FlnGIvQqBcv6m/qnCctYrR0=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -127,6 +127,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 18px}dt{c
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opcao{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid #b9c2cf;border-radius:8px;padding:16px;background:#fff}.opcao:hover{border-color:#1d5fc4;background:#f5f9ff}
 .opcao .ico{width:34px;height:34px;color:#1d5fc4}.opcao b{font-size:17px}.opcao>span{color:#4b586b}.opcao .sinal{margin-top:auto;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;background:#f3f5f8;overflow-wrap:anywhere}.opcao .sinal.certo{background:#dcf2e5;color:#145a36}.opcao .sinal.duvida{background:#fdecc4;color:#744800}
 @media(max-width:520px){.opcoes{grid-template-columns:1fr}}
+/* enviar notas: lista para revisar */
+dialog.lote{width:980px}.lote .campo{margin-bottom:12px}.caps{text-transform:uppercase}.caps::placeholder{text-transform:none}
+.nt{display:grid;grid-template-columns:minmax(0,1.6fr) 64px 120px minmax(0,1.2fr) 40px;gap:6px 14px;align-items:center;border:1px solid #d5dbe4;border-left:4px solid #b9c2cf;border-radius:8px;padding:9px 6px 9px 14px;margin-bottom:8px}
+.nt.certo{border-left-color:#2f9e44}.nt.duvida{border-left-color:#e0a100}.nt.errado{border-left-color:#b3261e}.nt.lendo{border-left-color:#1d5fc4}
+.nt .quem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt .mk input{width:100%;height:38px;border:1px solid #8d99aa;border-radius:6px;padding:0 10px;background:#fff}.nt .mk input:disabled{background:#f3f5f8;color:#4b586b}
+.nt .vz:not(:focus){border-color:#b87400;background:#fffaf0}.nt .ex{margin-right:5px}.nt .sit{grid-column:1/-1;font-size:14px;font-weight:600;color:#4b586b}.nt .sit:empty{display:none}
+.nt.certo .sit{color:#145a36}.nt.duvida .sit{color:#744800}.nt.errado .sit{color:#98201a}.nt .sit label{display:inline-flex;align-items:center;gap:8px;margin-left:10px;color:#17202e;cursor:pointer}
+@media(max-width:760px){.nt{grid-template-columns:minmax(0,1fr) auto 40px;padding-left:10px}.nt>.quem{grid-column:1/3}.nt .x{grid-column:3;grid-row:1}.nt .mk{grid-column:1/-1}}
+.lote .bts{position:sticky;bottom:0;background:#fff;margin:8px 0 -22px;padding:12px 0 18px;border-top:1px solid #e4e8ee}
 /* cor e referência */
 .bola{position:absolute;left:100%;top:50%;margin-left:5px;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#e8720c;box-shadow:0 0 0 2px #fff}.bola::after{content:"";position:absolute;inset:-12px -8px}.bola:hover{background:#c45c05}
 dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px}.refs .bloco .sec{margin-top:10px;min-height:38px;color:#17202e}.refs{margin-bottom:20px}
@@ -360,6 +369,7 @@ function filtradas(semStatus) {
   return l;
 }
 const abertas = n => n.divergencias.filter(d => !d.resolvida);
+const SEM_MARCA = 'Sem marca';
 const FALTA_PEDIDO = 'Falta anexar Pedido';
 /** Marcada com o M, ainda sem resolver e sem o pedido. */
 const faltaPedido = n => !n.temPedido && abertas(n).some(d => d.tipo === 'complementar');
@@ -432,7 +442,7 @@ function montar() {
       h('div', { class: 'filtros' },
         campo('loja', 'Loja', b => { const c = contar(E.notas, n => n.loja); menuLista(b, E.lojas.map(l => ({ id: l, nome: 'Loja ' + l, qtd: c.get(l) })), E.f.lojas); }),
         campo('marca', 'Marca', b => { const c = contar(E.notas, n => n.marca);
-          menuLista(b, E.marcas.filter(m => c.has(m.nome) || E.f.marcas.has(m.nome)).map(m => ({ id: m.nome, nome: m.nome, apelidos: m.apelidos, qtd: c.get(m.nome) || 0 })).sort((x, y) => y.qtd - x.qtd || x.nome.localeCompare(y.nome)), E.f.marcas, 'Digite a marca'); }),
+          menuLista(b, [...(c.has('') || E.f.marcas.has('') ? [{ id: '', nome: SEM_MARCA, qtd: c.get('') }] : []), ...E.marcas.filter(m => c.has(m.nome) || E.f.marcas.has(m.nome)).map(m => ({ id: m.nome, nome: m.nome, apelidos: m.apelidos, qtd: c.get(m.nome) || 0 })).sort((x, y) => y.qtd - x.qtd || x.nome.localeCompare(y.nome))], E.f.marcas, 'Digite a marca'); }),
         campo('status', 'Status', b => { const c = contar(filtradas(true), n => n.status);
           menuLista(b, E.status.map(s => ({ ...s, qtd: c.get(s.id) })), E.f.status, null,
             pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar status')); }),
@@ -443,7 +453,7 @@ function montar() {
             if (!!E.f.busca !== E.tudo) espera = setTimeout(async () => { try { await carregar(); desenhar(); } catch (x) { aviso(x.message, true); } }, 350);
           } })),
         h('div', { class: 'acoes' },
-          pode('admin', 'cadastro') && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar nota'),
+          pode('admin', 'cadastro') && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar notas'),
           h('button', { class: 'pri', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuExportar(e.currentTarget) }, 'Exportar ▾'))),
       h('div', { class: 'caixa', onscroll: () => fecharMenu() }, h('table', {}, h('thead', {}, h('tr', {},
         col('loja', 'Loja'), col('numero', 'Nº da nota'), col('marca', 'Marca'), col('emissao', 'Emissão'), col('cadastro', 'Cadastro'),
@@ -483,7 +493,7 @@ function desenhar() {
   if (!$('#corpo')) return;
   const f = E.f, um = (c, todos, nome) => c.size === 0 ? todos : c.size === 1 ? nome([...c][0]) : c.size + ' escolhidos';
   $('#f-loja').textContent = um(f.lojas, 'Todas as lojas', x => 'Loja ' + x);
-  $('#f-marca').textContent = um(f.marcas, 'Todas', x => x);
+  $('#f-marca').textContent = um(f.marcas, 'Todas', x => x || SEM_MARCA);
   $('#f-status').textContent = um(f.status, 'Todos', nomeStatus);
   $('#f-de').textContent = f.busca ? 'Todas' : dataBR(f.de) || 'Início'; $('#f-ate').textContent = f.busca ? 'Todas' : dataBR(f.ate) || 'Hoje';
   $('#hora').textContent = E.usoEm ? 'Entradas atualizadas em ' + quando(E.usoEm) : 'Entradas ainda não conferidas'; $('#hora').title = (E.usoPor ? 'Por ' + E.usoPor + '. ' : '') + 'Lista carregada às ' + E.hora;
@@ -528,7 +538,7 @@ function linha(n) {
   return h('tr', { class: ab.some(d => COR_ERRO.includes(d.tipo)) ? 'bad' : '', onclick(e) { if (matchMedia('(hover: none)').matches && !e.target.closest('button')) e.currentTarget.classList.toggle('hv'); } },
     td('Loja', h('b', {}, 'Loja ' + n.loja)),
     td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
-    td('Marca', cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: 'mar' }, n.marca)),
+    td('Marca', cad && !n.marca ? h('button', { class: 'arq falta', 'data-foco': foco('mar'), title: 'Falta a marca. Clique para colocar', onclick: () => janelaMarca(n) }, '+ Marca') : cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: n.marca ? 'mar' : 'mut' }, n.marca || SEM_MARCA)),
     td('Emissão', dataBR(n.emissao)),
     td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', {}, dataBR(n.cadastroEm)))),
     td('Entrada', h('div', { class: 'al' }, chip(n.entrada), corAberta(n) && h('button', { class: 'bola', 'data-foco': foco('cor'), title: 'Cor diferente entre a nota e a entrada. Clique para ver', 'aria-label': 'Cor diferente na nota ' + n.numero + '. Ver', onclick: () => janelaDetalhe(n, true) }), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
@@ -582,7 +592,7 @@ function janela(titulo, ...conteudo) {
   document.body.append(d); d.showModal(); return d;
 }
 const botoes = (...b) => h('div', { class: 'bts' }, b);
-const identifica = n => h('p', { class: 'qual' }, 'NF ' + n.numero + ' · ' + n.marca + ' · Loja ' + n.loja);
+const identifica = n => h('p', { class: 'qual' }, 'NF ' + n.numero + ' · ' + (n.marca || SEM_MARCA) + ' · Loja ' + n.loja);
 function confirmar(titulo, texto, sim, nao) {
   return new Promise(ok => {
     let r = false;
@@ -621,7 +631,7 @@ function janelaDetalhe(n, irParaCor) {
   } }, h('option', { value: '' }, 'Nenhum'), manuais.map(s => h('option', { value: s.id, selected: s.id === n.statusManual }, s.nome)));
   const refs = porReferencia(n);
   const d = janela('Nota ' + n.numero, h('dl', {},
-    li('Fornecedor', n.fornecedor), li('Marca', n.marca), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
+    li('Fornecedor', n.fornecedor), li('Marca', n.marca || SEM_MARCA), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
     li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
     n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor) + (n.conferencia.valorObs ? ' (' + n.conferencia.valorObs + ')' : '')),
     ab.map(d => li('Divergência', d.texto + (d.detalhe ? ': ' + d.detalhe : ''))), faltaPedido(n) && li('Divergência', FALTA_PEDIDO),
@@ -679,11 +689,10 @@ function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
   const zona = h('label', { for: id, class: 'dz', ondragover(e) { e.preventDefault(); zona.classList.add('em'); }, ondragleave: () => zona.classList.remove('em'),
     ondrop(e) { e.preventDefault(); zona.classList.remove('em'); receber([...e.dataTransfer.files]); } },
   h('b', {}, 'Arraste ' + (varios ? 'os arquivos' : 'o arquivo') + ' aqui'), h('span', {}, 'ou ', h('u', {}, 'escolha no computador')), h('small', {}, dica));
-  return { el: h('div', { class: 'campo' }, h('span', { class: 'rot' }, rotulo), inp, zona, lista), pegar: ext => arquivos.find(a => !ext || a.name.toLowerCase().endsWith('.' + ext)), todos: () => arquivos };
+  return { el: h('div', { class: 'campo' }, h('span', { class: 'rot' }, rotulo), inp, zona, lista), pegar: ext => arquivos.find(a => !ext || a.name.toLowerCase().endsWith('.' + ext)), todos: () => arquivos, esvaziar() { arquivos = []; mostrar(); } };
 }
 /* ---------- XML e PDF são da mesma nota? ---------- */
 const numeroDaChave = c => String(Number(c.slice(25, 34)));
-async function chaveDoXml(f) { return ((await f.text()).match(/Id\s*=\s*["']NFe(\d{44})["']/) || [])[1] || ''; }
 /** Número escrito no nome do arquivo: "XML NF 1526937" ou só a chave de 44 números. */
 function numeroNoNome(f) {
   const t = f.name.replace(/_/g, ' '), chave = t.match(/(?:^|\D)(\d{44})(?!\d)/);
@@ -708,28 +717,35 @@ function chaveValida(c) {
   let s = 0; for (let i = 0; i < 43; i++) s += c[42 - i] * (2 + i % 8);
   return c.slice(20, 22) === '55' && +c[43] === (s % 11 < 2 ? 0 : 11 - s % 11);
 }
-/** 'igual', a chave da outra nota, ou '' quando o PDF não tem chave legível (foto, escaneado). */
-async function conferirPdf(f, chave) {
+/** Texto do PDF, ou '' quando não dá para ler (foto, escaneado). */
+async function textoDoPdf(f) {
   try {
     const lib = await carregarLeitor();
     const doc = await lib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false, disableFontFace: true, useSystemFonts: false, verbosity: 0 }).promise;
     let texto = '';
     for (let i = 1; i <= Math.min(doc.numPages, 20); i++) texto += (await (await doc.getPage(i)).getTextContent()).items.map(x => x.str).join(' ') + '\n';
     doc.destroy();
-    if (texto.replace(/\D/g, '').includes(chave)) return 'igual';
-    for (const trecho of texto.match(/\d(?:[\d .\-]*\d)?/g) || []) {
-      const d = trecho.replace(/\D/g, '');
-      for (let i = 0; i + 44 <= d.length; i++) if (chaveValida(d.slice(i, i + 44))) return d.slice(i, i + 44);
-    }
-  } catch (e) { console.warn('PDF sem leitura:', e.message); }
+    return texto;
+  } catch (e) { console.warn('PDF sem leitura:', e.message); return ''; }
+}
+function chaveNoTexto(texto) {
+  for (const trecho of texto.match(/\d(?:[\d .\-]*\d)?/g) || []) {
+    const d = trecho.replace(/\D/g, '');
+    for (let i = 0; i + 44 <= d.length; i++) if (chaveValida(d.slice(i, i + 44))) return d.slice(i, i + 44);
+  }
   return '';
+}
+/** 'igual', a chave da outra nota, ou '' quando o PDF não tem chave legível. */
+async function conferirPdf(f, chave) {
+  const texto = await textoDoPdf(f);
+  return texto.replace(/\D/g, '').includes(chave) ? 'igual' : chaveNoTexto(texto);
 }
 /** Mostra o resultado embaixo do arquivo. ok(): pode enviar? */
 function conferencia() {
   const el = h('p', { class: 'conf', role: 'status' });
   let estado = 'nada', vez = 0;
   const por = (e, t) => { estado = e; el.className = 'conf ' + e; el.textContent = t; };
-  return { el, limpar() { vez++; por('nada', ''); }, soXml(chave) { por('certo', '✓ XML da nota ' + numeroDaChave(chave) + '.'); }, semLeitura: () => estado === 'duvida',
+  return { el, limpar() { vez++; por('nada', ''); }, semLeitura: () => estado === 'duvida',
     async rodar(pdf, chave) {
       const minha = ++vez; por('lendo', 'Conferindo se o PDF é da nota ' + numeroDaChave(chave) + '...');
       const r = await conferirPdf(pdf, chave); if (minha !== vez) return;
@@ -843,7 +859,7 @@ async function abrirResumo(n, tipo, botao) {
 }
 /** PDF abre na tela. O pedido também pode ser Excel, que o navegador não mostra: esse baixa direto. */
 async function abrir(n, tipo, botao) {
-  if (tipo === 'pdf') return verPdf(n.marca + ' NF ' + n.numero, buscarArquivo(n, tipo));
+  if (tipo === 'pdf') return verPdf((n.marca + ' NF ' + n.numero).trim(), buscarArquivo(n, tipo));
   await ocupar(botao, '...', async () => {
     const a = await buscarArquivo(n, tipo);
     if (String.fromCharCode(...a.bytes.subarray(0, 4)) === '%PDF') verPdf(a.nome, Promise.resolve(a)); else salvar(a.bytes, a.mime, a.nome);
@@ -1118,7 +1134,7 @@ function janelaConferir() {
 let serieMarca = 0;
 function campoMarca(valor) {
   const id = 'mk' + (++serieMarca);
-  const inp = h('input', { id, list: id + 'l', maxlength: '40', autocomplete: 'off', value: valor || '' });
+  const inp = h('input', { id, class: 'caps', list: id + 'l', maxlength: '40', autocomplete: 'off', value: valor || '' });
   return { inp, el: h('div', { class: 'campo' }, h('label', { for: id }, 'Marca'), inp, h('datalist', { id: id + 'l' }, E.marcas.map(m => h('option', { value: m.nome })))) };
 }
 /** Tenta gravar; se a marca parecer com outra, pergunta. */
@@ -1136,49 +1152,163 @@ const lembrarMarca = m => { if (!E.marcas.some(x => x.nome === m)) E.marcas.push
 function janelaMarca(n) {
   const m = campoMarca(n.marca);
   const ok = h('button', { class: 'pri' }, 'Salvar');
-  const d = janela('Corrigir marca', h('form', { onsubmit(e) {
+  const d = janela(n.marca ? 'Corrigir marca' : 'Colocar marca', h('form', { onsubmit(e) {
     e.preventDefault();
     ocupar(ok, 'Salvando...', async () => { const r = await comMarca('alterarMarca', { chave: n.chave }, m.inp); if (r) { lembrarMarca(r.marca); trocarNota(r); d.close(); } });
   } }, identifica(n), m.el, botoes(h('button', { type: 'button', class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok)));
   d.classList.add('estreita'); m.inp.select();
 }
-/** "KENNER NF 1526937.pdf" vira Kenner. Marca já cadastrada usa o nome do cadastro. */
+/** "KENNER NF 1526937.pdf" vira KENNER, se for uma marca cadastrada. */
 function marcaDoArquivo(f) {
   const m = f && f.name.replace(/\.[a-z]+$/i, '').replace(/_/g, ' ').match(/^(.*?)[\s-]*\b(?:NF-?E?|XML|DANFE)[\s-]*\d{2,}/i);
-  const nome = m ? m[1].replace(/\b(XML|PDF|NF-?E?|DANFE|NOTA|FISCAL|ENTRADA|PEDIDO)\b/gi, ' ').replace(/[\s-]+/g, ' ').trim() : ''; // "XML NF 123" não tem marca
-  if (normal(nome).length < 2 || !/[A-Za-zÀ-ÿ]/.test(nome) || nome.length > 40) return '';
-  const cadastrada = E.marcas.find(x => [x.nome, ...(x.apelidos || [])].some(a => normal(a) === normal(nome)));
-  return cadastrada ? cadastrada.nome : nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  const nome = m ? normal(m[1].replace(/\b(XML|PDF|NF-?E?|DANFE|NOTA|FISCAL|ENTRADA|PEDIDO)\b/gi, ' ')) : ''; // "XML NF 123" não tem marca
+  const cadastrada = nome && E.marcas.find(x => [x.nome, ...(x.apelidos || [])].some(a => normal(a) === nome));
+  return cadastrada ? cadastrada.nome : '';
 }
-const produtosDoXml = async f => [...new Set([...(await f.text()).matchAll(/<xProd>([^<]*)</g)].map(m => m[1]))].join(' ').slice(0, 4000);
+/** O que a lista de revisão precisa saber do XML. Quem confere de verdade é o servidor. */
+async function lerNota(f) {
+  const doc = new DOMParser().parseFromString((await f.text()).replace(/^\uFEFF/, ''), 'text/xml');
+  const um = (el, nome) => el ? el.getElementsByTagNameNS('*', nome)[0] : undefined, texto = (el, nome) => { const x = um(el, nome); return x ? x.textContent.trim() : ''; };
+  const juntos = nome => [...new Set([...doc.getElementsByTagNameNS('*', nome)].map(x => x.textContent.trim()))].join(' | ').slice(0, 6000);
+  const inf = um(doc, 'infNFe'), chave = ((inf && inf.getAttribute('Id')) || '').replace(/\D/g, '');
+  if (chave.length !== 44) return null;
+  return { chave, numero: numeroDaChave(chave), fornecedor: texto(um(inf, 'emit'), 'xNome'), cnpj: texto(um(inf, 'emit'), 'CNPJ'), destino: texto(um(inf, 'dest'), 'CNPJ'),
+    texto: juntos('xProd'), adicional: juntos('infAdProd'), volume: texto(um(inf, 'vol'), 'marca') };
+}
+const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+/** Solta todos os XML e PDF de uma vez; cada nota vira uma linha para revisar antes de enviar. */
 function janelaEnviar() {
-  const m = campoMarca(''), conf = conferencia();
-  let chave = '', posta = '';
-  const preencher = v => { if (v && (!m.inp.value || m.inp.value === posta)) m.inp.value = posta = v; }; // não mexe no que a pessoa escreveu
-  const s = soltar('nota', 'Arquivos da nota', 'XML (obrigatório) e PDF, até 10 MB', ['xml', 'pdf'], true, async () => {
-    const x = s.pegar('xml'), p = s.pegar('pdf');
-    conf.limpar(); chave = x ? await chaveDoXml(x) : '';
-    if (x && !chave) aviso('Esse XML não parece ser de uma nota fiscal.', true);
-    if (chave) p ? conf.rodar(p, chave) : conf.soXml(chave);
-    const noNome = marcaDoArquivo(p) || marcaDoArquivo(x);
-    if (noNome) return preencher(noNome);
-    if (!chave || m.inp.value) return;
-    try { preencher((await chamar('sugerirMarca', { cnpj: chave.slice(6, 20), texto: await produtosDoXml(x) })).sugestao); } catch (e) { /* sugestão é só ajuda */ }
-  });
-  const ok = h('button', { class: 'pri', async onclick() {
-    const x = s.pegar('xml'), p = s.pegar('pdf');
-    if (!x || !chave) return aviso('Falta o XML da nota.', true);
-    if (!m.inp.value.trim()) { m.inp.focus(); return aviso('Informe a marca.', true); }
-    if (!await conf.ok(numeroDaChave(chave))) return;
-    ocupar(ok, 'Enviando...', async () => {
-      const r = await comMarca('enviarNota', { xml: await lerArquivo(x), pdf: p ? await lerArquivo(p) : undefined, pdfSemLeitura: conf.semLeitura() }, m.inp);
-      if (!r) return;
-      lembrarMarca(r.nota.marca); trocarNota(r.nota); d.close();
-      aviso(r.situacao === 'nova' ? 'Nota ' + r.nota.numero + ' enviada.' : r.situacao === 'completada' ? 'A nota já existia. O arquivo que faltava foi incluído.'
-        : 'Nota ' + r.nota.numero + ' já está no painel, enviada por ' + r.enviadaPor + ' em ' + dataBR(r.enviadaEm) + '.');
+  let linhas = [], soltos = [], lendo = 0, enviando = false, fechada = false, passo = Promise.resolve();
+  const lista = h('div', {}), sobras = h('div', { 'aria-live': 'polite' }), conta = h('span', { class: 'conta', role: 'status' });
+  const opcoes = h('datalist', { id: 'marcas-lote' }, E.marcas.map(m => h('option', { value: m.nome })));
+  const s = soltar('nota', 'Arquivos das notas', 'XML (obrigatório) e PDF de todas as notas, juntos. Até 10 MB cada', ['xml', 'pdf'], true, () => {
+    const novos = [...s.todos()]; if (!novos.length) return;
+    s.esvaziar();
+    if (enviando) return aviso('Espere o envio terminar para colocar mais notas.', true);
+    lendo++; mostrar();
+    passo = passo.then(() => receber(novos)).catch(e => { console.error(e); aviso('Não consegui ler os arquivos. Tente de novo.', true); }).finally(() => { lendo--; mostrar(); });
+  }, true);
+  const noPortal = l => !!l.existente && l.existente.temXml && (l.existente.temPdf || !l.pdf);
+  const pronta = l => !l.feita && !l.parecida && !l.fixo && !noPortal(l) && !(l.pdf && l.conferir && !l.conferi);
+
+  async function receber(arquivos) {
+    const ehXml = f => /\.xml$/i.test(f.name), novas = [];
+    for (const f of arquivos.filter(ehXml)) {
+      const n = await lerNota(f);
+      if (!n) { soltos.push({ f, texto: 'não é o XML de uma nota fiscal.' }); continue; }
+      const igual = linhas.find(l => l.chave === n.chave);
+      if (igual) { if (!igual.feita) igual.xml = f; continue; }
+      const l = { ...n, xml: f, pdf: null, loja: null, existente: null, erro: '', feita: '' };
+      l.inp = h('input', { class: 'caps', list: 'marcas-lote', maxlength: '40', autocomplete: 'off', placeholder: 'Colocar depois', 'aria-label': 'Marca da nota ' + n.numero,
+        oninput() { l.mexeu = true; l.parecida = ''; l.nova = false; if (!l.fixo) l.erro = ''; mostrar(); } });
+      linhas.push(l); novas.push(l);
+    }
+    // PDF que chegou antes do XML dele ganha outra chance
+    const pdfs = novas.length ? soltos.filter(x => x.pdf) : []; soltos = soltos.filter(x => !pdfs.includes(x)); mostrar();
+    for (const x of [...pdfs, ...arquivos.filter(f => !ehXml(f)).map(f => ({ f, pdf: true }))]) { if (fechada) return; await juntarPdf(x); }
+    linhas.forEach(l => sugerir(l, marcaDoArquivo(l.pdf) || marcaDoArquivo(l.xml)));
+    mostrar();
+    for (let i = 0; i < novas.length && !fechada; i += 50) {
+      const parte = novas.slice(i, i + 50);
+      try {
+        const r = await chamar('prepararEnvio', { notas: parte.map(({ chave, cnpj, destino, texto, adicional, volume }) => ({ chave, cnpj, destino, texto, adicional, volume })) });
+        r.forEach(x => {
+          const l = parte.find(y => y.chave === x.chave); l.loja = x.loja; l.existente = x.existente;
+          if (x.existente) l.inp.value = x.existente.marca; else sugerir(l, x.sugestao);
+          if (!x.loja && !x.existente) { l.erro = 'O CNPJ do destinatário não é de nenhuma loja cadastrada.'; l.fixo = true; }
+        });
+      } catch (e) { if (e.codigo === 'SESSAO') return; aviso('Não consegui buscar as marcas agora. Você pode escrever ou deixar em branco.', true); }
+    }
+  }
+  /** Não mexe no que a pessoa escreveu. */
+  function sugerir(l, marca) { if (marca && !l.mexeu && !l.feita && !l.existente && !l.inp.value) l.inp.value = marca; }
+
+  /** Primeiro pela chave escrita dentro do PDF; sem ela, pelo número no nome do arquivo, e aí a pessoa confirma. */
+  async function juntarPdf(x) {
+    if (x.digitos === undefined) { const t = await textoDoPdf(x.f); x.digitos = t.replace(/\D/g, ''); x.outra = chaveNoTexto(t); }
+    let l = linhas.find(y => x.digitos.includes(y.chave));
+    const certo = !!l;
+    if (!l && !x.outra) {
+      const num = numeroNoNome(x.f), livres = linhas.filter(y => !y.pdf && !y.feita), iguais = livres.filter(y => y.numero === num);
+      if (num) l = iguais.length === 1 ? iguais[0] : null;
+      else if (linhas.length === 1) l = livres[0];
+    }
+    if (l && !l.feita) { l.pdf = x.f; l.conferir = !certo; l.conferi = false; return; }
+    soltos.push({ ...x, texto: l ? 'a nota ' + l.numero + ' já foi enviada.' : x.outra ? 'é da nota ' + numeroDaChave(x.outra) + '. Falta o XML dela.' : 'não descobri de qual nota é. Coloque o número da nota no nome do arquivo.' });
+  }
+
+  function situacao(l) {
+    const e = l.existente;
+    if (l.feita) return ['certo', l.feita];
+    if (l.andando) return ['lendo', 'Enviando...'];
+    if (l.parecida) return ['errado', ['Você quis dizer ' + l.parecida + '? ', h('button', { class: 'link', onclick() { l.inp.value = l.parecida; l.parecida = ''; mostrar(); } }, 'Usar ' + l.parecida),
+      h('button', { class: 'link', onclick() { l.nova = true; l.parecida = ''; mostrar(); } }, 'É outra marca, criar')]];
+    if (l.erro) return ['errado', l.erro];
+    if (noPortal(l)) return ['certo', 'Já está no portal, enviada por ' + e.enviadaPor + ' em ' + dataBR(e.enviadaEm) + '. Não vai de novo.'];
+    if (l.pdf && l.conferir) return [l.conferi ? 'certo' : 'duvida', ['Não consegui ler a chave neste PDF.', h('label', {}, h('input', { type: 'checkbox', checked: !!l.conferi, disabled: enviando, onchange(ev) { l.conferi = ev.target.checked; mostrar(); } }), 'Conferi, é da nota ' + l.numero)]];
+    if (e) return ['certo', 'Já está no portal. Vai só o arquivo que falta.'];
+    return [l.inp.value.trim() ? 'certo' : 'duvida', ''];
+  }
+  function mostrar() {
+    if (fechada) return;
+    linhas.forEach(l => {
+      const [cor, texto] = situacao(l), e = l.existente;
+      l.inp.disabled = enviando || !!l.feita || !!e; l.inp.classList.toggle('vz', !l.inp.value.trim() && !l.feita && !e);
+      if (!l.el) {
+        l.partes = [h('div', {}), h('div', {}), h('div', { class: 'sit' })];
+        l.tirar = h('button', { class: 'x', title: 'Tirar da lista', 'aria-label': 'Tirar a nota ' + l.numero + ' da lista', onclick() { linhas = linhas.filter(y => y !== l); l.el.remove(); mostrar(); } }, '✕');
+        l.el = h('div', { role: 'group', 'aria-label': 'Nota ' + l.numero }, h('div', { class: 'quem' }, h('b', {}, 'NF ' + l.numero), h('small', { class: 'quem', title: l.fornecedor }, l.fornecedor)), l.partes[0], l.partes[1], h('div', { class: 'mk' }, l.inp), l.tirar, l.partes[2]);
+        lista.append(l.el);
+      }
+      l.el.className = 'nt ' + cor; l.tirar.disabled = enviando;
+      l.partes[0].replaceChildren(l.loja ? 'Loja ' + l.loja : l.loja === 0 ? '—' : '...');
+      l.partes[1].replaceChildren(h('b', { class: 'ex' }, 'XML'), l.pdf || (e && e.temPdf) ? h('b', { class: 'ex', title: l.pdf ? l.pdf.name : 'Já está no portal' }, 'PDF') : h('span', { class: 'mut' }, 'sem PDF'));
+      l.partes[2].replaceChildren(...[].concat(texto).filter(Boolean));
     });
-  } }, 'Enviar');
-  const d = janela('Enviar nota', s.el, conf.el, m.el, botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+    sobras.replaceChildren(...soltos.map(x => h('div', { class: 'fl' }, h('b', { class: 'ex' }, x.f.name.split('.').pop().toUpperCase()), h('span', {}, x.f.name, h('small', {}, 'Ficou de fora: ' + x.texto)),
+      h('button', { class: 'x', disabled: enviando, 'aria-label': 'Tirar ' + x.f.name, onclick() { soltos = soltos.filter(y => y !== x); mostrar(); } }, '✕'))));
+    if (enviando) return;
+    const vao = linhas.filter(pronta), sem = vao.filter(l => !l.existente && !l.inp.value.trim()).length, presas = linhas.filter(l => !l.feita && !pronta(l) && !noPortal(l)).length;
+    conta.textContent = lendo ? 'Lendo os arquivos...' : [sem && plural(sem, 'nota sem marca. Pode enviar assim e colocar depois.', 'notas sem marca. Pode enviar assim e colocar depois.'),
+      presas && plural(presas, 'nota precisa de atenção.', 'notas precisam de atenção.')].filter(Boolean).join(' ');
+    ok.disabled = !!lendo || !vao.length; ok.textContent = vao.length > 1 ? 'Enviar ' + vao.length + ' notas' : 'Enviar nota';
+  }
+  async function enviar() {
+    const vao = linhas.filter(pronta); let feitas = 0, semMarca = 0;
+    enviando = true; ok.disabled = true; conta.textContent = '';
+    for (const [i, l] of vao.entries()) {
+      if (fechada) break;
+      ok.textContent = 'Enviando ' + (i + 1) + ' de ' + vao.length + '...'; l.erro = ''; l.andando = true; mostrar(); l.el.scrollIntoView({ block: 'nearest' });
+      let parar = false;
+      try {
+        const marca = l.existente ? '' : l.inp.value.trim();
+        const r = await gravar('enviarNota', { xml: await lerArquivo(l.xml), pdf: l.pdf ? await lerArquivo(l.pdf) : undefined, pdfSemLeitura: !!(l.pdf && l.conferir), marca, semMarca: !marca, marcaNova: !!l.nova });
+        if (r.nota.marca) lembrarMarca(r.nota.marca); else semMarca++;
+        l.feita = r.situacao === 'nova' ? '✓ Enviada' + (r.nota.marca ? '' : ', sem marca') : r.situacao === 'completada' ? '✓ A nota já existia. O arquivo que faltava foi incluído.' : 'Já estava no portal, enviada por ' + r.enviadaPor + ' em ' + dataBR(r.enviadaEm) + '.';
+        l.inp.value = r.nota.marca; l.loja = r.nota.loja; feitas++;
+        trocarNota(r.nota);
+      } catch (e) {
+        if (e.codigo === 'SESSAO') { fechada = true; d.close(); return; }
+        if (e.codigo === 'MARCA_PARECIDA') l.parecida = e.extra.sugestao;
+        else if (e instanceof Falha) l.erro = e.message;
+        else { console.error(e); l.erro = 'Não consegui ler o arquivo. Tire a nota da lista e escolha de novo.'; }
+        parar = e.codigo === 'REDE'; // sem internet, as outras também falhariam
+      }
+      l.andando = false;
+      if (parar) break;
+    }
+    enviando = false;
+    const faltou = feitas < vao.length, frase = plural(feitas, 'nota enviada', 'notas enviadas') + (semMarca ? ', ' + semMarca + ' sem marca' : '') + '.';
+    if (fechada) return aviso((faltou ? 'Envio interrompido. ' : '') + frase, faltou);
+    mostrar();
+    if (linhas.every(l => l.feita) && !soltos.length) d.close();
+    aviso(frase + (faltou ? ' Veja na lista as que faltaram.' : ''), faltou);
+  }
+  const ok = h('button', { class: 'pri', disabled: true, onclick: enviar }, 'Enviar nota');
+  const d = janela('Enviar notas', s.el, lista, sobras, opcoes, botoes(conta, h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar'), ok));
+  d.classList.add('lote');
+  d.addEventListener('close', () => { fechada = true; });
+  d.addEventListener('cancel', e => { if (enviando) { e.preventDefault(); aviso('Espere o envio terminar.'); } });
 }
 
 /* ---------- ajustes ---------- */
@@ -1253,7 +1383,7 @@ function janelaNomes() {
   const busca = h('input', { class: 'procura', placeholder: 'Digite para achar a marca', 'aria-label': 'Digite para achar a marca', oninput: () => mostrar() });
   busca.style.cssText = 'width:100%;margin:0 0 10px';
   const editar = m => {
-    const nome = h('input', { maxlength: '40', required: true, autocomplete: 'off', value: m.nome, 'aria-label': 'Nome da marca' }), ok = h('button', { class: 'pri' }, 'Salvar');
+    const nome = h('input', { class: 'caps', maxlength: '40', required: true, autocomplete: 'off', value: m.nome, 'aria-label': 'Nome da marca' }), ok = h('button', { class: 'pri' }, 'Salvar');
     const f = h('form', { class: 'lin', onsubmit(e) {
       e.preventDefault();
       ocupar(ok, 'Salvando...', async () => {
