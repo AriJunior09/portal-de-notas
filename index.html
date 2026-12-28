@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CfPwtJoaon6Zl6Cq62bsd1NPAxK9Wpiyohx2tlquz9w=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/6gRDrXXmd867v7tEqO254smoIXS2oYar5uosAPl+SY=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1213,7 +1213,7 @@ function janelaConferir(tela, busca) {
       h('p', { class: 'dica' }, 'Pedido por ' + b.por + '. Pode fechar esta janela: a busca continua, e a lista se atualiza sozinha no fim.'),
       botoes(manual(), h('button', { class: 'sec', onclick: () => d.close() }, 'Fechar')));
   };
-  const mostrarRobo = () => { painelRobo = { d, andamento, pronto, erro: b => semRobo(b.msg) }; };
+  const mostrarRobo = () => { painelRobo = { d, andamento, pronto, erro: b => semRobo(b.msg, 'A busca não chegou ao fim. Tente de novo ou anexe o relatório.') }; };
   const pronto = b => {
     const total = b.grupos.reduce((s, g) => s + g.qtd, 0);
     const cor = { vencido: 'errado', vencendo: 'duvida', sem: 'lendo' };
@@ -1250,7 +1250,7 @@ function janelaConferir(tela, busca) {
   };
   const agora = seguindo && seguindo.b;
   if (tela === 'pronto') pronto(busca);
-  else if (tela === 'erro') semRobo(busca.msg);
+  else if (tela === 'erro') semRobo(busca.msg, 'A busca não chegou ao fim. Tente de novo ou anexe o relatório.');
   else if (agora && (agora.estado === 'pedido' || agora.estado === 'buscando')) { fica = true; mostrarRobo(); andamento(agora); }
   else escolha();
 }
