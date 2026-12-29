@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dYK3cQ9B9AuvfH8kSdZ9JsRKCAByVLtTi0IDhKxHGfs=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zfxROkA8XAx/QwH5pR1vWVn9p7sX/wi3G31gGnWbOEo=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -174,6 +174,7 @@ dialog.lote{width:980px}.lote .campo{margin-bottom:12px}.caps{text-transform:upp
 @media(max-width:760px){.nt{grid-template-columns:minmax(0,1fr) auto 40px;padding-left:10px}.nt>.quem{grid-column:1/3}.nt .x{grid-column:3;grid-row:1}.nt .mk{grid-column:1/-1}}
 .lote .bts{position:sticky;bottom:0;background:#fff;margin:8px 0 -22px;padding:12px 0 18px;border-top:1px solid #e4e8ee}
 /* cores do status manual */
+.esc{padding:6px 10px 6px 0;text-align:left}.esc:hover,.esc[aria-expanded=true]{color:#1d5fc4;text-decoration:underline dotted;text-underline-offset:4px}button.c{text-align:left}button.c:hover{filter:brightness(.95)}
 .fst{padding-bottom:14px}.fst .lin{border:0}.fst .rot{display:block;font-size:13px;color:#4b586b;margin:6px 0}.prontas{display:grid;grid-template-columns:repeat(6,38px);gap:8px}.prontas button{width:38px;height:34px;border-radius:6px;font-weight:700;font-size:14px}.prontas .on{outline:2px solid #17202e;outline-offset:2px}
 .duas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px}.duas label{display:flex;align-items:center;gap:8px;cursor:pointer}.duas input{width:46px;height:34px;padding:2px;border:1px solid #8d99aa;border-radius:6px;background:#fff;cursor:pointer}.fst .fraca{color:#744800;font-size:13px;margin:10px 0 0}.lin+.fst,.fst+.lin{border-top:1px solid #e9edf2}
 /* cor e referência */
@@ -515,7 +516,7 @@ function montar() {
           menuLista(b, [...(c.has('') || E.f.marcas.has('') ? [{ id: '', nome: SEM_MARCA, qtd: c.get('') }] : []), ...E.marcas.filter(m => c.has(m.nome) || E.f.marcas.has(m.nome)).map(m => ({ id: m.nome, nome: m.nome, apelidos: m.apelidos, qtd: c.get(m.nome) || 0 })).sort((x, y) => y.qtd - x.qtd || x.nome.localeCompare(y.nome))], E.f.marcas, 'Digite a marca'); }),
         campo('status', 'Status', b => { const c = contar(filtradas(true), n => n.status);
           menuLista(b, E.status.map(s => ({ ...s, qtd: c.get(s.id) })), E.f.status, null,
-            pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar status')); }),
+            pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar Status/ Divergências')); }),
         campo('de', 'Período de', menuDatas), campo('ate', 'Até', menuDatas)),
         h('div', { class: 'f busca' }, h('label', { class: 'rot', for: 'busca' }, 'Número da nota'),
           h('input', { id: 'busca', class: 'sel', inputmode: 'numeric', placeholder: 'Buscar', autocomplete: 'off', oninput(e) {
@@ -557,7 +558,7 @@ function menuDatas(botao) {
 function menuAjustes(botao) {
   const item = (nome, fn) => h('button', { class: 'op', onclick() { fecharMenu(); fn(); } }, nome);
   abrirMenu(botao, h('div', {}, pode('admin') && [item('Usuários', janelaUsuarios), item('Marcas', () => menuMarcas(botao))],
-    pode('admin', 'financeiro') && item('Cadastro de status', janelaStatus), item('Trocar minha senha', () => telaSenha('', false)),
+    pode('admin', 'financeiro') && item('Cadastro de Status/ Divergências', janelaStatus), item('Trocar minha senha', () => telaSenha('', false)),
     item('Sair', () => { chamar('sair').catch(() => {}); encerrar(); })));
 }
 function menuMarcas(botao) {
@@ -615,7 +616,7 @@ function linha(n) {
   const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? WINDOWS ? 'Opções do ' : 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, ...(tipo === 'xml' && WINDOWS && { 'aria-haspopup': 'true', 'aria-expanded': 'false' }), onclick: e => (tipo === 'xml' ? menuXml : abrir)(n, tipo, e.currentTarget) }, nome);
   const compl = n.divergencias.find(d => d.tipo === 'complementar');
   const falta = nome => h('button', { class: 'arq falta', title: 'Falta o ' + nome + '. Clique para anexar', onclick: () => janelaArquivos(n) }, '+ ' + nome);
-  const temM = n.complementar || cad;
+  const temM = n.complementar || cad, vazio = n.entrada === 'aguardando' ? '—' : 'Nenhuma';
   return h('tr', { class: ab.some(d => COR_ERRO.includes(d.tipo)) ? 'bad' : '', onclick(e) { if (matchMedia('(hover: none)').matches && !e.target.closest('button')) e.currentTarget.classList.toggle('hv'); } },
     td('Loja', h('b', {}, 'Loja ' + n.loja)),
     td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
@@ -627,10 +628,10 @@ function linha(n) {
       ? h('button', { class: 'M' + (n.complementar ? ' on' : ''), 'data-foco': foco('m'), 'aria-pressed': String(n.complementar), title: n.complementar ? 'Nota com parte complementar' : 'Marcar nota com parte complementar', 'aria-label': 'Parte complementar da nota ' + n.numero, onclick: () => compl && compl.resolvida ? aviso('Essa parte complementar já foi resolvida.') : janelaComplementar(n) }, 'M')
       : h('span', { class: 'M on', title: 'Nota com parte complementar' }, 'M')))),
     td('Divergência', h('div', { class: 'dv' }, ab.length
-      ? [h('div', { class: 'dvs' }, h('span', {}, h('b', { class: 'c ' + (ab[0].tipo === 'conferir_titulos' ? 'wa' : 'no'), title: ab[0].detalhe }, ab[0].texto), ab.length > 1 && h('b', { class: 'c no maisn', title: ab.slice(1).map(d => d.texto).join('; ') }, '+' + (ab.length - 1))), faltaPedido(n) && h('b', { class: 'c wa' }, FALTA_PEDIDO)),
-        fin && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver')]
-      : n.divergencias.length ? h('b', { class: 'c ok' }, '✓ Resolvida') : h('span', { class: 'mut' }, n.entrada === 'aguardando' ? '—' : 'Nenhuma'),
-      n.statusManual && chipManual(n.statusManual))),
+      ? [h('div', { class: 'dvs' }, h('span', {}, h('b', { class: 'c ' + (ab[0].tipo === 'conferir_titulos' ? 'wa' : 'no'), title: ab[0].detalhe }, ab[0].texto), ab.length > 1 && h('b', { class: 'c no maisn', title: ab.slice(1).map(d => d.texto).join('; ') }, '+' + (ab.length - 1))), faltaPedido(n) && h('b', { class: 'c wa' }, FALTA_PEDIDO))] : n.statusManual ? null : n.divergencias.length ? h('b', { class: 'c ok' }, '✓ Resolvida')
+        : cad ? h('button', { class: 'mut esc', 'data-foco': foco('stm'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Clique para escolher um status/ divergência', 'aria-label': 'Escolher status/ divergência da nota ' + n.numero, onclick: e => menuStatus(n, e.currentTarget) }, vazio) : h('span', { class: 'mut' }, vazio),
+      n.statusManual && (cad ? pintar(h('button', { class: 'c', 'data-foco': foco('stm'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Clique para trocar ou tirar', onclick: e => menuStatus(n, e.currentTarget) }, nomeStatus(n.statusManual)), coresManual(n.statusManual)) : chipManual(n.statusManual)),
+      fin && (ab.length > 0 || n.statusManual) && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver'))),
     h('td', { 'data-rot': 'Obs', class: 'meio' }, !n.obs && !altera() ? h('span', { class: 'mut' }, '—') : h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
     h('td', { 'data-rot': 'Arquivos', class: 'arqs' }, n.temPdf && arq('pdf', 'PDF'), n.temXml && arq('xml', 'XML'), n.temPedido && arq('pedido', 'PEDIDO'),
       cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), faltaPedido(n) && falta('PEDIDO'),
@@ -808,7 +809,7 @@ function janelaDetalhe(n, irParaCor) {
     li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && 'Enviado em ' + dataBR(n.cadastroEm) + '. ' + quemMarcou(n)),
     n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
     li('Chave', h('span', { class: 'chave' }, n.chave))),
-  refs, pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
+  refs, altera() && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status/ Divergências'), sel));
   d.classList.add('larga'); if (irParaCor && refs) d.scrollTop = refs.offsetTop - 80;
 }
 function janelaObs(n) {
@@ -822,15 +823,17 @@ function janelaObs(n) {
 function janelaResolver(n) {
   const ab = abertas(n);
   const caixas = ab.map(d => [d, h('input', { type: 'checkbox', checked: true })]);
+  const manual = n.statusManual && h('input', { type: 'checkbox', checked: true });
   const ta = h('textarea', { id: 'feito', rows: '4', maxlength: '500' });
   const ok = h('button', { class: 'pri verde', onclick() {
     const ids = caixas.filter(c => c[1].checked).map(c => c[0].id);
-    if (!ids.length) return aviso('Marque o que foi resolvido.', true);
+    const status = manual && manual.checked ? n.statusManual : '';
+    if (!ids.length && !status) return aviso('Marque o que foi resolvido.', true);
     if (!ta.value.trim()) { ta.focus(); return aviso('Escreva o que foi feito.', true); }
-    ocupar(ok, 'Salvando...', async () => { trocarNota(await gravar('resolver', { chave: n.chave, ids, texto: ta.value })); d.close(); aviso('Divergência resolvida.'); });
+    ocupar(ok, 'Salvando...', async () => { trocarNota(await gravar('resolver', { chave: n.chave, ids, status, texto: ta.value })); d.close(); aviso('Divergência resolvida.'); });
   } }, 'Marcar como resolvido');
   const lado = porParcela(n);
-  const d = janela('Resolver divergência', identifica(n), h('div', { class: 'divs' }, caixas.map(([x, c]) => h('label', { class: 'item' }, c, h('span', {}, h('b', { class: 'tit' }, x.texto), x.detalhe && !(lado && TITULOS.includes(x.tipo)) && x.detalhe.split('; ').map(t => h('small', {}, t)), x.por && h('small', {}, 'Marcada por ' + x.por + ', ' + quando(x.em)))))), lado,
+  const d = janela('Resolver divergência', identifica(n), h('div', { class: 'divs' }, caixas.map(([x, c]) => h('label', { class: 'item' }, c, h('span', {}, h('b', { class: 'tit' }, x.texto), x.detalhe && !(lado && TITULOS.includes(x.tipo)) && x.detalhe.split('; ').map(t => h('small', {}, t)), x.por && h('small', {}, 'Marcada por ' + x.por + ', ' + quando(x.em))))), manual && h('label', { class: 'item' }, manual, h('span', {}, chipManual(n.statusManual)))), lado,
     n.temPedido && h('button', { class: 'sec', onclick: e => baixar(n, 'pedido', e.currentTarget) }, 'Baixar pedido'), faltaPedido(n) && h('p', { class: 'conf duvida' }, FALTA_PEDIDO + '.'),
     h('div', { class: 'campo' }, h('label', { for: 'feito' }, 'O que foi feito?'), ta),
     h('p', { class: 'dica' }, 'Isto não altera nada no USE. Corrija lá primeiro.'), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
@@ -936,6 +939,20 @@ function conferencia() {
 
 /* ---------- arquivos e exclusão ---------- */
 const NOMES = { pdf: 'PDF', xml: 'XML', pedido: 'PEDIDO' };
+/** Escolher o status/ divergência na própria célula da tabela. */
+function menuStatus(n, botao) {
+  const por = async status => {
+    fecharMenu(); if (status === n.statusManual) return;
+    botao.disabled = true;
+    try { trocarNota(await gravar('definirStatus', { chave: n.chave, status })); aviso(status ? 'Status salvo.' : 'Status retirado.'); }
+    catch (e) { botao.disabled = false; if (e.codigo !== 'SESSAO') aviso(e.message, true); }
+  };
+  const manuais = E.status.filter(s => s.tipo === 'manual');
+  abrirMenu(botao, h('div', {}, h('div', { class: 'lista' }, manuais.map(s => h('button', { class: 'op', onclick: () => por(s.id) }, h('span', {}, chipManual(s.id)), s.id === n.statusManual && h('b', { 'aria-label': 'escolhido' }, '✓')))),
+    !manuais.length && h('p', { class: 'vazio' }, 'Nenhum status cadastrado.'),
+    n.statusManual && h('button', { class: 'op perigo', onclick: () => por('') }, 'Tirar da nota'),
+    pode('admin', 'financeiro') && h('button', { class: 'pe', onclick() { fecharMenu(); janelaStatus(); } }, '+ Cadastrar Status/ Divergências')));
+}
 function menuNota(n, botao) {
   const item = (nome, fn, cl) => h('button', { class: 'op ' + (cl || ''), onclick() { fecharMenu(); fn(n); } }, nome);
   abrirMenu(botao, h('div', {}, item('Ver detalhes', janelaDetalhe), item('Trocar ou remover arquivos', janelaArquivos), item('Excluir nota', janelaExcluir, 'perigo')));
@@ -1551,7 +1568,8 @@ const CLARAS = { '#b3261e': ['#98201a', '#fbdcd9'], '#b87400': ['#744800', '#fde
 /** Status criado antes de existir letra e fundo usa o par da cor que foi escolhida no cadastro. */
 const coresDe = s => s.letra && s.fundo ? [s.letra, s.fundo] : CLARAS[s.cor] || CLARAS['#1d5fc4'];
 const pintar = (el, [letra, fundo]) => { el.style.color = letra; el.style.background = fundo; return el; };
-const chipManual = id => pintar(h('b', { class: 'c' }, nomeStatus(id)), coresDe(E.status.find(s => s.id === id) || {}));
+const coresManual = id => coresDe(E.status.find(s => s.id === id) || {});
+const chipManual = id => pintar(h('b', { class: 'c' }, nomeStatus(id)), coresManual(id));
 /** Contraste entre duas cores (WCAG): abaixo de 4,5 a letra fica difícil de ler. */
 function contraste(a, b) {
   const luz = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -1617,7 +1635,7 @@ function janelaStatus() {
   const mostrar = () => corpo.replaceChildren(formStatusManual(null, mostrar),
     h('h3', {}, 'Automáticos (o painel marca sozinho)'), ...E.status.filter(s => s.tipo !== 'manual').map(lin),
     h('h3', {}, 'Manuais (o financeiro escolhe)'), ...E.status.filter(s => s.tipo === 'manual').map(lin));
-  mostrar(); janela('Cadastro de status', corpo);
+  mostrar(); janela('Cadastro de Status/ Divergências', corpo);
 }
 const PERFIS = [['cadastro', 'Cadastro'], ['financeiro', 'Financeiro'], ['consulta', 'Consulta'], ['admin', 'Administrador']];
 function mostrarSenha(r) {
