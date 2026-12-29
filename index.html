@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NACMu4EN694dapM1HT1o6SLgEevLcrTvm18rzoFZGIo=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EBCsiSu0Sep/i6P2JnExQ6X6Six3njOO3rBOtj9Yzik=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -106,6 +106,9 @@ th:first-child,td:first-child{padding-left:14px}
 .arq.falta{border-style:dashed;border-color:#b87400;color:#744800;background:#fffaf0}.tres{width:28px;height:34px;border-radius:5px;font-size:20px;font-weight:700;line-height:1;color:#4b586b;vertical-align:middle}.tres:hover{background:rgba(20,35,60,.1)}
 .op.perigo{color:#a3130c}
 /* janelas */
+.cal{margin:4px 0 14px}.cal .mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal .vai{width:44px;height:44px;border-radius:8px;font-size:26px;line-height:1;color:#1d5fc4}
+.cal .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .dias span{font-size:13px;color:#4b586b;padding:4px 0}.cal .dias button{height:42px;border-radius:8px;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.cal button:not(:disabled):hover{background:#e6eefb}.cal .dias button:disabled{color:#8d99aa}.cal .dias .hoje{border-color:#1d5fc4;color:#1d5fc4;font-weight:700}.cal .dias .marcado,.cal .dias .marcado:hover{background:#1d5fc4!important;color:#fff;font-weight:700}
 dialog{border:0;border-radius:10px;padding:0;width:560px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);box-shadow:0 18px 50px rgba(20,35,60,.4);color:inherit}
 dialog.estreita{width:430px}dialog::backdrop{background:rgba(20,35,60,.42)}
 .topo{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 12px 14px 24px;border-bottom:1px solid #e4e8ee;z-index:1}.topo h2{margin:0;font-size:18px}
@@ -179,6 +182,9 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
 .lado .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-self:stretch;align-items:center;min-height:44px;border:1px solid #d5dbe4;border-radius:8px;padding:9px 12px;font-variant-numeric:tabular-nums}.lado .cx.vazia{border-style:dashed;color:#5d697b}
 .lado .cx.err{background:#fdeeec;border-color:#e2a29d}.lado .cx.err.vazia,.lado .cx .err{color:#a3241d;font-weight:700}
 .lado .sin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2f7d4f;color:#fff;font-size:14px;font-weight:700;line-height:1}.lado .sin.nao{background:#a3241d}
+.bate{display:flex;align-items:center;gap:12px}.bate>span:first-child{min-width:92px}.lado.so{grid-template-columns:minmax(0,250px) 26px}.lado .cx small{margin:0}.bate .sin,.lado .sin{flex:none}
+.bate .sin{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2f7d4f;color:#fff;font-size:12px;font-weight:700;line-height:1}
+.comp .bloco{background:#ffecc4;color:#6d4300}.comp .bloco.lendo{background:#f3f5f8;color:#4b586b}.comp .bloco b{display:block}
 .parc{margin-bottom:20px}.parc h3{font-size:15px;color:#17202e;margin:4px 0 10px}.parc .bloco{background:#ffecc4;color:#6d4300}.parc .bloco b{display:block}
 .cores .dif td{background:#fdecc4;color:#744800;font-weight:700}.cores .dif small{color:inherit;font-weight:400}
 @media(max-width:760px){
@@ -191,6 +197,7 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
   td[data-rot="Emissão"],td[data-rot="Obs"]{order:0}td[data-rot="Divergência"]{grid-column:2/-1}td[data-rot="Obs"]{order:1}td[data-rot="Arquivos"]{order:2;grid-column:2/-1}
   #corpo td:first-child{padding-left:0}.dv{flex-wrap:wrap}.res{margin-left:0;min-height:42px}.nada{display:block!important}#corpo .nada td::before{display:none}.al{height:auto;flex-direction:column;align-items:flex-start;gap:3px}.al time,.al .M{position:static;transform:none;visibility:visible}.al .M{padding:4px 12px 4px 0;min-height:30px}.arq{padding:11px 13px}.tres{width:44px;height:42px}.lin{flex-wrap:wrap}.datas{flex-direction:column}.atalhos{border:0;border-bottom:1px solid #e4e8ee}
   .bola{top:13px;left:58px;margin:0}
+  dl .comp{grid-column:1/-1}dl dd.comp{margin-bottom:6px}
   .lado{gap:8px 7px}.lado .cx{padding:8px 10px;flex-direction:column;align-items:flex-start;justify-content:center}
   .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
 }
@@ -418,7 +425,7 @@ function filtradas(semStatus) {
     (!busca || n.numero.includes(busca) || (busca.length === 44 && n.chave === busca)));
   const { col, desc } = E.ordem;
   const v = { chegada: n => n.enviadaEm, loja: n => n.loja, numero: n => Number(n.numero), marca: n => normal(n.marca), emissao: n => n.emissao + n.enviadaEm,
-    cadastro: n => n.cadastroEm, entrada: n => n.entradaEm, titulos: n => n.titulos, divergencia: n => abertas(n).length }[col];
+    cadastro: n => n.cadastroEm.slice(0, 10) + n.cadastroMarcadoEm, entrada: n => n.entradaEm, titulos: n => n.titulos, divergencia: n => abertas(n).length }[col];
   l = l.slice().sort((a, b) => { const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : 0) * (desc ? -1 : 1) || (a.enviadaEm < b.enviadaEm ? 1 : a.enviadaEm > b.enviadaEm ? -1 : 0); }); // empate: a que chegou por último em cima
   if (busca) l.sort((a, b) => b.numero.startsWith(busca) - a.numero.startsWith(busca));
   return l;
@@ -611,7 +618,7 @@ function linha(n) {
     td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
     td('Marca', cad && !n.marca ? h('button', { class: 'arq falta', 'data-foco': foco('mar'), title: 'Falta a marca. Clique para colocar', onclick: () => janelaMarca(n) }, '+ Marca') : cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: n.marca ? 'mar' : 'mut' }, n.marca || SEM_MARCA)),
     td('Emissão', dataBR(n.emissao)),
-    td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', {}, dataBR(n.cadastroEm)))),
+    td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, altera(), foco('cad')), n.cadastroEm && h('time', { title: quemMarcou(n) }, dataBR(n.cadastroEm)))),
     td('Entrada', h('div', { class: 'al' }, chip(n.entrada), corAberta(n) && h('button', { class: 'bola', 'data-foco': foco('cor'), title: 'Cor diferente entre a nota e a entrada. Clique para ver', 'aria-label': 'Cor diferente na nota ' + n.numero + '. Ver', onclick: () => janelaDetalhe(n, true) }), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
     td('Títulos', h('div', { class: 'al' }, chip(n.titulos), temM && (cad
       ? h('button', { class: 'M' + (n.complementar ? ' on' : ''), 'data-foco': foco('m'), 'aria-pressed': String(n.complementar), title: n.complementar ? 'Nota com parte complementar' : 'Marcar nota com parte complementar', 'aria-label': 'Parte complementar da nota ' + n.numero, onclick: () => compl && compl.resolvida ? aviso('Essa parte complementar já foi resolvida.') : janelaComplementar(n) }, 'M')
@@ -628,30 +635,60 @@ function linha(n) {
 }
 
 /* ---------- cadastro ---------- */
-function celulaCadastro(n, cad, foco) {
+const quemMarcou = n => 'Marcado por ' + n.cadastroPor + (n.cadastroMarcadoEm ? ', ' + quando(n.cadastroMarcadoEm) : '');
+function celulaCadastro(n, podeMarcar, foco) {
   const feito = !!n.cadastroEm;
-  if (!cad) return feito ? chip('ok') : h('span', { class: 'bx', role: 'img', 'aria-label': 'Cadastro não liberado' });
+  if (!podeMarcar) return feito ? chip('ok') : h('span', { class: 'bx', role: 'img', 'aria-label': 'Cadastro não liberado' });
   const recem = E.recem.has(n.chave);
   return h('button', { class: feito && !recem ? 'c ok bcad' : 'bx' + (feito ? ' on' : ''), 'data-foco': foco, role: 'checkbox', 'aria-checked': String(feito),
-    'aria-label': 'Cadastro liberado, nota ' + n.numero, title: feito ? 'Clique para desmarcar' : 'Marcar cadastro liberado', onclick: () => alternarCadastro(n) },
+    'aria-label': 'Cadastro liberado, nota ' + n.numero, title: feito ? quemMarcou(n) + '. Clique para mudar' : 'Marcar cadastro OK', onclick: () => janelaCadastro(n) },
   feito ? (recem ? icone('certo') : '✓ Ok') : '');
 }
-async function alternarCadastro(n) {
-  const marcar = !n.cadastroEm;
-  if (!marcar && !E.recem.has(n.chave)) {
-    const extra = n.entrada !== 'aguardando' ? ' A loja já deu entrada nessa nota.' : '';
-    if (!await confirmar('Desmarcar cadastro?', 'A data ' + dataBR(n.cadastroEm) + ' da nota ' + n.numero + ' será apagada.' + extra, 'Desmarcar')) return;
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+/** Calendário do mês. Clicar no dia já escolhe; dia depois de hoje fica desligado. */
+function calendario(marcado, escolher) {
+  const hoje = iso(new Date()), [a, m] = (marcado || hoje).split('-').map(Number);
+  let mes = new Date(a, m - 1, 1);
+  const nome = h('b', { 'aria-live': 'polite' }), dias = h('div', { class: 'dias' });
+  const vai = (x, rot, q) => h('button', { type: 'button', class: 'vai', 'aria-label': rot, onclick() { mes = new Date(mes.getFullYear(), mes.getMonth() + q, 1); mostrar(); } }, x);
+  const depois = vai('›', 'Próximo mês', 1);
+  function mostrar() {
+    const ano = mes.getFullYear(), qual = mes.getMonth();
+    nome.textContent = MESES[qual] + ' de ' + ano;
+    depois.disabled = iso(new Date(ano, qual + 1, 1)) > hoje;
+    dias.replaceChildren(...['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => h('span', { 'aria-hidden': 'true' }, x)), ...Array.from({ length: mes.getDay() }, () => h('i', {})),
+      ...Array.from({ length: new Date(ano, qual + 1, 0).getDate() }, (_, i) => {
+        const dia = iso(new Date(ano, qual, i + 1));
+        return h('button', { type: 'button', class: (dia === hoje ? 'hoje' : '') + (dia === marcado ? ' marcado' : ''), disabled: dia > hoje, 'aria-label': dataBR(dia) + (dia === hoje ? ', hoje' : ''), 'aria-pressed': String(dia === marcado), onclick: () => escolher(dia) }, String(i + 1));
+      }));
   }
-  const antes = n;
-  const agora = iso(new Date()) + ' ' + new Date().toTimeString().slice(0, 8);
+  mostrar();
+  return h('div', { class: 'cal' }, h('div', { class: 'mes' }, vai('‹', 'Mês anterior', -1), nome, depois), dias);
+}
+function janelaCadastro(n) {
+  const dia = n.cadastroEm.slice(0, 10), hoje = iso(new Date());
+  const cal = calendario(dia, d => { j.close(); if (d !== dia) salvarCadastro(n, d); });
+  const j = janela(dia ? 'Cadastro OK' : 'Quando o cadastro foi enviado?', identifica(n), dia && h('p', {}, 'Enviado em ' + dataBR(dia) + '. ' + quemMarcou(n) + '.'), cal,
+    botoes(dia && h('button', { class: 'sec perigo', async onclick() {
+      const extra = n.entrada !== 'aguardando' ? ' A loja já deu entrada nessa nota.' : '';
+      if (await confirmar('Desmarcar cadastro?', 'A data ' + dataBR(dia) + ' da nota ' + n.numero + ' será apagada.' + extra, 'Desmarcar')) { j.close(); salvarCadastro(n, ''); }
+    } }, 'Desmarcar'), h('button', { class: 'sec', onclick: () => j.close() }, 'Cancelar'), !dia && h('button', { class: 'pri', onclick() { j.close(); salvarCadastro(n, hoje); } }, 'Foi hoje')));
+  j.classList.add('estreita');
+  (cal.querySelector('.marcado') || cal.querySelector('.hoje')).focus();
+}
+/** dia vazio = desmarcar. A tela muda na hora e volta atrás se o servidor recusar. */
+async function salvarCadastro(n, dia) {
+  const marcar = !!dia, trocar = marcar && !!n.cadastroEm, antes = n;
   if (marcar) { E.recem.add(n.chave); setTimeout(() => { E.recem.delete(n.chave); desenhar(); }, 2000); } else E.recem.delete(n.chave);
-  trocarNota({ ...n, cadastroEm: marcar ? agora : '', cadastroPor: marcar ? E.eu.nome : '',
-    status: n.entrada !== 'aguardando' ? n.status.filter(s => s !== 'ag_cadastro').concat(marcar ? [] : 'ag_cadastro') : n.status.map(s => s === 'ag_cadastro' && marcar ? 'ag_entrada' : s === 'ag_entrada' && !marcar ? 'ag_cadastro' : s) });
+  const prevista = { ...n, cadastroEm: dia, cadastroPor: marcar ? E.eu.nome : '', cadastroMarcadoEm: marcar ? iso(new Date()) + ' ' + new Date().toTimeString().slice(0, 8) : '',
+    status: n.entrada !== 'aguardando' ? n.status.filter(s => s !== 'ag_cadastro').concat(marcar ? [] : 'ag_cadastro') : n.status.map(s => s === 'ag_cadastro' && marcar ? 'ag_entrada' : s === 'ag_entrada' && !marcar ? 'ag_cadastro' : s) };
+  trocarNota(prevista);
+  const minha = () => E.notas.find(x => x.chave === n.chave) === prevista; // não desfaz um clique mais novo
   try {
-    const nova = await gravar('marcarCadastro', { chave: n.chave, marcado: marcar });
-    const atual = E.notas.find(x => x.chave === n.chave);
-    if (atual && !!atual.cadastroEm === marcar) trocarNota(nova); // não desfaz um clique mais novo
-  } catch (e) { E.recem.delete(n.chave); if (e.codigo !== 'SESSAO') { trocarNota(antes); aviso(e.message, true); } }
+    const nova = await gravar('marcarCadastro', { chave: n.chave, marcado: marcar, data: dia || undefined, trocar });
+    if (minha()) trocarNota(nova);
+    if (marcar && nova.cadastroEm.slice(0, 10) !== dia) aviso('Essa nota já estava marcada: enviado em ' + dataBR(nova.cadastroEm) + '. ' + quemMarcou(nova) + '.', true);
+  } catch (e) { E.recem.delete(n.chave); if (e.codigo !== 'SESSAO') { if (minha()) trocarNota(antes); aviso(e.message, true); } }
 }
 
 /* ---------- janelas ---------- */
@@ -691,17 +728,22 @@ function porReferencia(n) {
       : c.refs !== 'nao' && h('p', { class: 'dica' }, 'Mande o relatório do USE de novo para ver a tabela com as cores.'));
   return caixa;
 }
+const TITULOS = ['titulos_erro', 'titulos_nao_lancados'];
+const sinal = certo => h('span', { class: 'sin' + (certo ? '' : ' nao'), role: 'img', 'aria-label': certo ? 'Confere com a entrada' : 'Diferente da entrada' }, certo ? '✓' : '✕');
 /** Títulos com erro: cada parcela da nota de frente para o que foi lançado. O servidor já manda as parcelas casadas em n.ladoALado. */
 function porParcela(n) {
+  return n.ladoALado && abertas(n).some(d => TITULOS.includes(d.tipo)) ? h('section', { class: 'parc' }, h('h3', {}, 'Parcelas'), compararParcelas(n)) : null;
+}
+function compararParcelas(n) {
   const l = n.ladoALado;
-  if (!l || !l.length) return null;
   const dia = x => dataBR(x.venc) || 'Sem data';
   const errou = l.filter(x => x.v || x.r || !x.n || !x.e), falta = l.filter(x => !x.e), sobra = l.filter(x => !x.n);
-  if (!errou.length) return null;
   const juntar = t => t.length > 1 ? t.slice(0, -1).join(', ') + ' e ' + t[t.length - 1] : t[0];
   const quais = t => (t.length > 1 ? 'nas parcelas ' : 'na parcela ') + juntar(t.map(x => x.p));
   let frase, resto = 'O que está em vermelho foi lançado diferente da nota.';
-  if (falta.length || sobra.length) {
+  if (falta.length === l.length) {
+    frase = 'Títulos não lançados'; resto = 'A nota tem ' + l.length + (l.length > 1 ? ' parcelas' : ' parcela') + ', e a entrada não tem nenhuma.';
+  } else if (falta.length || sobra.length) {
     const nota = l.length - sobra.length, entrada = l.length - falta.length;
     frase = 'A nota tem ' + nota + (nota > 1 ? ' parcelas' : ' parcela') + ', e a entrada tem ' + entrada;
     resto = [falta.length && 'Não achei na entrada: ' + juntar(falta.map(x => 'parcela ' + x.p)) + '.', sobra.length && 'Na entrada e não na nota: ' + juntar(sobra.map(x => dia(x.e) + ' de ' + reais(x.e.valor))) + '.'].filter(Boolean).join(' ');
@@ -717,9 +759,30 @@ function porParcela(n) {
   const caixa = (y, x, entrada) => y
     ? h('div', { class: 'cx' + (entrada && (x.v || x.r || !x.n) ? ' err' : '') }, h('span', { class: entrada && (x.v || !x.n) ? 'err' : '' }, dia(y)), h('span', { class: entrada && (x.r || !x.n) ? 'err' : '' }, reais(y.valor)))
     : h('div', { class: 'cx vazia' + (entrada ? ' err' : '') }, entrada ? 'Não lançada' : 'Não tem na nota');
-  return h('section', { class: 'parc' }, h('h3', {}, 'Parcelas'), h('div', { class: 'conf bloco' }, h('b', {}, frase), h('small', {}, resto)),
+  const aberta = abertas(n).some(d => TITULOS.includes(d.tipo));
+  return [h('div', { class: 'conf bloco' + (aberta ? '' : ' lendo') }, h('b', {}, frase + (aberta ? '' : ' (já resolvido)')), h('small', {}, resto)),
     h('div', { class: 'lado' }, h('span', { class: 'cab' }, 'Na nota'), h('span', {}), h('span', { class: 'cab' }, 'Na entrada'),
-      l.map(x => { const mal = errou.includes(x); return [caixa(x.n, x), h('span', { class: 'sin' + (mal ? ' nao' : ''), role: 'img', 'aria-label': mal ? 'Diferente' : 'Igual' }, mal ? '✕' : '✓'), caixa(x.e, x, true)]; })));
+      l.map(x => { const mal = errou.includes(x); return [caixa(x.n, x), sinal(!mal), caixa(x.e, x, true)]; }))];
+}
+/** Dados da nota que a entrada também traz: ✓ quando batem, e o valor da entrada ao lado quando não. Sem conferência, só o dado. */
+function dadosConferidos(n) {
+  const c = n.conferencia, linha = (rot, comp, ...v) => [h('dt', { class: comp ? 'comp' : '' }, rot), h('dd', { class: comp ? 'comp' : '' }, v)];
+  const campo = (rot, nota, entrada, bate, semCheck) => bate === null || (bate && semCheck) ? linha(rot, false, nota)
+    : bate ? linha(rot, false, h('div', { class: 'bate' }, h('span', {}, nota), sinal(true)))
+    : linha(rot, true, h('div', { class: 'lado' }, h('div', { class: 'cx' }, nota, h('small', {}, 'na nota')), sinal(false), h('div', { class: 'cx err' }, h('span', { class: 'err' }, entrada), h('small', {}, 'na entrada'))));
+  const lojaErrada = abertas(n).find(d => d.texto === 'Entrada em loja errada'), num = v => v.toLocaleString('pt-BR');
+  const loja = c && (c.loja || (lojaErrada && (/na Loja (\d+)$/.exec(lojaErrada.detalhe) || [])[1])); // conferência antiga não guardava a loja
+  return [campo('Loja', 'Loja ' + n.loja, 'Loja ' + loja, loja ? Number(loja) === n.loja : null, true),
+    campo('Emissão', dataBR(n.emissao), c && dataBR(c.emissao), c && c.emissao ? c.emissao === n.emissao : null),
+    campo('Quantidade', num(n.quantidade), c && num(c.quantidade), c ? Math.abs(c.quantidade - n.quantidade) < 0.0001 : null),
+    campo('Valor total', reais(n.valor), c && reais(c.valor), c ? !!c.valorObs || Math.round(Math.abs(c.valor - n.valor) * 100) < 100 : null),
+    !n.parcelas.length ? linha('Títulos', false, 'O XML veio sem parcelas') : n.ladoALado ? linha('Títulos', true, compararParcelas(n)) : linha('Títulos', true, titulosDaNota(n))];
+}
+function titulosDaNota(n) {
+  // Se alguém resolveu na mão e não há os títulos da entrada para comparar, não dá para dizer que batem.
+  const naMao = n.divergencias.some(d => TITULOS.includes(d.tipo) && d.resolvida && d.resolvida.por !== 'Conferência automática');
+  const bate = n.titulos === 'ok' && !!n.conferencia && (!!n.conferencia.titulos || !naMao);
+  return h('div', { class: 'lado so' }, n.parcelas.map(p => [h('div', { class: 'cx' }, h('span', {}, dataBR(p.venc) || 'Sem data'), h('span', {}, reais(p.valor))), bate ? sinal(true) : h('span', {})]));
 }
 function janelaDetalhe(n, irParaCor) {
   const li = (a, b) => [h('dt', {}, a), h('dd', {}, b || '—')];
@@ -730,16 +793,16 @@ function janelaDetalhe(n, irParaCor) {
     try { trocarNota(await gravar('definirStatus', { chave: n.chave, status: sel.value })); aviso('Status salvo.'); } catch (e) { aviso(e.message, true); }
     sel.disabled = false;
   } }, h('option', { value: '' }, 'Nenhum'), manuais.map(s => h('option', { value: s.id, selected: s.id === n.statusManual }, s.nome)));
-  const refs = porReferencia(n), lado = porParcela(n);
+  const refs = porReferencia(n);
+  const jaMostra = d => (n.ladoALado && TITULOS.includes(d.tipo)) || (n.conferencia && ['Quantidade de produtos diferente', 'Entrada em loja errada'].includes(d.texto));
   const d = janela('Nota ' + n.numero, h('dl', {},
-    li('Fornecedor', n.fornecedor), li('Marca', n.marca || SEM_MARCA), li('Loja', 'Loja ' + n.loja), li('Emissão', dataBR(n.emissao)), li('Quantidade', n.quantidade.toLocaleString('pt-BR')), li('Valor total', reais(n.valor)),
-    li('Parcelas', n.parcelas.length ? h('ul', {}, n.parcelas.map(p => h('li', {}, dataBR(p.venc) + ' · ' + reais(p.valor)))) : 'O XML veio sem parcelas'),
+    li('Fornecedor', n.fornecedor), li('Marca', n.marca || SEM_MARCA), dadosConferidos(n),
     n.conferencia && li('Conferida com o USE', quando(n.conferencia.em) + ', por ' + n.conferencia.por + '. Entrada: ' + n.conferencia.quantidade.toLocaleString('pt-BR') + ' itens, ' + reais(n.conferencia.valor) + (n.conferencia.valorObs ? ' (' + n.conferencia.valorObs + ')' : '')),
-    ab.map(d => li('Divergência', d.texto + (d.detalhe && !(lado && d.tipo === 'titulos_erro') ? ': ' + d.detalhe : ''))), faltaPedido(n) && li('Divergência', FALTA_PEDIDO),
-    li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && n.cadastroPor + ', ' + quando(n.cadastroEm)),
+    ab.map(d => li('Divergência', d.texto + (d.detalhe && !jaMostra(d) ? ': ' + d.detalhe : ''))), faltaPedido(n) && li('Divergência', FALTA_PEDIDO),
+    li('Situação', n.status.map(nomeStatus).join(', ')), li('Enviada', n.enviadaPor + ', ' + quando(n.enviadaEm)), li('Cadastro', n.cadastroEm && 'Enviado em ' + dataBR(n.cadastroEm) + '. ' + quemMarcou(n)),
     n.divergencias.filter(d => d.resolvida).map(d => li('Resolvida', d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + quando(d.resolvida.em) + ')')),
     li('Chave', h('span', { class: 'chave' }, n.chave))),
-  lado, refs, pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
+  refs, pode('admin', 'financeiro') && h('div', { class: 'campo' }, h('label', { for: 'stm' }, 'Status manual'), sel));
   d.classList.add('larga'); if (irParaCor && refs) d.scrollTop = refs.offsetTop - 80;
 }
 function janelaObs(n) {
@@ -761,7 +824,7 @@ function janelaResolver(n) {
     ocupar(ok, 'Salvando...', async () => { trocarNota(await gravar('resolver', { chave: n.chave, ids, texto: ta.value })); d.close(); aviso('Divergência resolvida.'); });
   } }, 'Marcar como resolvido');
   const lado = porParcela(n);
-  const d = janela('Resolver divergência', identifica(n), h('div', { class: 'divs' }, caixas.map(([x, c]) => h('label', { class: 'item' }, c, h('span', {}, h('b', { class: 'tit' }, x.texto), x.detalhe && !(lado && x.tipo === 'titulos_erro') && x.detalhe.split('; ').map(t => h('small', {}, t)), x.por && h('small', {}, 'Marcada por ' + x.por + ', ' + quando(x.em)))))), lado,
+  const d = janela('Resolver divergência', identifica(n), h('div', { class: 'divs' }, caixas.map(([x, c]) => h('label', { class: 'item' }, c, h('span', {}, h('b', { class: 'tit' }, x.texto), x.detalhe && !(lado && TITULOS.includes(x.tipo)) && x.detalhe.split('; ').map(t => h('small', {}, t)), x.por && h('small', {}, 'Marcada por ' + x.por + ', ' + quando(x.em)))))), lado,
     n.temPedido && h('button', { class: 'sec', onclick: e => baixar(n, 'pedido', e.currentTarget) }, 'Baixar pedido'), faltaPedido(n) && h('p', { class: 'conf duvida' }, FALTA_PEDIDO + '.'),
     h('div', { class: 'campo' }, h('label', { for: 'feito' }, 'O que foi feito?'), ta),
     h('p', { class: 'dica' }, 'Isto não altera nada no USE. Corrija lá primeiro.'), botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
@@ -1580,9 +1643,9 @@ function menuExportar(botao) {
 }
 function exportar(nome, l) {
   const t = v => (CHIPS[v] || ['', v])[1].replace('✓ ', ''), dt = s => s ? { data: s.slice(0, 10) } : '';
-  const cab = ['Loja', 'Nº da nota', 'Marca', 'Fornecedor', 'Emissão', 'Quantidade', 'Valor total', 'Cadastro em', 'Cadastro por', 'Entrada', 'Entrada em', 'Títulos', 'Divergências abertas', 'Divergências resolvidas', 'Situação', 'Observação', 'Enviada por', 'Enviada em', 'Chave de acesso'];
-  const larg = [7, 12, 16, 32, 12, 11, 13, 13, 14, 13, 13, 13, 34, 44, 26, 40, 14, 13, 48];
-  const linhas = l.map(n => [n.loja, n.numero, n.marca, n.fornecedor, dt(n.emissao), n.quantidade, { reais: n.valor }, dt(n.cadastroEm), n.cadastroPor, t(n.entrada), dt(n.entradaEm), t(n.titulos),
+  const cab = ['Loja', 'Nº da nota', 'Marca', 'Fornecedor', 'Emissão', 'Quantidade', 'Valor total', 'Cadastro em', 'Cadastro por', 'Cadastro marcado em', 'Entrada', 'Entrada em', 'Títulos', 'Divergências abertas', 'Divergências resolvidas', 'Situação', 'Observação', 'Enviada por', 'Enviada em', 'Chave de acesso'];
+  const larg = [7, 12, 16, 32, 12, 11, 13, 13, 14, 21, 13, 13, 13, 34, 44, 26, 40, 14, 13, 48];
+  const linhas = l.map(n => [n.loja, n.numero, n.marca, n.fornecedor, dt(n.emissao), n.quantidade, { reais: n.valor }, dt(n.cadastroEm), n.cadastroPor, quando(n.cadastroMarcadoEm), t(n.entrada), dt(n.entradaEm), t(n.titulos),
     abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).concat(faltaPedido(n) ? FALTA_PEDIDO : []).concat(corAberta(n) ? 'Cor diferente (' + n.conferencia.tabela.filter(l => l.x).map(l => l.r + ' ' + l.c + ': nota ' + l.n + ', entrada ' + l.e).join('; ') + ')' : []).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
   salvar(planilha(cab, linhas, larg), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Portal de Notas - ' + nome + ' - ' + iso(new Date()) + '.xlsx');
 }
