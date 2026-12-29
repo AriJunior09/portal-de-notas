@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EBCsiSu0Sep/i6P2JnExQ6X6Six3njOO3rBOtj9Yzik=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dYK3cQ9B9AuvfH8kSdZ9JsRKCAByVLtTi0IDhKxHGfs=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -173,6 +173,9 @@ dialog.lote{width:980px}.lote .campo{margin-bottom:12px}.caps{text-transform:upp
 .nt.certo .sit{color:#145a36}.nt.duvida .sit{color:#744800}.nt.errado .sit{color:#98201a}.nt .sit label{display:inline-flex;align-items:center;gap:8px;margin-left:10px;color:#17202e;cursor:pointer}
 @media(max-width:760px){.nt{grid-template-columns:minmax(0,1fr) auto 40px;padding-left:10px}.nt>.quem{grid-column:1/3}.nt .x{grid-column:3;grid-row:1}.nt .mk{grid-column:1/-1}}
 .lote .bts{position:sticky;bottom:0;background:#fff;margin:8px 0 -22px;padding:12px 0 18px;border-top:1px solid #e4e8ee}
+/* cores do status manual */
+.fst{padding-bottom:14px}.fst .lin{border:0}.fst .rot{display:block;font-size:13px;color:#4b586b;margin:6px 0}.prontas{display:grid;grid-template-columns:repeat(6,38px);gap:8px}.prontas button{width:38px;height:34px;border-radius:6px;font-weight:700;font-size:14px}.prontas .on{outline:2px solid #17202e;outline-offset:2px}
+.duas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px}.duas label{display:flex;align-items:center;gap:8px;cursor:pointer}.duas input{width:46px;height:34px;padding:2px;border:1px solid #8d99aa;border-radius:6px;background:#fff;cursor:pointer}.fst .fraca{color:#744800;font-size:13px;margin:10px 0 0}.lin+.fst,.fst+.lin{border-top:1px solid #e9edf2}
 /* cor e referência */
 .bola{position:absolute;left:100%;top:50%;margin-left:5px;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#e8720c;box-shadow:0 0 0 2px #fff}.bola::after{content:"";position:absolute;inset:-12px -8px}.bola:hover{background:#c45c05}
 dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px}.refs .bloco .sec{margin-top:10px;min-height:38px;color:#17202e}.refs{margin-bottom:20px}
@@ -471,7 +474,7 @@ function menuLista(botao, itens, conjunto, buscar, rodape) {
     const vis = itens.filter(i => !alvo || [i.nome, ...(i.apelidos || [])].some(x => normal(x).includes(alvo)));
     lista.replaceChildren(...vis.map(i => h('label', { class: 'item' },
       h('input', { type: 'checkbox', checked: conjunto.has(i.id), onchange(e) { e.target.checked ? conjunto.add(i.id) : conjunto.delete(i.id); E.limite = 200; desenhar(); } }),
-      i.cor && bolinha(i.cor), h('span', {}, i.nome), h('b', {}, i.qtd || ''))));
+      i.tipo === 'manual' ? h('span', {}, chipManual(i.id)) : [i.cor && bolinha(i.cor), h('span', {}, i.nome)], h('b', {}, i.qtd || ''))));
     if (!vis.length) lista.append(h('p', { class: 'vazio' }, 'Nada encontrado.'));
   };
   mostrar('');
@@ -520,7 +523,7 @@ function montar() {
             if (!!E.f.busca !== E.tudo) espera = setTimeout(async () => { try { await carregar(); desenhar(); } catch (x) { aviso(x.message, true); } }, 350);
           } })),
         h('div', { class: 'acoes' },
-          pode('admin', 'cadastro') && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar notas'),
+          altera() && h('button', { class: 'sec', onclick: janelaEnviar }, 'Enviar notas'),
           h('button', { class: 'pri', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => menuExportar(e.currentTarget) }, 'Exportar ▾'))),
       h('div', { class: 'caixa', onscroll: () => fecharMenu() }, h('table', {}, h('thead', {}, h('tr', {},
         col('loja', 'Loja'), col('numero', 'Nº da nota'), col('marca', 'Marca'), col('emissao', 'Emissão'), col('cadastro', 'Cadastro'),
@@ -606,7 +609,7 @@ const CHIPS = { ok: ['ok', '✓ Ok'], aguardando: ['wa', 'Aguardando'], erro: ['
 const chip = v => h('b', { class: 'c ' + (CHIPS[v] || ['wa'])[0] }, (CHIPS[v] || ['', v])[1]);
 
 function linha(n) {
-  const ab = abertas(n), cad = pode('admin', 'cadastro'), fin = pode('admin', 'financeiro');
+  const ab = abertas(n), cad = altera(), fin = pode('admin', 'financeiro');
   const td = (rot, ...c) => h('td', { 'data-rot': rot }, c);
   const foco = x => x + '-' + n.chave;
   const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? WINDOWS ? 'Opções do ' : 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, ...(tipo === 'xml' && WINDOWS && { 'aria-haspopup': 'true', 'aria-expanded': 'false' }), onclick: e => (tipo === 'xml' ? menuXml : abrir)(n, tipo, e.currentTarget) }, nome);
@@ -618,8 +621,8 @@ function linha(n) {
     td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
     td('Marca', cad && !n.marca ? h('button', { class: 'arq falta', 'data-foco': foco('mar'), title: 'Falta a marca. Clique para colocar', onclick: () => janelaMarca(n) }, '+ Marca') : cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: n.marca ? 'mar' : 'mut' }, n.marca || SEM_MARCA)),
     td('Emissão', dataBR(n.emissao)),
-    td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, altera(), foco('cad')), n.cadastroEm && h('time', { title: quemMarcou(n) }, dataBR(n.cadastroEm)))),
-    td('Entrada', h('div', { class: 'al' }, chip(n.entrada), corAberta(n) && h('button', { class: 'bola', 'data-foco': foco('cor'), title: 'Cor diferente entre a nota e a entrada. Clique para ver', 'aria-label': 'Cor diferente na nota ' + n.numero + '. Ver', onclick: () => janelaDetalhe(n, true) }), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
+    td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', { title: quemMarcou(n) }, dataBR(n.cadastroEm)))),
+    td('Entrada', h('div', { class: 'al' }, chip(n.entrada), (corAberta(n) || refAberta(n)) && h('button', { class: 'bola', 'data-foco': foco('cor'), title: (corAberta(n) ? 'Cor diferente entre a nota e a entrada' : 'Falta conferir por referência') + '. Clique para ver', 'aria-label': (corAberta(n) ? 'Cor diferente' : 'Falta conferir por referência') + ' na nota ' + n.numero + '. Ver', onclick: () => janelaDetalhe(n, true) }), n.entradaEm && h('time', {}, dataBR(n.entradaEm)))),
     td('Títulos', h('div', { class: 'al' }, chip(n.titulos), temM && (cad
       ? h('button', { class: 'M' + (n.complementar ? ' on' : ''), 'data-foco': foco('m'), 'aria-pressed': String(n.complementar), title: n.complementar ? 'Nota com parte complementar' : 'Marcar nota com parte complementar', 'aria-label': 'Parte complementar da nota ' + n.numero, onclick: () => compl && compl.resolvida ? aviso('Essa parte complementar já foi resolvida.') : janelaComplementar(n) }, 'M')
       : h('span', { class: 'M on', title: 'Nota com parte complementar' }, 'M')))),
@@ -627,7 +630,7 @@ function linha(n) {
       ? [h('div', { class: 'dvs' }, h('span', {}, h('b', { class: 'c ' + (ab[0].tipo === 'conferir_titulos' ? 'wa' : 'no'), title: ab[0].detalhe }, ab[0].texto), ab.length > 1 && h('b', { class: 'c no maisn', title: ab.slice(1).map(d => d.texto).join('; ') }, '+' + (ab.length - 1))), faltaPedido(n) && h('b', { class: 'c wa' }, FALTA_PEDIDO)),
         fin && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver')]
       : n.divergencias.length ? h('b', { class: 'c ok' }, '✓ Resolvida') : h('span', { class: 'mut' }, n.entrada === 'aguardando' ? '—' : 'Nenhuma'),
-      n.statusManual && h('b', { class: 'c in' }, nomeStatus(n.statusManual)))),
+      n.statusManual && chipManual(n.statusManual))),
     h('td', { 'data-rot': 'Obs', class: 'meio' }, !n.obs && !altera() ? h('span', { class: 'mut' }, '—') : h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
     h('td', { 'data-rot': 'Arquivos', class: 'arqs' }, n.temPdf && arq('pdf', 'PDF'), n.temXml && arq('xml', 'XML'), n.temPedido && arq('pedido', 'PEDIDO'),
       cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), faltaPedido(n) && falta('PEDIDO'),
@@ -709,6 +712,8 @@ function confirmar(titulo, texto, sim, nao) {
   });
 }
 const corAberta = n => !!(n.conferencia && n.conferencia.corDif && !n.conferencia.corVista);
+/** O portal não reconheceu as referências e ninguém conferiu ainda. */
+const refAberta = n => !!(n.conferencia && !n.conferencia.corDif && n.conferencia.refs === 'nao' && !n.conferencia.refVista);
 /** Referência e cor, lado a lado: o que veio na nota e o que a loja lançou. */
 function porReferencia(n) {
   const c = n.conferencia, tab = c && c.tabela && c.tabela.length ? c.tabela : null;
@@ -719,9 +724,10 @@ function porReferencia(n) {
     const nova = await gravar('corConferida', { chave: n.chave }); trocarNota(nova); caixa.replaceWith(porReferencia(nova)); aviso('Marcado como conferido.');
   }) }, 'Já conferi');
   const caixa = h('section', { class: 'refs' }, h('h3', {}, 'Por referência'),
-    corAberta(n) && h('div', { class: 'conf bloco duvida' }, 'A cor da entrada não bate com a nota', h('small', {}, 'A quantidade da referência está certa, mas a cor não. Confira com a loja.'), pode('admin', 'financeiro') && visto),
+    corAberta(n) && h('div', { class: 'conf bloco duvida' }, 'A cor da entrada não bate com a nota', h('small', {}, 'A quantidade da referência está certa, mas a cor não. Confira com a loja.'), altera() && visto),
     c.corDif && c.corVista && h('p', { class: 'dica' }, 'Diferença de cor conferida por ' + c.corVista.por + ', ' + quando(c.corVista.em) + '.'),
-    c.refs === 'nao' && h('div', { class: 'conf bloco lendo' }, 'Não conferida por referência', h('small', {}, c.refsDetalhe)),
+    refAberta(n) && h('div', { class: 'conf bloco duvida' }, 'Falta conferir por referência', h('small', {}, 'O portal não reconheceu todas as referências. Compare a nota com a entrada no USE.'), h('small', {}, c.refsDetalhe), altera() && visto),
+    c.refs === 'nao' && c.refVista && h('p', { class: 'dica' }, 'Referências conferidas por ' + c.refVista.por + ', ' + quando(c.refVista.em) + '.'),
     tab ? h('table', { class: 'cores' }, h('thead', {}, h('tr', {}, ['Referência', 'Cor', 'Na nota', 'Na entrada'].map((t, i) => h('th', { scope: 'col', class: i > 1 ? 'num' : '' }, t)))),
       h('tbody', {}, tab.map(l => h('tr', { class: l.x ? 'dif' : '' }, h('td', {}, l.r || 'Não achei na entrada'), h('td', {}, quebra(l.c) || '—', l.u && h('small', {}, 'No USE: ' + quebra(l.u))), h('td', { class: 'num' }, num(l.n)), h('td', { class: 'num' }, num(l.e))))),
       h('tfoot', {}, h('tr', {}, h('td', { colspan: '2' }, 'Total'), h('td', { class: 'num' }, soma('n')), h('td', { class: 'num' }, soma('e')))))
@@ -1276,7 +1282,8 @@ function janelaConferir(tela, busca) {
   const largar = () => { if (painelRobo && painelRobo.d === d) painelRobo = null; };
   d.addEventListener('close', () => { fechada = true; largar(); });
   const manual = () => h('button', { class: 'sec', onclick: () => { largar(); inicio(); } }, 'Anexar manual');
-  const nomes = pcs => pcs.map(p => p.nome).join(' e ');
+  const nomes = pcs => [...new Set(pcs.map(p => p.nome))].join(', ').replace(/, ([^,]*)$/, ' e $1');
+  const onde = pcs => pcs.length > 1 ? 'em ' + pcs.length + ' computadores' : 'no computador de ' + pcs[0].nome;
   const escolha = () => {
     const sinal = h('span', { class: 'sinal', role: 'status' }, 'Vendo se está ligado...');
     const mostrar = (cor, texto) => { sinal.className = 'sinal ' + cor; sinal.textContent = texto; };
@@ -1286,8 +1293,8 @@ function janelaConferir(tela, busca) {
     chamar('roboSituacao').then(s => {
       const prontos = s.pcs.filter(p => p.pronto);
       if (s.busca && (s.busca.estado === 'pedido' || s.busca.estado === 'buscando')) mostrar('certo', 'Buscando agora, pedido por ' + s.busca.por);
-      else if (prontos.length) mostrar('certo', 'Ligado no computador de ' + nomes(prontos));
-      else if (s.pcs.length) mostrar('duvida', 'Aberto no computador de ' + nomes(s.pcs) + ', falta entrar no USE');
+      else if (prontos.length) mostrar('certo', 'Ligado ' + onde(prontos));
+      else if (s.pcs.length) mostrar('duvida', 'Aberto ' + onde(s.pcs) + ', falta entrar no USE');
       else mostrar('duvida', 'Desligado em todos os computadores');
     }).catch(() => mostrar('duvida', 'Não consegui ver se está ligado'));
   };
@@ -1301,12 +1308,12 @@ function janelaConferir(tela, busca) {
       if (e.codigo !== 'SEM_ROBO') return semRobo(e.message, e.codigo === 'ACAO' ? 'O script do Google está numa versão antiga. Cole o Codigo.gs novo no Apps Script e publique uma Nova versão.' : 'O pedido ao servidor falhou. Tente de novo.');
       let pcs = []; try { pcs = (await chamar('roboSituacao')).pcs; } catch (e2) { /* fica a explicação geral */ }
       const semUse = pcs.filter(p => !p.pronto);
-      if (semUse.length) semRobo('O robô está aberto no computador de ' + nomes(semUse) + ', mas falta entrar no USE lá.', 'Nesse computador, abra o Baixar NF-e, vá em Conferir entradas, clique em "Entrar no USE" e faça o login na janela que abrir.');
+      if (semUse.length) semRobo('O robô está aberto no computador de ' + nomes(semUse) + ', mas falta entrar no USE lá.', (semUse.length > 1 ? 'Em qualquer um deles' : 'Nesse computador') + ', abra o Baixar NF-e, vá em Conferir entradas, clique em "Entrar no USE" e faça o login na janela que abrir.');
       else semRobo(e.message);
     }
   };
   const semRobo = (texto, dica) => corpo.replaceChildren(h('div', { class: 'conf bloco duvida' }, texto,
-    h('small', {}, dica || 'Para ligar: abra o Baixar NF-e, vá em Conferir entradas e marque "Atender pedidos do portal".')),
+    h('small', {}, dica || 'Para ligar: abra o Baixar NF-e em qualquer computador, vá em Conferir entradas e marque "Atender pedidos do portal".')),
     botoes(h('button', { class: 'sec', onclick: robo }, 'Tentar de novo'), manual()));
   /** Enquanto o robô não pega o pedido, a janela espera. Quando ele começa, ela fecha e o andamento fica no botão. */
   const andamento = b => {
@@ -1319,7 +1326,7 @@ function janelaConferir(tela, busca) {
   const pronto = b => {
     const total = b.grupos.reduce((s, g) => s + g.qtd, 0);
     const cor = { vencido: 'errado', vencendo: 'duvida', sem: 'lendo' };
-    corpo.replaceChildren(...(total ? b.grupos.map(g => h('div', { class: 'conf bloco ' + (cor[g.tipo] || 'certo') }, (g.tipo ? '' : '✓ ') + g.qtd + ' · ' + g.texto,
+    corpo.replaceChildren(...(total ? b.grupos.map(g => h('div', { class: 'conf bloco ' + (cor[g.tipo] || 'certo') }, (g.tipo ? '' : '✓ ') + g.qtd + ' · ' + g.texto, /cor diferente|sem conferir por refer/i.test(g.texto) && h('small', {}, 'Clique na bolinha laranja ao lado do Ok da Entrada.'),
       g.notas.length ? h('ul', {}, g.notas.map(n => h('li', {}, h('b', {}, n[0]), ' · Loja ' + n[1] + ' · ' + n[2]))) : null))
       : [h('div', { class: 'conf bloco certo' }, '✓ Não falta conferir nenhuma nota.')]),
     botoes(manual(), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto')));
@@ -1345,7 +1352,7 @@ function janelaConferir(tela, busca) {
       bloco('errado', r.divergentes.length + ' com divergência', r.divergentes, 'Clique em Resolver na tabela para ver a diferença.'),
       bloco('duvida', (r.corDiferente || []).length + ' com cor diferente', r.corDiferente || [], 'A quantidade está certa, mas a cor não. Clique na bolinha laranja ao lado do Ok da Entrada.'),
       bloco('duvida', r.faltamTitulos.length + ' sem títulos confirmados', r.faltamTitulos, 'A entrada está conferida. Gere o relatório individual de cada uma para conferir os títulos.'),
-      bloco('lendo', r.semReferencia.length + ' sem conferência por referência', r.semReferencia, 'Loja, total e valor foram conferidos, mas não reconheci todas as referências. Clique no número da nota para ver.'),
+      bloco('duvida', r.semReferencia.length + ' sem conferir por referência', r.semReferencia, 'Loja, total e valor foram conferidos, mas não reconheci todas as referências. Clique na bolinha laranja ao lado do Ok da Entrada.'),
       bloco('duvida', r.duvidas.length + ' em dúvida', r.duvidas, 'Mais de uma nota parecida no portal. Confira na mão.'),
       bloco('lendo', r.foraDoPortal.length + ' fora do portal', r.foraDoPortal, 'Têm entrada no USE, mas o XML ainda não foi enviado para o portal.'),
       botoes(h('button', { class: 'sec', onclick: inicio }, 'Conferir outro'), h('button', { class: 'pri', onclick: () => d.close() }, 'Pronto'))].filter(Boolean));
@@ -1539,19 +1546,57 @@ function janelaEnviar() {
 }
 
 /* ---------- ajustes ---------- */
-const CORES = [['Vermelho', '#b3261e'], ['Amarelo', '#b87400'], ['Azul', '#1d5fc4'], ['Roxo', '#7a3fb0'], ['Verde', '#17693f'], ['Cinza', '#66758a']];
-function formStatus(s, pronto) {
-  const nome = h('input', { maxlength: '40', required: true, value: s ? s.nome : '', placeholder: 'Nome do status', 'aria-label': 'Nome do status' });
-  const cor = h('select', { 'aria-label': 'Cor' }, CORES.map(([n, c]) => h('option', { value: c, selected: s && s.cor === c }, n)));
+/** Letra e fundo claro de cada cor, iguais aos das outras etiquetas da tabela. */
+const CLARAS = { '#b3261e': ['#98201a', '#fbdcd9'], '#b87400': ['#744800', '#fdecc4'], '#1d5fc4': ['#174a99', '#dfeafc'], '#7a3fb0': ['#5f2d8f', '#eee2fa'], '#17693f': ['#145a36', '#dcf2e5'], '#66758a': ['#3f4b5c', '#e4e8ee'] };
+/** Status criado antes de existir letra e fundo usa o par da cor que foi escolhida no cadastro. */
+const coresDe = s => s.letra && s.fundo ? [s.letra, s.fundo] : CLARAS[s.cor] || CLARAS['#1d5fc4'];
+const pintar = (el, [letra, fundo]) => { el.style.color = letra; el.style.background = fundo; return el; };
+const chipManual = id => pintar(h('b', { class: 'c' }, nomeStatus(id)), coresDe(E.status.find(s => s.id === id) || {}));
+/** Contraste entre duas cores (WCAG): abaixo de 4,5 a letra fica difícil de ler. */
+function contraste(a, b) {
+  const luz = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const x = luz(a), y = luz(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+/** Status manual: cor da letra e cor do fundo, com cores prontas e a etiqueta como vai aparecer na tabela. */
+function formStatusManual(s, pronto) {
+  const [l0, f0] = coresDe(s || {});
+  const nome = h('input', { maxlength: '40', required: true, value: s ? s.nome : '', placeholder: 'Nome do status', 'aria-label': 'Nome do status', oninput: () => ver() });
+  const letra = h('input', { type: 'color', value: l0, oninput: () => ver() }), fundo = h('input', { type: 'color', value: f0, oninput: () => ver() });
+  const pares = CORES.map(([n, c]) => [n + ' claro', ...CLARAS[c]]).concat(CORES.map(([n, c]) => [n + ' forte', ...(n === 'Amarelo' ? ['#3d2600', '#ffc93c'] : ['#ffffff', c])]));
+  const prontas = pares.map(([n, l, f]) => pintar(h('button', { type: 'button', title: n, 'aria-label': n, onclick() { letra.value = l; fundo.value = f; ver(); } }, 'Aa'), [l, f]));
+  const etiqueta = h('b', { class: 'c' }), fraca = h('p', { class: 'fraca' }, 'A letra está difícil de ler nesse fundo. Escolha cores mais diferentes uma da outra.');
+  const ver = () => {
+    etiqueta.textContent = nome.value.trim() || 'Nome do status'; pintar(etiqueta, [letra.value, fundo.value]);
+    fraca.hidden = contraste(letra.value, fundo.value) >= 4.5;
+    pares.forEach(([, l, f], i) => { const on = l === letra.value && f === fundo.value; prontas[i].className = on ? 'on' : ''; prontas[i].setAttribute('aria-pressed', String(on)); });
+  };
   const b = h('button', { class: 'pri' }, s ? 'Salvar' : 'Adicionar');
-  return h('form', { class: 'lin', onsubmit(e) {
+  ver();
+  return h('form', { class: 'fst', onsubmit(e) {
     e.preventDefault();
     ocupar(b, '...', async () => {
-      const r = await gravar(s ? 'editarStatus' : 'criarStatus', { id: s && s.id, nome: nome.value, cor: cor.value });
+      const r = await gravar(s ? 'editarStatus' : 'criarStatus', { id: s && s.id, nome: nome.value, cor: letra.value, letra: letra.value, fundo: fundo.value });
       const i = E.status.findIndex(x => x.id === r.id); if (i >= 0) E.status[i] = r; else E.status.push(r);
       desenhar(); pronto();
     });
-  } }, nome, cor, b, s && h('button', { type: 'button', class: 'sec', onclick: pronto }, 'Cancelar'));
+  } }, h('div', { class: 'lin' }, nome, b, s && h('button', { type: 'button', class: 'sec', onclick: pronto }, 'Cancelar')),
+    h('span', { class: 'rot' }, 'Cores prontas'), h('div', { class: 'prontas' }, prontas),
+    h('div', { class: 'duas' }, h('label', {}, letra, 'Cor da letra'), h('label', {}, fundo, 'Cor do fundo'), h('span', {}, 'Vai aparecer assim: ', etiqueta)), fraca);
+}
+const CORES = [['Vermelho', '#b3261e'], ['Amarelo', '#b87400'], ['Azul', '#1d5fc4'], ['Roxo', '#7a3fb0'], ['Verde', '#17693f'], ['Cinza', '#66758a']];
+/** Status automático: só o nome e a cor da bolinha do filtro. */
+function formStatus(s, pronto) {
+  const nome = h('input', { maxlength: '40', required: true, value: s.nome, placeholder: 'Nome do status', 'aria-label': 'Nome do status' });
+  const cor = h('select', { 'aria-label': 'Cor' }, CORES.map(([n, c]) => h('option', { value: c, selected: s.cor === c }, n)));
+  const b = h('button', { class: 'pri' }, 'Salvar');
+  return h('form', { class: 'lin', onsubmit(e) {
+    e.preventDefault();
+    ocupar(b, '...', async () => {
+      const r = await gravar('editarStatus', { id: s.id, nome: nome.value, cor: cor.value });
+      const i = E.status.findIndex(x => x.id === r.id); if (i >= 0) E.status[i] = r;
+      desenhar(); pronto();
+    });
+  } }, nome, cor, b, h('button', { type: 'button', class: 'sec', onclick: pronto }, 'Cancelar'));
 }
 function janelaStatus() {
   const corpo = h('div', {});
@@ -1566,10 +1611,10 @@ function janelaStatus() {
       d.classList.add('estreita');
     }
   };
-  const lin = s => { const l = h('div', { class: 'lin' }, bolinha(s.cor), h('span', { class: 'cresce' }, s.nome),
-    h('button', { class: 'link', 'aria-label': 'Editar ' + s.nome, onclick: () => l.replaceWith(formStatus(s, mostrar)) }, 'Editar'),
+  const lin = s => { const l = h('div', { class: 'lin' }, s.tipo === 'manual' ? h('span', { class: 'cresce' }, chipManual(s.id)) : [bolinha(s.cor), h('span', { class: 'cresce' }, s.nome)],
+    h('button', { class: 'link', 'aria-label': 'Editar ' + s.nome, onclick: () => l.replaceWith((s.tipo === 'manual' ? formStatusManual : formStatus)(s, mostrar)) }, 'Editar'),
     s.tipo === 'manual' ? h('button', { class: 'link perigo', 'aria-label': 'Excluir ' + s.nome, async onclick() { if (await confirmar('Excluir status?', '"' + s.nome + '" deixa de existir.', 'Excluir')) excluir(s); } }, 'Excluir') : h('span', { class: 'fixo' }, 'Fixo')); return l; };
-  const mostrar = () => corpo.replaceChildren(formStatus(null, mostrar),
+  const mostrar = () => corpo.replaceChildren(formStatusManual(null, mostrar),
     h('h3', {}, 'Automáticos (o painel marca sozinho)'), ...E.status.filter(s => s.tipo !== 'manual').map(lin),
     h('h3', {}, 'Manuais (o financeiro escolhe)'), ...E.status.filter(s => s.tipo === 'manual').map(lin));
   mostrar(); janela('Cadastro de status', corpo);
@@ -1646,7 +1691,7 @@ function exportar(nome, l) {
   const cab = ['Loja', 'Nº da nota', 'Marca', 'Fornecedor', 'Emissão', 'Quantidade', 'Valor total', 'Cadastro em', 'Cadastro por', 'Cadastro marcado em', 'Entrada', 'Entrada em', 'Títulos', 'Divergências abertas', 'Divergências resolvidas', 'Situação', 'Observação', 'Enviada por', 'Enviada em', 'Chave de acesso'];
   const larg = [7, 12, 16, 32, 12, 11, 13, 13, 14, 21, 13, 13, 13, 34, 44, 26, 40, 14, 13, 48];
   const linhas = l.map(n => [n.loja, n.numero, n.marca, n.fornecedor, dt(n.emissao), n.quantidade, { reais: n.valor }, dt(n.cadastroEm), n.cadastroPor, quando(n.cadastroMarcadoEm), t(n.entrada), dt(n.entradaEm), t(n.titulos),
-    abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).concat(faltaPedido(n) ? FALTA_PEDIDO : []).concat(corAberta(n) ? 'Cor diferente (' + n.conferencia.tabela.filter(l => l.x).map(l => l.r + ' ' + l.c + ': nota ' + l.n + ', entrada ' + l.e).join('; ') + ')' : []).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
+    abertas(n).map(d => d.texto + (d.detalhe ? ' (' + d.detalhe + ')' : '')).concat(faltaPedido(n) ? FALTA_PEDIDO : []).concat(corAberta(n) ? 'Cor diferente (' + n.conferencia.tabela.filter(l => l.x).map(l => l.r + ' ' + l.c + ': nota ' + l.n + ', entrada ' + l.e).join('; ') + ')' : []).concat(refAberta(n) ? 'Falta conferir por referência' : []).join('; '), n.divergencias.filter(d => d.resolvida).map(d => d.texto + ': ' + d.resolvida.texto + ' (' + d.resolvida.por + ', ' + dataBR(d.resolvida.em) + ')').join('; '), n.status.map(nomeStatus).join(', '), n.obs, n.enviadaPor, dt(n.enviadaEm), n.chave]);
   salvar(planilha(cab, linhas, larg), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Portal de Notas - ' + nome + ' - ' + iso(new Date()) + '.xlsx');
 }
 /** Monta um .xlsx simples, sem depender de nada de fora. */
