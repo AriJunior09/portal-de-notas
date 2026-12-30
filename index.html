@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ltO3NfKUUycmZiAMsnYeJvgW7Z73hpAEQk5SlodCXkM=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fHhgDH9L2tmxQl7J9WTHydXWTeTDjnbpvmpQS9Mddrc=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -206,22 +206,22 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
   #corpo td::before{content:attr(data-rot);display:block;font-size:12px;color:#4b586b;margin-bottom:4px}.meio{text-align:left}.bobs{padding:0}
   #corpo td:first-child{padding-left:0}.dv{flex-wrap:wrap}.res{margin-left:0;min-height:42px}.nada{display:block!important}#corpo .nada td::before{display:none}.al{height:auto;flex-direction:column;align-items:flex-start;gap:3px}.al time,.al .M{position:static;transform:none;visibility:visible}.al .M{padding:4px 12px 4px 0;min-height:30px}.arq{padding:11px 13px}.tres{width:44px;height:42px}.lin{flex-wrap:wrap}.datas{flex-direction:column}.atalhos{border:0;border-bottom:1px solid #e4e8ee}
   /* cartão da nota: faixa no topo (loja, número, marca e emissão), três quadros (Cadastro, Entrada, Títulos), divergência e arquivos */
-  #corpo tr:not(.nada){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:22px 18px;column-gap:7px;padding:0 12px 7px;overflow:hidden;background:linear-gradient(#e6eefa 0 40px,#fff 40px)}#corpo tr.bad{background:linear-gradient(#fbdedb 0 40px,#fff6f5 40px)!important}
+  #corpo tr:not(.nada){display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:35px;column-gap:6px;padding:0 12px 7px;overflow:hidden;background:linear-gradient(#e6eefa 0 35px,#fff 35px)}#corpo tr.bad{background:linear-gradient(#fbdedb 0 35px,#fff6f5 35px)!important}
   #corpo td:nth-child(-n+4)::before{display:none}
-  #corpo td[data-rot="Loja"]{grid-area:1/1/3/4;align-self:center}td[data-rot="Loja"] b{display:inline-block;background:#14233c;color:#fff;border-radius:5px;padding:3px 8px;font-size:12.5px;line-height:17px;white-space:nowrap}
-  #corpo td[data-rot="Nº da nota"]{grid-area:1/4/3/8;align-self:center}#corpo td[data-rot="Marca"]{grid-area:1/8/2/-1;align-self:end}#corpo td[data-rot="Emissão"]{grid-area:2/8/3/-1;font-size:11.5px;line-height:14px;color:#4b586b;white-space:nowrap}#corpo td[data-rot="Emissão"]::before{content:"Emissão ";display:inline;font-size:inherit}
-  .nf,.mar{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.nf{font-size:17px;line-height:40px;padding:0}.mar{font-size:14px;line-height:18px;padding:0}td[data-rot="Marca"] .arq{position:relative;padding:0 8px;line-height:16px}td[data-rot="Marca"] .arq::after{content:"";position:absolute;inset:-4px -14px -18px}
-  #corpo td[data-rot="Cadastro"],#corpo td[data-rot="Entrada"],#corpo td[data-rot="Títulos"]{grid-column:span 4;margin-top:7px;padding:3px 2px 4px;border:1px solid #dfe6ef;border-radius:7px;background:#f7f9fc!important;text-align:center}#corpo td:nth-child(n+5):nth-child(-n+7)::before{font-size:11.5px;line-height:14px;margin-bottom:2px}
+  #corpo td[data-rot="Loja"]{grid-area:1/1/2/5;align-self:center}td[data-rot="Loja"] b{display:inline-block;background:#14233c;color:#fff;border-radius:5px;padding:3px 6px;font-size:12.5px;line-height:17px;white-space:nowrap}
+  #corpo td[data-rot="Nº da nota"]{grid-area:1/5/2/11;align-self:center}#corpo td[data-rot="Marca"]{grid-area:1/11/2/20;align-self:center}#corpo td[data-rot="Emissão"]{grid-area:1/20/2/-1;align-self:center;text-align:right;font-size:11.5px;line-height:13px;color:#4b586b;white-space:nowrap}#corpo td[data-rot="Emissão"]::before{display:block;font-size:10.5px;line-height:12px;margin:0}
+  .nf,.mar{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.nf{font-size:16px;line-height:35px;padding:0}.nf.longo{font-size:14px;overflow:visible}.mar{font-size:14px;line-height:18px;padding:0}td[data-rot="Marca"] .arq{position:relative;padding:0 8px;line-height:16px}td[data-rot="Marca"] .arq::after{content:"";position:absolute;inset:-4px -14px -18px}
+  #corpo td[data-rot="Cadastro"],#corpo td[data-rot="Entrada"],#corpo td[data-rot="Títulos"]{grid-column:span 8;margin-top:7px;padding:3px 2px 4px;border:1px solid #dfe6ef;border-radius:7px;background:#f7f9fc!important;text-align:center}#corpo td:nth-child(n+5):nth-child(-n+7)::before{font-size:11.5px;line-height:14px;margin-bottom:2px}
   .al{align-items:center;width:100%;gap:1px}.al .c{font-size:12.5px;line-height:16px;padding:2px 7px;white-space:nowrap}.al time{font-size:11.5px}.al .M{font-size:12.5px;line-height:13px;padding:0 14px;min-height:0}.al .bx{width:20px;height:20px}
   .bcad,.al .M{position:relative;left:auto;top:auto}.bcad::after{content:"";position:absolute;inset:-18px -26px}button.M::after{content:"";position:absolute;inset:-3px -20px -9px}.bola{top:10px;left:50%;margin:0 0 0 27px}
   #corpo td[data-rot="Divergência"]{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:34px;padding:3px 0}#corpo td[data-rot="Divergência"]::before,#corpo td[data-rot="Obs"]::before{margin:0}.dv{flex:1;gap:5px 8px}.dv .esc{padding:7px 0}.dv .c{padding:2px 8px}.res{margin-left:auto;min-height:34px}
-  #corpo td[data-rot="Obs"],#corpo td[data-rot="Arquivos"]{display:flex;align-items:center;border-top:1px solid #e4e9f0;padding-top:6px}#corpo td[data-rot="Obs"]{grid-column:1/5;gap:8px;margin-right:-7px}#corpo td[data-rot="Arquivos"]{grid-column:5/-1;justify-content:flex-end;gap:5px;margin-left:-14px}#corpo td[data-rot="Arquivos"]::before{display:none}
+  #corpo td[data-rot="Obs"],#corpo td[data-rot="Arquivos"]{display:flex;align-items:center;border-top:1px solid #e4e9f0;padding-top:6px}#corpo td[data-rot="Obs"]{grid-column:1/9;gap:8px;margin-right:-7px}#corpo td[data-rot="Arquivos"]{grid-column:9/-1;justify-content:flex-end;gap:5px;margin-left:-14px}#corpo td[data-rot="Arquivos"]::before{display:none}
   .arqs .arq{margin:0;padding:0 10px;height:34px;white-space:nowrap}.arqs .tres{width:30px;height:34px;margin-right:-6px}
   dl .comp{grid-column:1/-1}dl dd.comp{margin-bottom:6px}
   .lado{gap:8px 7px}.lado .cx{padding:8px 10px;flex-direction:column;align-items:flex-start;justify-content:center}
   .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
 }
-@media(max-width:360px){.al .c{font-size:12px;padding:2px 5px}.arqs .arq{padding:0 6px;font-size:12px}.nf{font-size:15px}}
+@media(max-width:360px){.al .c{font-size:12px;padding:2px 5px}.arqs .arq{padding:0 6px;font-size:12px}#corpo tr:not(.nada){column-gap:4px;padding:0 9px 7px}td[data-rot="Loja"] b{font-size:11.5px;padding:3px 4px}.nf{font-size:14px}.nf.longo{font-size:12px}.mar{font-size:13px}#corpo td[data-rot="Emissão"]{font-size:11px}}
 @media print{header .usu,.filtros,.pe-tabela button{display:none}}
 /* PDF aberto no portal */
 dialog.leitor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:none;box-shadow:none;color:#e8eaed;overflow:hidden}
@@ -636,7 +636,7 @@ function linha(n) {
   const temM = n.complementar || cad, vazio = n.entrada === 'aguardando' ? '—' : 'Nenhuma';
   return h('tr', { class: ab.some(d => COR_ERRO.includes(d.tipo)) ? 'bad' : '', onclick(e) { if (matchMedia('(hover: none)').matches && !e.target.closest('button')) e.currentTarget.classList.toggle('hv'); } },
     td('Loja', h('b', {}, 'Loja ' + n.loja)),
-    td('Nº da nota', h('button', { class: 'nf', 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
+    td('Nº da nota', h('button', { class: 'nf' + (n.numero.length > 7 ? ' longo' : ''), 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
     td('Marca', cad && !n.marca ? h('button', { class: 'arq falta', 'data-foco': foco('mar'), title: 'Falta a marca. Clique para colocar', onclick: () => janelaMarca(n) }, '+ Marca') : cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: n.marca ? 'mar' : 'mut' }, n.marca || SEM_MARCA)),
     td('Emissão', dataBR(n.emissao)),
     td('Cadastro', h('div', { class: 'al' }, celulaCadastro(n, cad, foco('cad')), n.cadastroEm && h('time', { title: quemMarcou(n) }, dataBR(n.cadastroEm)))),
