@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YGmvBcI34aBytpgkpgv592zuFAZep2tMcmG2mFhGMzA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DgztKRGhl7uDUmM4SF7OAXkfnMDFp5WpMm6TLQFM1AA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -110,6 +110,7 @@ th:first-child,td:first-child{padding-left:14px}
 .cal .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .dias span{font-size:13px;color:#4b586b;padding:4px 0}.cal .dias button{height:42px;border-radius:8px;border:1px solid transparent;font-variant-numeric:tabular-nums}
 .cal button:not(:disabled):hover{background:#e6eefb}.cal .dias button:disabled{color:#8d99aa}.cal .dias .hoje{border-color:#1d5fc4;color:#1d5fc4;font-weight:700}.cal .dias .marcado,.cal .dias .marcado:hover{background:#1d5fc4!important;color:#fff;font-weight:700}
 dialog{border:0;border-radius:10px;padding:0;width:560px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);box-shadow:0 18px 50px rgba(20,35,60,.4);color:inherit}
+.aqui{display:inline-block;width:7px;height:7px;margin:0 -11px 0 4px;border-radius:50%;background:#22c32e;vertical-align:2px}.aqui[hidden]{display:none}
 dialog.estreita{width:430px}dialog::backdrop{background:rgba(20,35,60,.42)}
 .topo{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 12px 14px 24px;border-bottom:1px solid #e4e8ee;z-index:1}.topo h2{margin:0;font-size:18px}
 .x{width:40px;height:40px;border-radius:6px;font-weight:700}.x:hover{background:rgba(20,35,60,.08)}
@@ -308,7 +309,8 @@ const guarda = {
 
 /* ---------- servidor ---------- */
 class Falha extends Error { constructor(r) { super(r.erro); this.codigo = r.codigo; this.extra = r.extra || {}; } }
-async function chamar(acao, dados) {
+/** quieto: chamada automática, que não tira a pessoa da tela se a sessão acabou. */
+async function chamar(acao, dados, quieto) {
   const corte = new AbortController();
   const relogio = setTimeout(() => corte.abort(), 90000);
   let r;
@@ -319,7 +321,7 @@ async function chamar(acao, dados) {
     throw new Falha({ codigo: 'REDE', erro: 'Não consegui falar com o servidor. Confira a internet e tente de novo.' });
   } finally { clearTimeout(relogio); }
   if (r.ok) return r.dados;
-  if (r.codigo === 'SESSAO' && E.token) { encerrar(); aviso(r.erro, true); }
+  if (r.codigo === 'SESSAO' && E.token && !quieto) { encerrar(); aviso(r.erro, true); }
   throw new Falha(r);
 }
 /** Gravações saem em ordem, uma de cada vez. */
@@ -401,7 +403,16 @@ async function iniciar() {
   await carregar();
   montar(); desenhar();
   if (altera()) retomarRobo();
+  clearInterval(relogioAqui); relogioAqui = setInterval(estouAqui, 60000); estouAqui();
 }
+/** Avisa o servidor que o portal está aberto: é o que acende a bolinha verde na janela Usuários. */
+let relogioAqui = 0;
+function estouAqui() {
+  if (!E.token || !E.eu) return clearInterval(relogioAqui);
+  chamar('estouAqui', {}, true).catch(() => { /* sem internet por um momento: avisa na próxima volta */ });
+}
+// No celular o relógio para com a tela apagada: ao voltar para o portal, avisa na hora.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && E.token && E.eu) estouAqui(); });
 let pedidoAtual = 0;
 async function carregar() {
   const meu = ++pedidoAtual;
@@ -1665,19 +1676,28 @@ function mostrarSenha(r) {
 }
 async function janelaUsuarios() {
   const corpo = h('div', {}, 'Carregando...'); janela('Usuários', corpo);
+  let bolinhas = {};
+  const acender = lista => lista.forEach(u => { if (bolinhas[u.usuario]) bolinhas[u.usuario].hidden = !u.online; });
+  // Com a janela aberta, só as bolinhas se atualizam: o que está sendo digitado fica.
+  const relogio = setInterval(async () => {
+    if (!corpo.isConnected) return clearInterval(relogio);
+    try { acender(await chamar('listarUsuarios', {}, true)); } catch (e) { /* tenta na próxima volta */ }
+  }, 20000);
   const mostrar = async () => {
     let lista; try { lista = await chamar('listarUsuarios'); } catch (e) { corpo.textContent = e.message; return; }
     const nome = h('input', { placeholder: 'Nome', 'aria-label': 'Nome', required: true, maxlength: '60' }), usu = h('input', { placeholder: 'usuário', 'aria-label': 'Usuário', required: true, maxlength: '30', autocapitalize: 'none' });
     const per = h('select', { 'aria-label': 'Tipo de acesso' }, PERFIS.map(([v, t]) => h('option', { value: v }, t))), b = h('button', { class: 'pri' }, 'Criar');
+    bolinhas = {};
     corpo.replaceChildren(h('form', { class: 'lin', onsubmit(e) { e.preventDefault(); ocupar(b, '...', async () => { const r = await gravar('criarUsuario', { usuario: usu.value, nome: nome.value, perfil: per.value }); await mostrar(); mostrarSenha(r); }); } }, nome, usu, per, b),
       h('p', { class: 'dica' }, 'Consulta: vê todas as notas, abre e baixa os arquivos, mas não altera nada.'),
       ...lista.map(u => {
         const muda = async d => { try { await gravar('editarUsuario', { usuario: u.usuario, ...d }); aviso('Usuário salvo.'); } catch (e) { aviso(e.message, true); } mostrar(); };
-        return h('div', { class: 'lin' + (u.ativo ? '' : ' off') }, h('span', { class: 'cresce' }, h('b', {}, u.nome), h('small', {}, u.usuario + (u.ativo ? '' : ' · desativado') + (u.senhaProvisoria ? ' · senha provisória' : '') + (u.bloqueado ? ' · bloqueado' : ''))),
+        return h('div', { class: 'lin' + (u.ativo ? '' : ' off') }, h('span', { class: 'cresce' }, h('b', {}, u.nome, bolinhas[u.usuario] = h('i', { class: 'aqui', role: 'img', 'aria-label': 'Com o portal aberto agora', title: 'Com o portal aberto agora' })), h('small', {}, u.usuario + (u.ativo ? '' : ' · desativado') + (u.senhaProvisoria ? ' · senha provisória' : '') + (u.bloqueado ? ' · bloqueado' : ''))),
           h('select', { 'aria-label': 'Acesso de ' + u.nome, onchange: e => muda({ perfil: e.target.value }) }, PERFIS.map(([v, t]) => h('option', { value: v, selected: v === u.perfil }, t))),
           h('button', { class: 'link', async onclick() { if (await confirmar('Gerar senha nova?', u.nome + ' vai precisar entrar de novo.', 'Gerar')) { try { const r = await gravar('redefinirSenha', { usuario: u.usuario }); if (u.usuario === E.eu.usuario) encerrar(); else mostrar(); mostrarSenha(r); } catch (e) { aviso(e.message, true); } } } }, 'Nova senha'),
           h('button', { class: 'link' + (u.ativo ? ' perigo' : ''), async onclick() { if (!u.ativo || await confirmar('Desativar ' + u.nome + '?', 'O acesso acaba na hora. O histórico continua.', 'Desativar')) muda({ ativo: !u.ativo }); } }, u.ativo ? 'Desativar' : 'Ativar'));
       }));
+    acender(lista);
   };
   mostrar();
 }
