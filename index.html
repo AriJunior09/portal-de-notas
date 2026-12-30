@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fHhgDH9L2tmxQl7J9WTHydXWTeTDjnbpvmpQS9Mddrc=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YGmvBcI34aBytpgkpgv592zuFAZep2tMcmG2mFhGMzA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -222,6 +222,8 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
   .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
 }
 @media(max-width:360px){.al .c{font-size:12px;padding:2px 5px}.arqs .arq{padding:0 6px;font-size:12px}#corpo tr:not(.nada){column-gap:4px;padding:0 9px 7px}td[data-rot="Loja"] b{font-size:11.5px;padding:3px 4px}.nf{font-size:14px}.nf.longo{font-size:12px}.mar{font-size:13px}#corpo td[data-rot="Emissão"]{font-size:11px}}
+/* celular: o topo azul fica parado quando a tela rola */
+@media screen and (max-width:760px),screen and (max-height:479px) and (pointer:coarse){#app>.painel :is(button,input,a){scroll-margin-top:72px}header{position:sticky;top:0;z-index:25}.menu.preso{position:fixed;overflow-y:auto;overscroll-behavior:contain}}
 @media print{header .usu,.filtros,.pe-tabela button{display:none}}
 /* PDF aberto no portal */
 dialog.leitor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:none;box-shadow:none;color:#e8eaed;overflow:hidden}
@@ -469,7 +471,9 @@ function abrirMenu(botao, painel) {
   if (menuAberto) { const mesmo = menuAberto.botao === botao; fecharMenu(); if (mesmo) return; }
   painel.classList.add('menu'); document.body.append(painel);
   const r = botao.getBoundingClientRect(), larg = painel.offsetWidth;
-  painel.style.top = r.bottom + scrollY + 6 + 'px';
+  const topo = botao.closest('header'), preso = !!topo && getComputedStyle(topo).position === 'sticky'; // topo parado: o menu dele também fica parado
+  painel.classList.toggle('preso', preso); if (preso) painel.style.maxHeight = innerHeight - topo.offsetHeight - 12 + 'px';
+  painel.style.top = (preso ? topo.offsetHeight + 4 : r.bottom + scrollY + 6) + 'px';
   painel.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - larg - 8)) + 'px';
   botao.setAttribute('aria-expanded', 'true'); menuAberto = { painel, botao };
   const alvo = painel.querySelector('input,button'); if (alvo) alvo.focus({ preventScroll: true });
