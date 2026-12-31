@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DgztKRGhl7uDUmM4SF7OAXkfnMDFp5WpMm6TLQFM1AA=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RdOGbIVsoW23tSRAzC2DobRRISUkkmrp/UKmkRiRRvk=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -105,6 +105,12 @@ th:first-child,td:first-child{padding-left:14px}
 .pe-tabela{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px;color:#4b586b;font-size:14px}
 .arq.falta{border-style:dashed;border-color:#b87400;color:#744800;background:#fffaf0}.tres{width:28px;height:34px;border-radius:5px;font-size:20px;font-weight:700;line-height:1;color:#4b586b;vertical-align:middle}.tres:hover{background:rgba(20,35,60,.1)}
 .op.perigo{color:#a3130c}
+/* clipe: anexos da nota */
+.clipe{position:relative;display:inline-grid;place-items:center;width:32px;height:34px;border-radius:17px;color:#66758a;vertical-align:middle}.clipe:hover{background:rgba(20,35,60,.1)}.clipe .ico{width:22px;height:22px}
+.clipe.tem{color:#1d5fc4;background:#e3edfc}.clipe.tem:hover{background:#cfe0fa}.clipe b{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#1d5fc4;color:#fff;font-size:11.5px;line-height:17px;text-align:center;box-shadow:0 0 0 2px #fff}
+.fl img{width:64px;height:48px;object-fit:cover;border-radius:5px;border:1px solid #d5dbe4;flex:none}
+.pfx{display:none}
+@media(min-width:761px) and (max-width:1340px){#corpo td,.caixa th{padding-left:5px;padding-right:5px}.arqs .arq{margin-right:2px;padding:7px 6px}}
 /* janelas */
 .cal{margin:4px 0 14px}.cal .mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal .vai{width:44px;height:44px;border-radius:8px;font-size:26px;line-height:1;color:#1d5fc4}
 .cal .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .dias span{font-size:13px;color:#4b586b;padding:4px 0}.cal .dias button{height:42px;border-radius:8px;border:1px solid transparent;font-variant-numeric:tabular-nums}
@@ -187,7 +193,7 @@ dialog.lote{width:980px}.lote .campo{margin-bottom:12px}.caps{text-transform:upp
 /* cor e referência */
 .bola{position:absolute;left:100%;top:50%;margin-left:5px;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#e8720c;box-shadow:0 0 0 2px #fff}.bola::after{content:"";position:absolute;inset:-12px -8px}.bola:hover{background:#c45c05}
 dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px}.refs .bloco .sec{margin-top:10px;min-height:38px;color:#17202e}.refs{margin-bottom:20px}
-.cores{border:1px solid #d5dbe4;border-radius:8px;overflow:hidden}.cores th{padding:0 12px;height:38px}.cores td{height:auto;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}.cores .num{text-align:right;white-space:nowrap}.cores tfoot td{font-weight:700;background:#f7f9fb}
+.cores{border:1px solid #d5dbe4;border-radius:8px;overflow:hidden}.cores th{padding:0 12px;height:38px}.cores td{height:auto;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}.cores .num{text-align:right;white-space:nowrap}.cores td:first-child small{padding-right:8px}.cores tfoot td{font-weight:700;background:#f7f9fb}
 /* parcelas: nota de frente para a entrada */
 .lado{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:8px 10px;align-items:center}.lado .cab{font-size:13px;font-weight:600;color:#4b586b}
 .lado .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-self:stretch;align-items:center;min-height:44px;border:1px solid #d5dbe4;border-radius:8px;padding:9px 12px;font-variant-numeric:tabular-nums}.lado .cx.vazia{border-style:dashed;color:#5d697b}
@@ -217,7 +223,7 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
   .bcad,.al .M{position:relative;left:auto;top:auto}.bcad::after{content:"";position:absolute;inset:-18px -26px}button.M::after{content:"";position:absolute;inset:-3px -20px -9px}.bola{top:10px;left:50%;margin:0 0 0 27px}
   #corpo td[data-rot="Divergência"]{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:34px;padding:3px 0}#corpo td[data-rot="Divergência"]::before,#corpo td[data-rot="Obs"]::before{margin:0}.dv{flex:1;gap:5px 8px}.dv .esc{padding:7px 0}.dv .c{padding:2px 8px}.res{margin-left:auto;min-height:34px}
   #corpo td[data-rot="Obs"],#corpo td[data-rot="Arquivos"]{display:flex;align-items:center;border-top:1px solid #e4e9f0;padding-top:6px}#corpo td[data-rot="Obs"]{grid-column:1/9;gap:8px;margin-right:-7px}#corpo td[data-rot="Arquivos"]{grid-column:9/-1;justify-content:flex-end;gap:5px;margin-left:-14px}#corpo td[data-rot="Arquivos"]::before{display:none}
-  .arqs .arq{margin:0;padding:0 10px;height:34px;white-space:nowrap}.arqs .tres{width:30px;height:34px;margin-right:-6px}
+  .arqs .arq{margin:0;padding:0 10px;height:34px;white-space:nowrap}.arqs .tres{width:30px;height:34px;margin-right:-6px}.arqs .clipe{height:34px;flex:none}td[data-rot="Loja"] .pfx{display:inline}.zero{display:none}
   dl .comp{grid-column:1/-1}dl dd.comp{margin-bottom:6px}
   .lado{gap:8px 7px}.lado .cx{padding:8px 10px;flex-direction:column;align-items:flex-start;justify-content:center}
   .miolo{padding:16px 14px 20px}.cores{table-layout:fixed;font-size:13px}.cores th,.cores td{padding:9px 7px}.cores th,.cores th.num{font-size:12px;white-space:normal;line-height:1.2}.cores th:nth-child(1){width:88px}.cores th:nth-child(n+3){width:58px}.cores td:nth-child(1){overflow-wrap:normal}.cores td small{font-size:12px}
@@ -237,11 +243,17 @@ dialog.leitor[open]{display:flex;flex-direction:column}dialog.leitor::backdrop{b
 .lmini{display:flex;gap:8px;width:100%;margin-bottom:14px;color:#e8eaed;font-size:13px}.lmini span{width:18px;text-align:right}.lmini canvas{display:block;width:84px;background:#fff;border-radius:4px}.lmini[aria-current] canvas{outline:3px solid #8ab4f8}
 .lpags{flex:1;min-width:0;overflow:auto;position:relative;padding:12px 16px 24px;outline-offset:-3px;scrollbar-color:#5f6368 transparent}
 .lfolha{background:#fff;margin:0 auto 14px}.lfolha canvas{display:block;width:100%;height:100%}.lmsg{text-align:center;margin:18vh auto 0;max-width:420px}
+.lbt{border-radius:20px;background:#1d5fc4;color:#fff;font-weight:600;padding:0 16px;height:38px;white-space:nowrap;flex:none}.lbt:hover{background:#2d70dc}.lzoom{min-width:48px;text-align:center;font-size:14px}
+.anx .lminis{width:152px;padding:12px 14px}.lanx{display:block;width:100%;margin-bottom:14px;color:#e8eaed;font-size:12px;text-align:left}.lanx .q{display:grid;place-items:center;height:78px;border-radius:5px;background:#f1f3f4;color:#174a99;font-weight:700;font-size:15px;overflow:hidden}.lanx .q.xlsx,.lanx .q.xls{color:#1f7145}.lanx img{width:100%;height:100%;object-fit:cover}
+.lanx[aria-current] .q{outline:3px solid #8ab4f8}.lanx .nm{display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.limg{display:block;margin:0 auto;background:#fff}.lplan{width:max-content;margin:0 auto;background:#fff;color:#17202e;padding:14px}.lplan h3{font-size:14px;margin:0 0 8px}.lplan table{width:auto;border-collapse:collapse;margin-bottom:18px;font-size:13px}.lplan td{height:auto;border:1px solid #c9d1dc;padding:4px 8px;white-space:pre-wrap;max-width:420px;background:#fff}.lplan .n{text-align:right;font-variant-numeric:tabular-nums}.lplan p{margin:0;font-size:13px;color:#4b586b}
+@media(max-width:760px){.anx .lmeio{flex-direction:column-reverse}.anx .lminis{display:flex;gap:10px;width:100%;padding:8px 10px}.lanx{width:82px;flex:none;margin:0}.lanx .q{height:54px}.lbt span{display:none}.lbt{padding:0 13px}}
 .impressao{display:none}
 @media(max-width:760px){.lminis,.lnome{display:none}.lbarra{padding:6px;gap:4px;justify-content:space-between}.lgrupo{padding:2px 6px;gap:0}.lgrupo i,.lrot,.lcabe{display:none}.lpags{padding:8px}}
 @media print{
   body.imprimindo{background:#fff}body.imprimindo>:not(.impressao){display:none!important}
   .imprimindo .impressao{display:block}.impressao canvas{display:block;margin:0 auto;max-width:100%;object-fit:contain;break-inside:avoid;break-after:page}.impressao canvas:last-child{break-after:auto}
+  .impressao .lplan{padding:0;margin:0}
 }
 </style>
 </head>
@@ -269,6 +281,8 @@ function h(tag, attrs, ...filhos) {
 }
 const ICONES = {
   baixar: '<path d="M13 4v12M8 11.5l5 5 5-5M5 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2"/>',
+  clipe: '<path d="M22.4 12l-9.2 9.2a5.7 5.7 0 0 1-8-8l9.5-9.5a3.8 3.8 0 0 1 5.4 5.4l-9.5 9.4a1.9 1.9 0 0 1-2.7-2.7l8.8-8.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  lixo: '<path d="M4.5 7.5h17M10 7V4.5h6V7M7 7.5l1 14h10l1-14M11 11.5v6M15 11.5v6" fill="none" stroke="currentColor" stroke-width="2"/>',
   imprimir: '<path d="M8 10V4.5h10V10M8 18H4.5v-8h17v8H18M8 15h10v6.5H8z" fill="none" stroke="currentColor" stroke-width="2"/>',
   caber: '<path d="M5 10V5h5M16 5h5v5M21 16v5h-5M10 21H5v-5" fill="none" stroke="currentColor" stroke-width="2"/>',
   mais: '<circle cx="13" cy="13" r="11.5" fill="#2f9e44"/><path d="M13 7.5v11M7.5 13h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
@@ -331,10 +345,12 @@ function gravar(acao, dados) {
   fila = p.catch(() => {});
   return p;
 }
+/** A janela que está por cima das outras, se houver. */
+const deCima = () => [...document.querySelectorAll('dialog[open]')].pop();
 function aviso(texto, erro, tempo) {
   const a = h('div', { class: 'aviso' + (erro ? ' erro' : ''), role: erro ? 'alert' : 'status' }, texto);
   // Janela aberta fica por cima de tudo: o aviso precisa ir dentro dela.
-  (document.querySelector('dialog[open]') || document.body).append(a);
+  (deCima() || document.body).append(a);
   setTimeout(() => a.remove(), tempo || (erro ? 7000 : 3500));
 }
 function trocarNota(n) {
@@ -395,7 +411,7 @@ function telaSenha(atual, primeira) {
     await iniciar(); aviso('Senha salva.');
   });
 }
-function encerrar() { E.token = null; E.eu = null; E.notas = []; E.tudo = false; guarda.por(null); telaLogin(); }
+function encerrar() { guardados.clear(); E.token = null; E.eu = null; E.notas = []; E.tudo = false; guarda.por(null); telaLogin(); }
 
 /* ---------- carregar ---------- */
 async function iniciar() {
@@ -648,9 +664,11 @@ function linha(n) {
   const arq = (tipo, nome) => h('button', { class: 'arq ' + tipo, 'aria-label': (tipo === 'xml' ? WINDOWS ? 'Opções do ' : 'Baixar ' : 'Abrir ') + nome + ' da nota ' + n.numero, ...(tipo === 'xml' && WINDOWS && { 'aria-haspopup': 'true', 'aria-expanded': 'false' }), onclick: e => (tipo === 'xml' ? menuXml : abrir)(n, tipo, e.currentTarget) }, nome);
   const compl = n.divergencias.find(d => d.tipo === 'complementar');
   const falta = nome => h('button', { class: 'arq falta', title: 'Falta o ' + nome + '. Clique para anexar', onclick: () => janelaArquivos(n) }, '+ ' + nome);
+  const qtd = anexosDe(n).length;
+  const clipe = (cad || qtd > 0) && h('button', { class: 'clipe' + (qtd ? ' tem' : ''), 'data-foco': foco('anx'), title: qtd ? 'Ver anexos' : 'Anexar imagem, PDF ou planilha', 'aria-label': (qtd ? 'Ver ' + qtd + (qtd > 1 ? ' anexos' : ' anexo') : 'Anexar arquivo') + ' da nota ' + n.numero, onclick: () => qtd ? verAnexos(n) : janelaAnexar(n) }, icone('clipe'), qtd > 0 && h('b', {}, qtd));
   const temM = n.complementar || cad, vazio = n.entrada === 'aguardando' ? '—' : 'Nenhuma';
   return h('tr', { class: ab.some(d => COR_ERRO.includes(d.tipo)) ? 'bad' : '', onclick(e) { if (matchMedia('(hover: none)').matches && !e.target.closest('button')) e.currentTarget.classList.toggle('hv'); } },
-    td('Loja', h('b', {}, 'Loja ' + n.loja)),
+    td('Loja', h('b', { 'aria-label': 'Loja ' + n.loja }, h('span', { class: 'pfx' }, 'Loja '), n.loja < 10 && h('span', { class: 'zero' }, '0'), n.loja)),
     td('Nº da nota', h('button', { class: 'nf' + (n.numero.length > 7 ? ' longo' : ''), 'data-foco': foco('nf'), title: 'Ver detalhes', onclick: () => janelaDetalhe(n) }, n.numero)),
     td('Marca', cad && !n.marca ? h('button', { class: 'arq falta', 'data-foco': foco('mar'), title: 'Falta a marca. Clique para colocar', onclick: () => janelaMarca(n) }, '+ Marca') : cad ? h('button', { class: 'mar', 'data-foco': foco('mar'), title: 'Corrigir marca', onclick: () => janelaMarca(n) }, n.marca) : h('span', { class: n.marca ? 'mar' : 'mut' }, n.marca || SEM_MARCA)),
     td('Emissão', dataBR(n.emissao)),
@@ -666,8 +684,8 @@ function linha(n) {
       fin && (ab.length > 0 || n.statusManual) && h('button', { class: 'pri res', 'data-foco': foco('res'), onclick: () => janelaResolver(n) }, 'Resolver'))),
     h('td', { 'data-rot': 'Obs', class: 'meio' }, !n.obs && !altera() ? h('span', { class: 'mut' }, '—') : h('button', { class: 'bobs', 'data-foco': foco('obs'), 'aria-label': (n.obs ? 'Ler' : 'Escrever') + ' observação da nota ' + n.numero, onclick: () => janelaObs(n) }, icone(n.obs ? 'nota' : 'mais'))),
     h('td', { 'data-rot': 'Arquivos', class: 'arqs' }, n.temPdf && arq('pdf', 'PDF'), n.temXml && arq('xml', 'XML'), n.temPedido && arq('pedido', 'PEDIDO'),
-      cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), faltaPedido(n) && falta('PEDIDO'),
-        h('button', { class: 'tres', 'data-foco': foco('op'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Mais opções', 'aria-label': 'Mais opções da nota ' + n.numero, onclick: e => menuNota(n, e.currentTarget) }, '⋮')]));
+      cad && [!n.temPdf && falta('PDF'), !n.temXml && falta('XML'), faltaPedido(n) && falta('PEDIDO')], clipe,
+      cad && [h('button', { class: 'tres', 'data-foco': foco('op'), 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Mais opções', 'aria-label': 'Mais opções da nota ' + n.numero, onclick: e => menuNota(n, e.currentTarget) }, '⋮')]));
 }
 
 /* ---------- cadastro ---------- */
@@ -762,7 +780,7 @@ function porReferencia(n) {
     refAberta(n) && h('div', { class: 'conf bloco duvida' }, 'Falta conferir por referência', h('small', {}, 'O portal não reconheceu todas as referências. Compare a nota com a entrada no USE.'), h('small', {}, c.refsDetalhe), altera() && visto),
     c.refs === 'nao' && c.refVista && h('p', { class: 'dica' }, 'Referências conferidas por ' + c.refVista.por + ', ' + quando(c.refVista.em) + '.'),
     tab ? h('table', { class: 'cores' }, h('thead', {}, h('tr', {}, ['Referência', 'Cor', 'Na nota', 'Na entrada'].map((t, i) => h('th', { scope: 'col', class: i > 1 ? 'num' : '' }, t)))),
-      h('tbody', {}, tab.map(l => h('tr', { class: l.x ? 'dif' : '' }, h('td', {}, l.r || 'Não achei na entrada'), h('td', {}, quebra(l.c) || '—', l.u && h('small', {}, 'No USE: ' + quebra(l.u))), h('td', { class: 'num' }, num(l.n)), h('td', { class: 'num' }, num(l.e))))),
+      h('tbody', {}, tab.map(l => h('tr', { class: l.x ? 'dif' : '' }, h('td', {}, l.r || 'Não achei na entrada', l.m && h('small', {}, 'No USE: ' + l.m.replace(/METAL/gi, '\u200b$&'))), h('td', {}, quebra(l.c) || '—', l.u && h('small', {}, 'No USE: ' + quebra(l.u))), h('td', { class: 'num' }, num(l.n)), h('td', { class: 'num' }, num(l.e))))),
       h('tfoot', {}, h('tr', {}, h('td', { colspan: '2' }, 'Total'), h('td', { class: 'num' }, soma('n')), h('td', { class: 'num' }, soma('e')))))
       : c.refs !== 'nao' && h('p', { class: 'dica' }, 'Mande o relatório do USE de novo para ver a tabela com as cores.'));
   return caixa;
@@ -879,6 +897,7 @@ const lerArquivo = f => new Promise((ok, no) => {
 });
 function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
   let arquivos = [];
+  const anexo = id === 'anexo', toque = anexo && matchMedia('(hover: none)').matches; // no celular não tem Ctrl+V nem arrastar
   const lista = h('div', { 'aria-live': 'polite' });
   const receber = fs => {
     for (const f of fs) {
@@ -889,14 +908,14 @@ function soltar(id, rotulo, dica, tipos, varios, aoMudar, guardaTodos) {
     }
     inp.value = ''; mostrar(); if (aoMudar) aoMudar(arquivos);
   };
-  const mostrar = () => lista.replaceChildren(...arquivos.map(f => h('div', { class: 'fl' }, h('b', { class: 'ex' }, f.name.split('.').pop().toUpperCase()),
+  const mostrar = () => lista.replaceChildren(...arquivos.map(f => h('div', { class: 'fl' }, anexo && /^image\//.test(f.type) ? miniatura(f) : h('b', { class: 'ex' }, f.name.split('.').pop().toUpperCase()),
     h('span', {}, f.name, h('small', {}, Math.max(1, Math.round(f.size / 1024)) + ' KB')),
     h('button', { class: 'x', 'aria-label': 'Tirar ' + f.name, onclick() { arquivos = arquivos.filter(a => a !== f); mostrar(); if (aoMudar) aoMudar(arquivos); } }, '✕'))));
   const inp = h('input', { type: 'file', id, class: 'oculto', accept: tipos.map(t => '.' + t).join(), multiple: !!varios, onchange: e => receber([...e.target.files]) });
   const zona = h('label', { for: id, class: 'dz', ondragover(e) { e.preventDefault(); zona.classList.add('em'); }, ondragleave: () => zona.classList.remove('em'),
     ondrop(e) { e.preventDefault(); zona.classList.remove('em'); receber([...e.dataTransfer.files]); } },
-  h('b', {}, 'Arraste ' + (varios ? 'os arquivos' : 'o arquivo') + ' aqui'), h('span', {}, 'ou ', h('u', {}, 'escolha no computador')), h('small', {}, dica));
-  return { el: h('div', { class: 'campo' }, h('span', { class: 'rot' }, rotulo), inp, zona, lista), pegar: ext => arquivos.find(a => !ext || a.name.toLowerCase().endsWith('.' + ext)), todos: () => arquivos, esvaziar() { arquivos = []; mostrar(); } };
+  toque ? h('u', {}, 'Escolher foto ou arquivo') : [h('b', {}, anexo ? 'Cole com Ctrl+V ou arraste aqui' : 'Arraste ' + (varios ? 'os arquivos' : 'o arquivo') + ' aqui'), h('span', {}, 'ou ', h('u', {}, 'escolha no computador'))], h('small', {}, dica));
+  return { el: h('div', { class: 'campo' }, h('span', { class: 'rot' }, rotulo), inp, zona, lista), pegar: ext => arquivos.find(a => !ext || a.name.toLowerCase().endsWith('.' + ext)), todos: () => arquivos, receber, tirar(f) { arquivos = arquivos.filter(a => a !== f); mostrar(); }, esvaziar() { arquivos = []; mostrar(); } };
 }
 /* ---------- XML e PDF são da mesma nota? ---------- */
 const numeroDaChave = c => String(Number(c.slice(25, 34)));
@@ -1032,7 +1051,7 @@ function janelaExcluir(n) {
   const d = janela('Excluir nota', h('form', { onsubmit(e) {
     e.preventDefault(); if (!motivo.value.trim()) { motivo.focus(); return aviso('Escreva o motivo.', true); }
     ocupar(ok, 'Excluindo...', async () => { await gravar('excluirNota', { chave: n.chave, motivo: motivo.value }); E.notas = E.notas.filter(x => x.chave !== n.chave); desenhar(); d.close(); aviso('Nota ' + n.numero + ' excluída.'); });
-  } }, identifica(n), h('p', {}, 'A nota sai do painel para todo mundo, e ' + ['temPdf', 'temXml', 'temPedido'].filter(k => n[k]).map(k => k.slice(3).toUpperCase()).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' vão para a lixeira do Drive, onde ficam por 30 dias.'),
+  } }, identifica(n), h('p', {}, 'A nota sai do painel para todo mundo, e ' + ['temPdf', 'temXml', 'temPedido'].filter(k => n[k]).map(k => k.slice(3).toUpperCase()).concat(anexosDe(n).length ? 'anexos' : []).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' vão para a lixeira do Drive, onde ficam por 30 dias.'),
   andou && h('p', { class: 'conf errado' }, 'Atenção: essa nota já tem entrada ou divergência resolvida.'),
   h('p', { class: 'dica' }, 'Isto não altera nada no USE. Para corrigir só um arquivo, use "Trocar ou remover arquivos".'),
   h('div', { class: 'campo' }, h('label', { for: 'motivo' }, 'Motivo'), motivo), botoes(h('button', { type: 'button', class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok)));
@@ -1089,6 +1108,241 @@ async function abrir(n, tipo, botao) {
 function salvar(bytes, mime, nome) {
   const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
   h('a', { href: url, download: nome }).click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/* ---------- anexos da nota (botão de clipe) ---------- */
+const anexosDe = n => n.anexos || []; // com o Codigo.gs antigo, a nota vem sem esse campo
+const TIPOS_ANEXO = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'pdf', 'xlsx', 'xls'];
+const EH_IMAGEM = ['png', 'jpg', 'webp', 'gif'];
+/** Anexos já baixados nesta visita, para não buscar de novo a cada clique. */
+const guardados = new Map();
+async function buscarAnexo(n, a) {
+  if (!guardados.has(a.id)) {
+    const r = await chamar('baixarAnexo', { chave: n.chave, id: a.id });
+    guardados.set(a.id, { nome: r.nome, mime: r.mime, bytes: Uint8Array.from(atob(r.base64), c => c.charCodeAt(0)) });
+  }
+  return guardados.get(a.id);
+}
+function miniatura(f) {
+  const url = URL.createObjectURL(f), solta = () => URL.revokeObjectURL(url);
+  return h('img', { src: url, alt: '', onload: solta, onerror: solta });
+}
+const desenhoPara = (c, tipo) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('Não consegui preparar a imagem.')), tipo, .88));
+/** Foto de celular é muito maior que a tela: diminui antes de enviar, para não demorar. */
+async function encolher(f) {
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size < 1.5 * 1048576) return f;
+  try {
+    const m = await createImageBitmap(f), k = Math.min(1, 2600 / Math.max(m.width, m.height));
+    const c = h('canvas', { width: Math.round(m.width * k), height: Math.round(m.height * k) }), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(m, 0, 0, c.width, c.height); m.close();
+    const b = await desenhoPara(c, 'image/jpeg');
+    return b.size < f.size ? new File([b], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+  } catch (e) { return f; }
+}
+/** O que veio no Ctrl+V, como arquivos. O Excel já manda junto um desenho das células; se não mandar, desenha a tabela aqui. */
+async function colados(dados) {
+  const html = dados.getData('text/html'), texto = dados.getData('text/plain'), veio = [...dados.files];
+  const d = new Date(), hora = iso(d).split('-').reverse().join('-') + ' ' + d.toTimeString().slice(0, 8).replace(':', 'h').replace(':', 'm');
+  const celulas = /<table/i.test(html) || texto.includes('\t');
+  if (veio.length) return veio.map(f => /^image\.\w+$/i.test(f.name) ? new File([f], (celulas ? 'Print do Excel ' : 'Imagem colada ') + hora + '.' + f.name.split('.').pop(), { type: f.type }) : f);
+  if (!celulas) return [];
+  const tab = /<table/i.test(html) && new DOMParser().parseFromString(html, 'text/html').querySelector('table');
+  const linhas = (tab ? [...tab.rows].map(r => [...r.cells].flatMap(c => [c.textContent.replace(/\s+/g, ' ').trim(), ...Array(Math.min(50, c.colSpan) - 1).fill('')])) : texto.replace(/\r?\n$/, '').split(/\r?\n/).map(l => l.split('\t')));
+  if (linhas.length > 300) throw new Error('Seleção muito grande para virar imagem. Copie até 300 linhas ou anexe a planilha.');
+  return [new File([await desenharTabela(linhas)], 'Print do Excel ' + hora + '.png', { type: 'image/png' })];
+}
+function desenharTabela(linhas) {
+  const c = h('canvas', {}), g = c.getContext('2d'), fonte = '14px Arial, sans-serif', alt = 26;
+  g.font = fonte;
+  const cols = Math.min(40, Math.max(...linhas.map(l => l.length)));
+  const larg = Array.from({ length: cols }, (_, i) => Math.min(420, Math.max(44, ...linhas.map(l => g.measureText(l[i] || '').width + 18))));
+  const tw = larg.reduce((s, x) => s + x, 1), th = linhas.length * alt + 1, k = Math.min(2, Math.sqrt(16e6 / (tw * th)));
+  c.width = Math.ceil(tw * k); c.height = Math.ceil(th * k); g.scale(k, k);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, tw, th); g.font = fonte; g.textBaseline = 'middle'; g.strokeStyle = '#b9c2cf';
+  linhas.forEach((l, y) => { let x = 0; larg.forEach((w, i) => {
+    const t = l[i] || '', numero = /^(R\$\s*)?-?[\d.]+(,\d+)?\s*%?$/.test(t);
+    g.strokeRect(x + .5, y * alt + .5, w, alt);
+    g.save(); g.beginPath(); g.rect(x, y * alt, w, alt); g.clip(); g.fillStyle = '#17202e'; g.textAlign = numero ? 'right' : 'left'; g.fillText(t, numero ? x + w - 8 : x + 8, y * alt + alt / 2 + 1); g.restore();
+    x += w;
+  }); });
+  return desenhoPara(c, 'image/png');
+}
+/** Liga o Ctrl+V enquanto a janela d estiver aberta e por cima das outras. */
+function aoColar(d, fn) {
+  const ouvir = async e => {
+    if (deCima() !== d || !e.clipboardData) return;
+    e.preventDefault();
+    try { const fs = await colados(e.clipboardData); if (fs.length) fn(fs); else aviso('Não tem imagem nem células copiadas. Copie de novo e aperte Ctrl+V.', true); }
+    catch (x) { aviso(x.message, true); }
+  };
+  document.addEventListener('paste', ouvir); d.addEventListener('close', () => document.removeEventListener('paste', ouvir));
+}
+/** Escolher, arrastar ou colar; a pessoa vê o que vai antes de enviar. pronto(nota) roda quando tudo subiu. */
+function janelaAnexar(n, pronto, jaTem) {
+  const ok = h('button', { class: 'pri', disabled: true, async onclick() {
+    const total = s.todos().length; let feitos = 0, nova = null;
+    s.el.inert = true;
+    await ocupar(ok, 'Enviando...', async () => {
+      for (const f of [...s.todos()]) {
+        if (total > 1) ok.textContent = 'Enviando ' + (feitos + 1) + ' de ' + total + '...';
+        const menor = await encolher(f);
+        try { nova = await gravar('anexar', { chave: n.chave, nome: menor.name, arquivo: await lerArquivo(menor) }); }
+        catch (e) { throw e.codigo === 'ACAO' ? new Error('O script do Google está numa versão antiga. Cole o Codigo.gs novo no Apps Script e publique uma Nova versão.') : e; }
+        feitos++; s.tirar(f); trocarNota(nova); // se o próximo falhar, o que já subiu não vai de novo
+      }
+    });
+    s.el.inert = false; ok.disabled = !s.todos().length;
+    if (nova && pronto) pronto(nova);
+    if (feitos === total) { d.close(); aviso(total > 1 ? total + ' arquivos anexados.' : 'Arquivo anexado.'); }
+  } }, 'Anexar');
+  const s = soltar('anexo', 'Imagem, PDF ou planilha', 'Até 10 MB cada. Células copiadas do Excel entram como imagem.', TIPOS_ANEXO, true, l => { ok.disabled = !l.length; ok.textContent = l.length > 1 ? 'Anexar ' + l.length + ' arquivos' : 'Anexar'; }, true);
+  const d = janela('Anexar na nota', identifica(n), s.el, botoes(h('button', { class: 'sec', onclick: () => d.close() }, 'Cancelar'), ok));
+  aoColar(d, fs => { if (!s.el.inert) { s.receber(fs); ok.focus(); } });
+  if (jaTem) s.receber(jaTem);
+}
+/** Abre os anexos na tela: um grande e os outros na lateral. */
+function verAnexos(n) {
+  let atual = anexosDe(n)[0], zoom = 100, vez = 0, base = () => 0, doc = null, olho = null, url = '', fechado = false;
+  const minis = h('nav', { class: 'lminis', 'aria-label': 'Anexos' }), area = h('div', { class: 'lpags', tabindex: '0', role: 'region', 'aria-label': 'Anexo', onclick(e) { if (e.target === area && e.offsetX < area.clientWidth && e.offsetY < area.clientHeight) d.close(); } });
+  const nome = h('span', { class: 'lnome' }), nivel = h('span', { class: 'lzoom', role: 'status', 'aria-label': 'Zoom' });
+  const botao = (ic, dica, fn) => h('button', { class: 'lb', title: dica, 'aria-label': dica, onclick: fn }, ICONES[ic] ? icone(ic) : ic);
+  const bBaixar = botao('baixar', 'Baixar', () => { const a = guardados.get(atual.id); salvar(a.bytes, a.mime, a.nome); }), bImprimir = botao('imprimir', 'Imprimir', imprimir);
+  const passo = lado => { zoom = lado > 0 ? ZOOMS.find(z => z > zoom) || 300 : ZOOMS.filter(z => z < zoom).pop() || 50; ajustar(); };
+  const bMenos = botao('−', 'Diminuir', () => passo(-1)), bMais = botao('+', 'Aumentar', () => passo(1));
+  const tirar = altera() && botao('lixo', 'Remover este anexo', async () => {
+    const a = atual;
+    if (!await confirmar('Remover o anexo?', '"' + a.nome + '" sai da nota e vai para a lixeira do Drive, onde fica por 30 dias.', 'Remover')) return;
+    tirar.disabled = true;
+    try { const r = await gravar('removerAnexo', { chave: n.chave, id: a.id }); guardados.delete(a.id); trocarNota(r); n = r; if (fechado) return; if (!anexosDe(n).length) d.close(); else if (atual.id === a.id) mostrar(anexosDe(n)[0]); else listar(); aviso('Anexo removido.'); }
+    catch (e) { if (e.codigo !== 'SESSAO') aviso(e.message, true); }
+    tirar.disabled = false;
+  });
+  const maisUm = jaTem => janelaAnexar(n, nova => { const tinha = new Set(anexosDe(n).map(a => a.id)); n = nova; if (!fechado) mostrar(anexosDe(n).find(a => !tinha.has(a.id)) || atual); }, jaTem);
+  const soltarTudo = () => { if (olho) olho.disconnect(); if (doc) doc.destroy(); if (url) URL.revokeObjectURL(url); olho = doc = null; url = ''; };
+  const d = h('dialog', { class: 'leitor anx', 'aria-label': 'Anexos da nota ' + n.numero, onclose() { fechado = true; vez++; soltarTudo(); removeEventListener('resize', ajustar); d.remove(); },
+    onkeydown(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); if (!bImprimir.disabled) imprimir(); }
+      else if (!e.ctrlKey && !e.metaKey && !bMais.disabled && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); passo(e.key === '-' ? -1 : 1); }
+    } },
+  h('div', { class: 'lbarra' }, h('div', { class: 'lgrupo' }, bBaixar, bImprimir, tirar, h('i', {}), bMenos, nivel, bMais), nome,
+    altera() && h('button', { class: 'lbt', 'aria-label': 'Anexar outro', onclick: () => maisUm() }, '+', h('span', {}, ' Anexar outro')), botao('✕', 'Fechar', () => d.close())),
+  h('div', { class: 'lmeio' }, minis, area));
+
+  function listar() {
+    const l = anexosDe(n);
+    nome.textContent = atual.nome + ' · NF ' + n.numero + (l.length > 1 ? ' · ' + (l.findIndex(a => a.id === atual.id) + 1) + ' de ' + l.length : '');
+    nome.title = 'Anexado por ' + atual.por + ', ' + quando(atual.em);
+    minis.replaceChildren(...l.map(a => {
+      const pego = EH_IMAGEM.includes(a.tipo) && guardados.get(a.id);
+      return h('button', { class: 'lanx', title: a.nome + '. Por ' + a.por + ', ' + quando(a.em), 'aria-current': a.id === atual.id && 'true', onclick: () => mostrar(a) },
+        h('span', { class: 'q ' + a.tipo }, pego ? miniatura(new Blob([pego.bytes], { type: pego.mime })) : EH_IMAGEM.includes(a.tipo) ? '...' : a.tipo === 'pdf' ? 'PDF' : 'Excel'), h('span', { class: 'nm' }, a.nome));
+    }));
+  }
+  /** Cada tipo diz em base() a largura em que cabe na tela; o zoom é uma porcentagem dela. */
+  function ajustar() {
+    nivel.textContent = zoom + '%';
+    const livre = area.clientWidth - parseFloat(getComputedStyle(area).paddingLeft) * 2, baixo = area.clientHeight - 36;
+    area.querySelectorAll('.limg').forEach(x => { x.style.width = base(x, livre, baixo) * zoom / 100 + 'px'; });
+    const p = area.querySelector('.lplan'); if (p) p.style.zoom = zoom / 100;
+  }
+  const recado = (...t) => area.replaceChildren(h('p', { class: 'lmsg', role: 'status' }, t));
+  async function mostrar(a) {
+    const minha = ++vez, valeu = () => minha === vez && !fechado;
+    atual = a; zoom = 100; soltarTudo(); listar(); nivel.textContent = '100%';
+    const podem = v => [bImprimir, bMenos, bMais].forEach(b => { b.disabled = !v; });
+    bBaixar.disabled = !guardados.has(a.id); podem(false); recado('Abrindo...');
+    let arq; try { arq = await buscarAnexo(n, a); } catch (e) { if (valeu()) { recado(e.message); } return; }
+    if (!valeu()) return;
+    bBaixar.disabled = false;
+    try {
+      if (EH_IMAGEM.includes(a.tipo)) {
+        url = URL.createObjectURL(new Blob([arq.bytes], { type: arq.mime }));
+        const img = h('img', { class: 'limg', src: url, alt: a.nome }); await img.decode(); if (!valeu()) return;
+        base = (x, livre, baixo) => Math.min(img.naturalWidth, livre, baixo * img.naturalWidth / img.naturalHeight); area.replaceChildren(img);
+      } else if (a.tipo === 'pdf') {
+        const lib = await carregarLeitor();
+        const aberto = await lib.getDocument({ data: arq.bytes.slice(), isEvalSupported: false, useSystemFonts: false, standardFontDataUrl: LEITOR.replace('build/', 'standard_fonts/'), verbosity: 0 }).promise;
+        if (!valeu()) { aberto.destroy(); return; }
+        doc = aberto; const folhas = [];
+        for (let i = 1; i <= aberto.numPages; i++) { const pag = await aberto.getPage(i); if (!valeu()) return; const v = pag.getViewport({ scale: 1 }), el = h('div', { class: 'limg lfolha' }); el.style.aspectRatio = v.width + '/' + v.height; folhas.push({ pag, el, larg: v.width * PONTO }); }
+        base = (x, livre) => Math.min(folhas.find(f => f.el === x).larg, livre); area.replaceChildren(...folhas.map(f => f.el));
+        // Só desenha as páginas perto da tela; as outras soltam a memória.
+        olho = new IntersectionObserver(l => l.forEach(x => {
+          const f = folhas.find(y => y.el === x.target); f.perto = x.isIntersecting;
+          if (!f.perto) { f.el.replaceChildren(); return; }
+          if (f.el.firstChild || f.indo) return;
+          f.indo = true; folhaEmDesenho(f.pag, 2).then(c => { if (f.perto) f.el.replaceChildren(c); }).catch(e => { if (valeu()) console.error(e); }).finally(() => { f.indo = false; });
+        }), { root: area, rootMargin: '500px' }); folhas.forEach(f => olho.observe(f.el));
+      } else if (a.tipo === 'xlsx') { const p = await verPlanilha(new Blob([arq.bytes])); if (!valeu()) return; area.replaceChildren(p); }
+      else { recado('Este Excel é do formato antigo (.xls), que o navegador não mostra. Use o botão de baixar, ali em cima.'); encher(); return; }
+      area.scrollTop = 0; podem(true); ajustar(); listar(); encher();
+    } catch (e) { if (!valeu()) return; console.error(e); recado('Não consegui mostrar este arquivo aqui. Use o botão de baixar, ali em cima.'); encher(); }
+  }
+  /** Depois de abrir o principal, busca as outras imagens para as miniaturas. */
+  let enchendo = false;
+  async function encher() {
+    if (enchendo) return; enchendo = true;
+    try { for (;;) { const a = !fechado && anexosDe(n).find(x => EH_IMAGEM.includes(x.tipo) && !guardados.has(x.id)); if (!a) break; await buscarAnexo(n, a); if (!fechado) listar(); } }
+    catch (e) { /* sem miniatura; ao clicar, tenta de novo */ } finally { enchendo = false; }
+  }
+  async function imprimir() {
+    bImprimir.disabled = true;
+    try {
+      const papel = h('div', { class: 'impressao' }), minha = vez, img = area.querySelector('img');
+      if (img) { const c = h('canvas', { width: img.naturalWidth, height: img.naturalHeight }), deitada = c.width > c.height; c.getContext('2d').drawImage(img, 0, 0); c.style.maxHeight = deitada ? '198mm' : '285mm'; if (deitada) papel.dataset.deitada = '1'; papel.append(c); }
+      else if (doc) for (let i = 1; i <= doc.numPages; i++) {
+        const c = await folhaEmDesenho(await doc.getPage(i), doc.numPages <= 4 ? 4 : 2.5, 'print'); if (minha !== vez) return;
+        if (i === 1 && c.width > c.height) papel.dataset.deitada = '1';
+        c.style.height = papel.dataset.deitada ? '198mm' : '285mm'; papel.append(c);
+      } else { const t = area.querySelector('.lplan').cloneNode(true); t.style.zoom = ''; papel.append(t); }
+      imprimirPapel(papel, atual.nome);
+    } catch (e) { if (!fechado) { console.error(e); aviso('Não consegui preparar a impressão. Baixe o arquivo e imprima por ele.', true); } }
+    finally { bImprimir.disabled = false; }
+  }
+  document.body.append(d); d.showModal(); area.focus(); addEventListener('resize', ajustar);
+  if (altera()) aoColar(d, maisUm);
+  mostrar(atual);
+}
+async function folhaEmDesenho(pag, escala, intent = 'display') {
+  const t = pag.getViewport({ scale: 1 }), v = pag.getViewport({ scale: Math.min(escala, Math.sqrt(16e6 / (t.width * t.height))) }), c = h('canvas', { width: Math.round(v.width), height: Math.round(v.height) });
+  await pag.render({ canvasContext: c.getContext('2d'), viewport: v, intent }).promise; return c;
+}
+/** Margem de 5 mm: a DANFE vai quase até a borda, e a impressora cortaria. */
+function imprimirPapel(papel, nome) {
+  papel.prepend(h('style', {}, '@page{size:A4 ' + (papel.dataset.deitada ? 'landscape' : 'portrait') + ';margin:5mm}'));
+  const antes = document.title;
+  document.body.append(papel); document.body.classList.add('imprimindo'); document.title = nome.replace(/\.\w+$/, '');
+  addEventListener('afterprint', () => { papel.remove(); document.body.classList.remove('imprimindo'); document.title = antes; }, { once: true });
+  print();
+}
+/** Mostra os valores de um .xlsx em tabela simples: sem fórmulas, cores ou figuras. */
+async function verPlanilha(arquivo) {
+  const abre = await abrirZip(arquivo), livro = await abre('xl/workbook.xml'), ligas = await abre('xl/_rels/workbook.xml.rels'), textos = await abre('xl/sharedStrings.xml'), estilos = await abre('xl/styles.xml');
+  const frases = textos ? tags(textos, 'si').map(si => tags(si, 't').map(t => t.textContent).join('')) : [];
+  const formatos = new Map(estilos ? tags(estilos, 'numFmt').map(f => [f.getAttribute('numFmtId'), f.getAttribute('formatCode')]) : []);
+  const xfs = estilos && tags(estilos, 'cellXfs')[0], modos = xfs ? tags(xfs, 'xf').map(x => {
+    const id = x.getAttribute('numFmtId') || '0', cod = (formatos.get(id) || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
+    return (+id >= 14 && +id <= 17) || +id === 22 || /[dy]/i.test(cod) ? 'data' : +id === 9 || +id === 10 || cod.includes('%') ? 'pct' : [2, 4, 7, 8, 39, 40, 44].includes(+id) || /0\.00/.test(cod) ? 'dois' : '';
+  }) : [];
+  const com = (v, casas) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas || 4, useGrouping: casas > 0 });
+  const dia = v => { const d = new Date(Math.round((v - 25569) * 864e5)).toISOString(); return dataBR(d) + (v % 1 ? ' ' + d.slice(11, 16) : ''); };
+  const coluna = ref => [...ref.replace(/\d/g, '')].reduce((s, c) => s * 26 + c.charCodeAt(0) - 64, 0) - 1;
+  const caixa = h('div', { class: 'lplan' }), abas = tags(livro, 'sheet').filter(a => !/hidden/i.test(a.getAttribute('state') || ''));
+  for (const aba of abas) {
+    const rid = [...aba.attributes].find(x => x.localName === 'id' && x.name !== 'sheetId'), liga = rid && tags(ligas, 'Relationship').find(l => l.getAttribute('Id') === rid.value);
+    const folha = liga && await abre(liga.getAttribute('Target').startsWith('/') ? liga.getAttribute('Target').slice(1) : 'xl/' + liga.getAttribute('Target')); if (!folha) continue;
+    const todas = tags(folha, 'row'), linhas = todas.slice(0, 500).map(r => { const l = []; tags(r, 'c').forEach((c, k) => {
+      const i = c.getAttribute('r') ? coluna(c.getAttribute('r')) : k, tipo = c.getAttribute('t'), v = tags(c, 'v')[0]; if (i > 59) return;
+      if (tipo === 'inlineStr') l[i] = [tags(c, 't').map(x => x.textContent).join('')];
+      else if (v && v.textContent !== '') { const num = Number(v.textContent), modo = modos[+c.getAttribute('s')] || '';
+        l[i] = tipo === 's' ? [frases[+v.textContent]] : tipo === 'str' || tipo === 'e' ? [v.textContent] : tipo === 'b' ? [num ? 'Sim' : 'Não'] : modo === 'data' ? [dia(num)] : [modo === 'pct' ? com(num * 100, 0) + '%' : com(num, modo === 'dois' ? 2 : 0), 1]; }
+    }); return l; });
+    const cols = Math.max(0, ...linhas.map(l => l.length)); if (!cols) continue;
+    caixa.append(...(abas.length > 1 ? [h('h3', {}, aba.getAttribute('name'))] : []), h('table', {}, linhas.map(l => h('tr', {}, Array.from({ length: cols }, (_, i) => h('td', { class: l[i] && l[i][1] ? 'n' : '' }, l[i] ? l[i][0] : ''))))));
+    if (todas.length > 500) caixa.append(h('p', {}, 'Mostrando as primeiras 500 linhas. Baixe o arquivo para ver tudo.'));
+  }
+  if (!caixa.childElementCount) caixa.append(h('p', {}, 'Esta planilha está vazia.'));
+  return caixa;
 }
 
 /* ---------- PDF aberto no portal ---------- */
@@ -1164,12 +1418,8 @@ async function verPdf(titulo, chegando) {
         if (fechado) return;
         papel.append(c);
       }
-      // Margem de 5 mm: a DANFE vai quase até a borda, e a impressora cortaria.
-      papel.prepend(h('style', {}, '@page{size:A4 ' + (deitada ? 'landscape' : 'portrait') + ';margin:5mm}'));
-      const antes = document.title;
-      document.body.append(papel); document.body.classList.add('imprimindo'); document.title = arquivo.nome.replace(/\.pdf$/i, '');
-      addEventListener('afterprint', () => { papel.remove(); document.body.classList.remove('imprimindo'); document.title = antes; }, { once: true });
-      print();
+      if (deitada) papel.dataset.deitada = '1';
+      imprimirPapel(papel, arquivo.nome);
     });
   }
   async function ocuparIcone(b, fn) {
