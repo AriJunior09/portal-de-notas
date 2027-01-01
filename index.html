@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pm0ovV0yyOHLUuXICrMo6sAVU82lrVnlckq6Fg5TF/w=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/IeZzbCIEK7Rs5C6Zu5K5r/WIqwibrfRx8hfb2X5uqY=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -234,6 +234,11 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
 @media(max-width:360px){.al .c{font-size:12px;padding:2px 5px}.arqs .arq{padding:0 6px;font-size:12px}#corpo tr:not(.nada){column-gap:4px;padding:0 9px 7px}td[data-rot="Loja"] b{font-size:11.5px;padding:3px 4px}.nf{font-size:14px}.nf.longo{font-size:12px}.mar{font-size:13px}#corpo td[data-rot="Emissão"]{font-size:11px}}
 /* celular: o topo azul fica parado quando a tela rola */
 @media screen and (max-width:760px),screen and (max-height:479px) and (pointer:coarse){#app>.painel :is(button,input,a){scroll-margin-top:72px}header{position:sticky;top:0;z-index:25}.menu.preso{position:fixed;overflow-y:auto;overscroll-behavior:contain}}
+/* celular deitado: barra fina, tudo em uma linha e encostado na direita */
+@media screen and (max-height:479px) and (orientation:landscape) and (pointer:coarse){header{padding:4px 18px 6px;flex-wrap:nowrap;gap:12px}.vao{display:none}.marca{flex:none}.marca .unv{width:72px}.marca b{font-size:18px}.usu{flex-wrap:nowrap;gap:10px;margin-left:auto;min-width:0}.usu button,.seta{flex:none}.eu{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .claro,header .vazado,#conferir{height:34px;padding-top:0;padding-bottom:0}#conferir.robo{padding:3px}#conferir .dentro{height:28px}header .gira{width:38px}}
+.k .curto{display:none}
+/* celular deitado: quadros do resumo em uma linha só, com nomes curtos */
+@media screen and (min-width:761px) and (max-height:479px) and (orientation:landscape) and (pointer:coarse){.cartoes{grid-template-columns:repeat(5,1fr);gap:10px}.k{padding:2px 11px 3px;gap:7px;font-size:14px;white-space:nowrap}.k strong{font-size:20px}.k .longo{display:none}.k .curto{display:inline}.painel{padding-top:10px}}
 @media print{header .usu,.filtros,.pe-tabela button{display:none}}
 /* PDF aberto no portal */
 dialog.leitor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:none;box-shadow:none;color:#e8eaed;overflow:hidden}
@@ -380,7 +385,7 @@ function campoSenha(id, rotulo, auto) {
   } }, 'Mostrar');
   return h('div', { class: 'campo' }, h('label', { for: id }, rotulo), h('div', { class: 'comver' }, inp, ver));
 }
-const VERSAO = '1.40'; // aparece no rodapé: mudar a cada versão nova
+const VERSAO = '1.41'; // aparece no rodapé: mudar a cada versão nova
 const assinatura = () => h('span', { class: 'dev' }, 'Desenvolvido por: Ari Júnior - v: ' + VERSAO);
 /** Enquanto as notas carregam, o texto do login vai para a direita. Devolve quem termina o caminho (true) ou volta ao começo (false). */
 function andarAssinatura() {
@@ -663,13 +668,13 @@ function desenhar() {
   const base = filtradas(true), tem = ids => base.filter(n => n.status.some(s => ids.includes(s))).length;
   $('#cartoes').replaceChildren(...[
     ['notas', base.length, [], ''], ['conferidas', tem(['conferida', 'resolvida']), ['conferida', 'resolvida'], 'g'],
-    ['aguardando cadastro', tem(['ag_cadastro']), ['ag_cadastro'], 'y'], ['aguardando entrada', tem(['ag_entrada', 'ag_titulos']), ['ag_entrada', 'ag_titulos'], 'y'],
-    ['com divergência', tem(DIVERGENCIAS), DIVERGENCIAS, 'r']
-  ].map(([nome, qtd, ids, cor]) => {
+    ['aguardando cadastro', tem(['ag_cadastro']), ['ag_cadastro'], 'y', 'Ag. Cadastro'], ['aguardando entrada', tem(['ag_entrada', 'ag_titulos']), ['ag_entrada', 'ag_titulos'], 'y', 'Ag. Entrada'],
+    ['com divergência', tem(DIVERGENCIAS), DIVERGENCIAS, 'r', 'divergência']
+  ].map(([nome, qtd, ids, cor, curto]) => {
     const ativo = ids.length === f.status.size && ids.every(i => f.status.has(i));
     return h('button', { class: 'k ' + cor + (ativo && ids.length ? ' ativo' : ''), 'aria-pressed': String(ativo), onclick() {
       f.status.clear(); if (!ativo) ids.forEach(i => f.status.add(i)); E.limite = 200; desenhar();
-    } }, h('strong', {}, qtd), h('span', {}, nome));
+    } }, h('strong', {}, qtd), h('span', { class: curto && 'longo' }, nome), curto && h('span', { class: 'curto' }, curto));
   }));
 
   document.querySelectorAll('th[data-col]').forEach(t => {
