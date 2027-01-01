@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/IeZzbCIEK7Rs5C6Zu5K5r/WIqwibrfRx8hfb2X5uqY=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DDYqMmXpapHp4AFPAc+Sj3ewg1A6/IUhGYkJdFPv76o=' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -208,7 +208,7 @@ dialog.larga{width:680px}.refs h3{font-size:15px;color:#17202e;margin:4px 0 10px
 .parc{margin-bottom:20px}.parc h3{font-size:15px;color:#17202e;margin:4px 0 10px}.parc .bloco{background:#ffecc4;color:#6d4300}.parc .bloco b{display:block}
 .cores .dif td{background:#fdecc4;color:#744800;font-weight:700}.cores .dif small{color:inherit;font-weight:400}
 @media(max-width:760px){
-  .cartoes{grid-template-columns:1fr 1fr;gap:8px}.k{padding:9px 12px;gap:8px;font-size:14px}.k strong{font-size:22px}
+  .cartoes{grid-template-columns:1fr 1fr;gap:8px}.k{padding:9px 10px 9px 12px;gap:6px;font-size:14px}.k strong{font-size:22px}
   .f{flex:1 1 44%;max-width:none}.acoes{width:100%}.acoes button{flex:1}.cartao{padding:28px 22px}#hora{display:none}
   .caixa{background:none;border:0;overflow:visible}.caixa thead{display:none}.caixa table,.caixa tbody{display:block}
   #corpo tr{background:#fff;border:1px solid #d5dbe4;border-radius:8px;padding:14px;margin-bottom:10px}
@@ -385,7 +385,7 @@ function campoSenha(id, rotulo, auto) {
   } }, 'Mostrar');
   return h('div', { class: 'campo' }, h('label', { for: id }, rotulo), h('div', { class: 'comver' }, inp, ver));
 }
-const VERSAO = '1.41'; // aparece no rodapé: mudar a cada versão nova
+const VERSAO = '1.42'; // aparece no rodapé: mudar a cada versão nova
 const assinatura = () => h('span', { class: 'dev' }, 'Desenvolvido por: Ari Júnior - v: ' + VERSAO);
 /** Enquanto as notas carregam, o texto do login vai para a direita. Devolve quem termina o caminho (true) ou volta ao começo (false). */
 function andarAssinatura() {
@@ -667,9 +667,9 @@ function desenhar() {
 
   const base = filtradas(true), tem = ids => base.filter(n => n.status.some(s => ids.includes(s))).length;
   $('#cartoes').replaceChildren(...[
-    ['notas', base.length, [], ''], ['conferidas', tem(['conferida', 'resolvida']), ['conferida', 'resolvida'], 'g'],
-    ['aguardando cadastro', tem(['ag_cadastro']), ['ag_cadastro'], 'y', 'Ag. Cadastro'], ['aguardando entrada', tem(['ag_entrada', 'ag_titulos']), ['ag_entrada', 'ag_titulos'], 'y', 'Ag. Entrada'],
-    ['com divergência', tem(DIVERGENCIAS), DIVERGENCIAS, 'r', 'divergência']
+    ['Notas', base.length, [], ''], ['Conferidas', tem(['conferida', 'resolvida']), ['conferida', 'resolvida'], 'g'],
+    ['Aguardando cadastro', tem(['ag_cadastro']), ['ag_cadastro'], 'y', 'Ag. Cadastro'], ['Aguardando entrada', tem(['ag_entrada', 'ag_titulos']), ['ag_entrada', 'ag_titulos'], 'y', 'Ag. Entrada'],
+    ['Com divergência', tem(DIVERGENCIAS), DIVERGENCIAS, 'r', 'Divergência']
   ].map(([nome, qtd, ids, cor, curto]) => {
     const ativo = ids.length === f.status.size && ids.every(i => f.status.has(i));
     return h('button', { class: 'k ' + cor + (ativo && ids.length ? ' ativo' : ''), 'aria-pressed': String(ativo), onclick() {
